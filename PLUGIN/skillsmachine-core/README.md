@@ -4,7 +4,7 @@ Nucleo transversal de PS.SkillsMachine: como se trabaja con la IA, por que, y qu
 permitido y que no. Se instala en cada proyecto como paquete, no se copia.
 
 - aprobado: 2026.12.26.20.03
-- contenido: 12 skills, 5 decisiones, 9 reglas mecanicas, 36 casos de evaluacion
+- contenido: 12 skills, 6 decisiones, 36 casos de evaluacion y el catalogo de estructura
 - indice: [INDICE.md](INDICE.md) | inventario de origen: [INVENTARIO.md](INVENTARIO.md)
 
 ## Que resuelve
@@ -76,6 +76,8 @@ skillsmachine-core/
   scripts/Invoke-GuardiaEscritura.ps1
   scripts/Build-Indice.ps1       genera INDICE.md por fecha de aprobacion
   scripts/test/                  pruebas portables
+  skills/arquitectura-de-proyecto/references/CATALOGO.md
+                                 las 25 carpetas, los archivos minimos y que NO va en cada uno
   decisiones/ADR-*.md            por que cada cosa es como es
   evals/CASOS.md                 cuando debe activarse cada skill
   INDICE.md                      generado, no editar

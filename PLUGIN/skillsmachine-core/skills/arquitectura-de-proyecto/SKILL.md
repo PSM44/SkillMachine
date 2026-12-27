@@ -19,6 +19,7 @@ metadata:
 **Cuando no aplica.** El contenido interno de un archivo. El inventario del filesystem.
 
 **Como.**
+0. Antes de decidir donde va algo, abrir `references/CATALOGO.md`. Trae las 25 carpetas con sus subcarpetas, los diez archivos minimos, que va y que NO va en cada uno, y la tabla de desambiguacion de los nombres que se confunden.
 1. Conocer el arbol completo posible sin crearlo. El maximo logico se documenta, el minimo fisico se materializa.
 2. Materializar una carpeta solo si hay tres artefactos reales y duraderos, o un limite duro que lo justifique: autoridad, seguridad, permisos, interfaz operativa, separacion entre fuente y generado, o ciclo de vida propio.
 3. Separar siempre fuente de generado. Lo generado no se edita a mano.
@@ -37,8 +38,12 @@ metadata:
 
 **Por que.** El arbol crece por simetria y despues nadie encuentra nada, y mover sin plan rompe manifiestos y validadores que no estan a la vista.
 
+**Cuando aplica el catalogo.** El catalogo responde tres preguntas distintas: que carpetas puede tener el proyecto, que archivos no pueden faltar, y donde va una cosa concreta que tenes en la mano. Para lo tercero, la tabla de desambiguacion es lo primero que hay que mirar: resuelve, entre otras, la confusion entre el rumbo del producto, el plan de la tarea de hoy y una idea sin comprometer.
+
 ## Detalle
 
+El catalogo completo de carpetas, subcarpetas y archivos minimos esta en `references/CATALOGO.md`, con lo que va y lo que no va en cada uno.
+Donde vive el roadmap y por que, en `decisiones/ADR-0006-donde-vive-el-roadmap.md`.
 El catalogo de roles, los perfiles y el ciclo de materializacion estan en `SkillsLake/01.SKILLS/SKILL.PROJECT_INFORMATION_ARCHITECTURE.txt`, que es el dueno unico de este tema.
 Los identificadores y el WBS interno, en `SkillsLake/01.SKILLS/06.SKILL.WBS.txt`.
 Las reglas locales de este repositorio, en `GRCLake/00.POLICIES/POLICY.REPOSITORY.ARCHITECTURE.txt`.
@@ -46,3 +51,5 @@ Las reglas locales de este repositorio, en `GRCLake/00.POLICIES/POLICY.REPOSITOR
 ## Nota para Pablo
 
 Esta es la skill que ya decia que las carpetas vacias estan prohibidas y que las cinco lakes de este repositorio son una excepcion declarada. Por eso el starter kit quedo como estandar para los proyectos que consumen, y no como forma de este root.
+
+El catalogo es la respuesta a tu pedido de un documento que explique todas las carpetas, subcarpetas y archivos minimos, con una explicacion de cada uno. La parte que mas te sirve es la tabla de desambiguacion: la regla corta es que el ROADMAP lleva solo lo comprometido, el plan de la tarea de hoy va en el BATON porque muere con la sesion, y lo que se esta conversando va en 02_IDEAS hasta que se decida.
