@@ -162,3 +162,13 @@ TD-019_SMDI_FIXTURE_IMPLEMENTATION=CAN_WAIT
 TD-020_VERTICAL_SLICE_HARDENING=NEXT (real-project pilot prereqs after commits)
 TRANSCRIPT_CANDIDATE_ENCODING=CAN_WAIT (candidate body has pre-existing encoding noise; not HUMAN)
 ==========
+
+SUITES_FUERA_DE_LA_COMPUERTA_DEBT (2026-12-27)
+==========
+Las cinco estan fuera de Validate-System. TD-022 a TD-025 ya fallaban en el mismo punto antes del 2026-12-27, en 14f8c80, antes de migrar la estructura.
+TD-022_DOCUMENT_CONSISTENCY_AUDIT_TEST=OPEN - Test-DocumentConsistencyAudit.ps1 se corta en USECASE_CONTRACT_DOCS: espera 07_PRODUCT/USECASES/03.SESSION_CONTINUE/PROMPT.SESSION_CONTINUE.txt, que no existe. Ya fallaba antes.
+TD-023_SESSION_CONTINUE_PACKAGE_TEST=OPEN - Test-SessionContinuePackage.ps1 espera 07_PRODUCT/USECASES/03.SESSION_CONTINUE/PROMPT.SESSION_CONTINUE.txt, que no existe. Ya fallaba antes.
+TD-024_SKILLSMACHINE_UPDATE_TEST=OPEN - Test-SkillsMachineUpdate.ps1 espera 07_PRODUCT/USECASES/03.SESSION_CONTINUE/PROMPT.SESSION_CONTINUE.txt, que no existe. Ya fallaba antes.
+TD-025_PROJECTOPS_TEST=OPEN - Test-ProjectOps.ps1 espera la version 1.2 de SKILL.REPO.TEMP_ARTIFACT_MANAGEMENT en 07_PRODUCT/USECASES/GLOBAL.SKILL.VERSION.REGISTRY.json, que declara 1.4. Falla 1 comprobacion y pasan 164. Ya fallaba antes.
+TD-026_SESSION_CLOSE_READINESS_RADAR_FIELD=OPEN - Test-SessionCloseReadiness.ps1 lee core_file_count en 18_TOOLS/A_Tools/Radar/radar.manifest.json; RADAR v0.7.0 ya no escribe ese campo (v0.6.2 si) y la prueba termina con error. La incompatibilidad ya estaba en el codigo en 14f8c80.
+==========
