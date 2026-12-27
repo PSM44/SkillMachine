@@ -1,6 +1,6 @@
 # Casos de evaluacion del nucleo
 
-- aprobado: 2026.12.26.20.03
+- aprobado: 2026.12.27.03.37
 
 Cada skill tiene tres casos: uno que debe activarla, uno que no debe activarla, y uno
 ambiguo donde se declara la decision esperada. Se corren antes de aprobar un cambio de
@@ -66,4 +66,9 @@ descripcion y cada vez que se cambia de modelo.
 - No activa: "aplica la skill de git a este cambio"
 - Ambiguo: "falta una skill para esto" -> activa, y la idea entra como candidato
 
-Estado: los 36 casos siguen sin correr. Se corren en una sesion real con el paquete instalado.
+## verificacion-y-entrega
+- Activa: "comprueba que el instalador funciona antes de mandarselo al cliente"
+- No activa: "por que falla el instalador"
+- Ambiguo: "ya esta listo?" -> activa, y responde con evidencia o con lo que falta probar
+
+Estado: los 39 casos siguen sin correr. Se corren en una sesion real con el paquete instalado.

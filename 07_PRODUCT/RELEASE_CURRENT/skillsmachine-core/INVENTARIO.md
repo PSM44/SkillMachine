@@ -28,7 +28,7 @@ Total revisado: 66 artefactos. ARCHIVO: 3, CANDIDATO: 2, PENDIENTE: 1, REVISAR: 
 | 16_SOURCES/SKILLS/01.SKILLS | 10.SKILL.BATON.txt | VIGENTE | continuidad-de-sesion | Restaurada en esta sesion: estaba borrada del worktree y el BUILD habria fallado. |
 | 16_SOURCES/SKILLS/01.SKILLS | 11.SKILL.HUMAN_README.txt | VIGENTE | continuidad-de-sesion | Restaurada en esta sesion por la misma razon. |
 | 16_SOURCES/SKILLS/01.SKILLS | 12.SKILL.DRAG_AND_DROP.txt | VIGENTE | intercambio-con-ia | Protocolo de tandas. |
-| 16_SOURCES/SKILLS/01.SKILLS | 15.SKILL.LOGGING_AUDIT.txt | VIGENTE | problemas-e-incidentes | Identificadores correlacionables. |
+| 16_SOURCES/SKILLS/01.SKILLS | 15.SKILL.LOGGING_AUDIT.txt | VIGENTE | problemas-e-incidentes, verificacion-y-entrega | Identificadores correlacionables. |
 | 16_SOURCES/SKILLS/01.SKILLS | 16.SKILL.CHECKPOINT_ROLLBACK.txt | VIGENTE | git-staging-explicito | Punto de retorno antes de aplicar cambios. |
 | 16_SOURCES/SKILLS/01.SKILLS | 17.SKILL.SECRETS_HANDLING.txt | VIGENTE | seguridad-y-secretos | Dueno del manejo de credenciales. |
 | 16_SOURCES/SKILLS/01.SKILLS | 18.SKILL.DEV_ENV_MINIMAL.txt | REVISAR |  | Sin uso registrado. Candidata a archivo bajo la regla de los tres meses. |
@@ -67,7 +67,7 @@ Total revisado: 66 artefactos. ARCHIVO: 3, CANDIDATO: 2, PENDIENTE: 1, REVISAR: 
 | 16_SOURCES/GRC/00.POLICIES | POLICY.NAMING.PATH_ID.txt | PENDIENTE | arquitectura-de-proyecto | Archivo vacio desde su creacion. O se escribe o se retira. |
 | 16_SOURCES/GRC/00.POLICIES | POLICY.OPERATIONAL_ARTIFACT_RETENTION_AND_HYGIENE.txt | VIGENTE | mejora-de-skills | Retencion e higiene. Da base a la regla de los tres meses. |
 | 16_SOURCES/GRC/00.POLICIES | POLICY.REPOSITORY.ARCHITECTURE.txt | VIGENTE | arquitectura-de-proyecto | Reglas locales de este repositorio. |
-| 16_SOURCES/GRC/01.CONTROLS | CONTROL.BETA_FUNCTIONALITY_GATE.txt | VIGENTE | inicio-de-proyecto | Compuerta de funcionalidad beta. |
+| 16_SOURCES/GRC/01.CONTROLS | CONTROL.BETA_FUNCTIONALITY_GATE.txt | VIGENTE | inicio-de-proyecto, verificacion-y-entrega | Compuerta de funcionalidad beta. |
 | 16_SOURCES/GRC/01.CONTROLS | CONTROL.REPOSITORY.ARCHITECTURE.VALIDATION.txt | VIGENTE | arquitectura-de-proyecto | Lo aplica Validate-System.ps1 en el pre-commit. |
 | 16_SOURCES/GRC/01.CONTROLS | CONTROL.SCRIPT_OUTPUT_AI_TAIL.txt | VIGENTE | ejecucion-de-scripts | Control del bloque final. |
 | 16_SOURCES/GRC/01.CONTROLS | GRC.AI_CODE_AGENT_SEQUENTIAL_WORKFLOW.txt | VIGENTE | problemas-e-incidentes | Un cambio por intento. |

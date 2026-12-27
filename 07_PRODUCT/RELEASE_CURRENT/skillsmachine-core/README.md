@@ -4,7 +4,7 @@ Nucleo transversal de PS.SkillsMachine: como se trabaja con la IA, por que, y qu
 permitido y que no. Se instala en cada proyecto como paquete, no se copia.
 
 - aprobado: 2026.12.27.03.37
-- contenido: 12 skills, 8 decisiones, 36 casos de evaluacion y el catalogo de estructura
+- contenido: 13 skills (una candidata), 8 decisiones, 39 casos de evaluacion y el catalogo de estructura
 - indice: [INDICE.md](INDICE.md) | inventario de origen: [INVENTARIO.md](INVENTARIO.md) | propuestas incorporadas, sin medir: [PROPUESTAS.md](PROPUESTAS.md)
 
 ## Que resuelve

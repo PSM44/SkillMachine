@@ -1,9 +1,9 @@
-﻿# Indice del nucleo transversal
+# Indice del nucleo transversal
 
 Generado por scripts/Build-Indice.ps1. No editar a mano.
 El control de documentos es la fecha y hora de aprobacion, formato yyyy.mm.dd.HH.mm.
 
-Skills: 12. Decisiones: 8.
+Skills: 13. Decisiones: 8.
 
 ## Skills
 
@@ -21,6 +21,7 @@ Skills: 12. Decisiones: 8.
 | [git-staging-explicito](skills/git-staging-explicito/SKILL.md) | 2026.12.27.03.37 | VIGENTE | PENDIENTE | 51 |
 | [intercambio-con-ia](skills/intercambio-con-ia/SKILL.md) | 2026.12.27.03.37 | VIGENTE | PENDIENTE | 51 |
 | [seguridad-y-secretos](skills/seguridad-y-secretos/SKILL.md) | 2026.12.27.03.37 | VIGENTE | PENDIENTE | 53 |
+| [verificacion-y-entrega](skills/verificacion-y-entrega/SKILL.md) | 2026.12.27.03.37 | CANDIDATO | PENDIENTE | 52 |
 
 ## Decisiones
 
@@ -49,4 +50,5 @@ Skills: 12. Decisiones: 8.
 - **problemas-e-incidentes**: Ataca un problema con metodo y registra lo aprendido, en vez de probar cambios al azar. Usala cuando algo falla, cuando un arreglo no funciona a la primera, y cuando el mismo error se repite. No la uses para feedback sobre un documento ni para decidir si una idea entra al alcance.
 - **seguridad-y-secretos**: Mantiene el trabajo dentro del perimetro autorizado y las credenciales fuera del repositorio. Usala antes de escribir fuera del root, al manejar claves o datos sensibles, antes de cualquier borrado, y al verificar donde quedo realmente un archivo entregado. No la uses para permisos del sistema operativo ni para seguridad de un producto que se despliega.
 - **seleccion-de-modelo**: Elige modelo, herramienta y modo de trabajo para una tarea, y controla el gasto. Usala al empezar una tarea que cuesta tokens o dinero, al evaluar una herramienta o un modelo local nuevo, y cuando convenga bajar de modelo. No la uses para ejecutar la tarea ni para decidir el alcance.
+- **verificacion-y-entrega**: Comprueba con evidencia que un resultado funciona antes de declararlo listo, y que el archivo entregado es el que se probo. Usala antes de decir que algo pasa, al disenar una prueba o un control, y al entregar un archivo, paquete o version a otra persona. No la uses para buscar la causa de una falla, que es problemas-e-incidentes, ni para opinar sobre un documento, que es feedback-critico.
 
