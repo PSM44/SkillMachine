@@ -3,7 +3,7 @@
 Generado por scripts/Build-Indice.ps1. No editar a mano.
 El control de documentos es la fecha y hora de aprobacion, formato yyyy.mm.dd.HH.mm.
 
-Skills: 12. Decisiones: 6.
+Skills: 12. Decisiones: 7.
 
 ## Skills
 
@@ -32,6 +32,7 @@ Skills: 12. Decisiones: 6.
 | [ADR-0004 Las reglas mecanicas se aplican con hooks, no con prosa](decisiones/ADR-0004-reglas-mecanicas-como-hooks.md) | 2026.12.26.20.03 |
 | [ADR-0005 Un archivo por tema, con seccion para la IA y nota para el humano](decisiones/ADR-0005-un-archivo-por-tema.md) | 2026.12.26.20.03 |
 | [ADR-0006 Donde vive el roadmap, y que no es un roadmap](decisiones/ADR-0006-donde-vive-el-roadmap.md) | 2026.12.27.01.20 |
+| [ADR-0007 En este root, el arbol de 25 carpetas se materializa completo](decisiones/ADR-0007-arbol-completo-visible.md) | 2026.12.27.02.40 |
 
 ## Cuando aplica cada skill
 

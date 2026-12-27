@@ -12,7 +12,9 @@ archivo equivocado.
 ## Como se lee
 
 El catalogo es el **maximo logico**: todo lo que un proyecto podria llegar a tener. Lo que se
-crea al nacer es el **minimo fisico**. Una carpeta se materializa cuando tiene tres artefactos
+crea al nacer es el **minimo fisico**. La excepcion es el propio root de SkillsMachine, que
+materializa el arbol completo a pedido de su dueño, para que sirva de referencia viva: ver
+`decisiones/ADR-0007-arbol-completo-visible.md`. Una carpeta se materializa cuando tiene tres artefactos
 reales y duraderos, o cuando un limite duro lo obliga: autoridad, seguridad, permisos, interfaz
 operativa, separacion entre fuente y generado, o ciclo de vida propio.
 

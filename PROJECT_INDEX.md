@@ -22,8 +22,10 @@
 | `18_TOOLS/A_Tools/` | Herramientas: validacion, inventario, operaciones, cierre | `SyS/A_Tools/` |
 | `90_ARCHIVE/` | Registro historico cerrado, que no se reescribe | `SyS/GRAPH_*`, `SyS/ImproveOp`, `SyS/CIS`, `SyS/Git`, `SyS/SkillSystem`, `OPTION_D`, `CLOSED.SUPERSEDED` |
 
-Las carpetas del estandar que este repositorio no necesita hoy no existen, porque el catalogo
-prohibe las carpetas vacias por simetria. Se crean cuando tengan tres artefactos reales.
+El arbol esta materializado completo: las 25 carpetas de primer nivel y sus subcarpetas, cada
+una con un README que dice que va y que NO va. Las que todavia no tienen contenido estan ahi a
+proposito, como referencia viva de donde ira cada cosa. Ver
+`07_PRODUCT/RELEASE_CURRENT/skillsmachine-core/decisiones/ADR-0007-arbol-completo-visible.md`.
 
 ## Reglas de arbitraje
 
