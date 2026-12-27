@@ -1,0 +1,553 @@
+==========
+00.00_METADATOS_DEL_DOCUMENTO
+==========
+
+ID_UNICO..........: SESSION.LEARNING.REVIEW.01.00
+NOMBRE_SUGERIDO...: SESSION.LEARNING.REVIEW.ACTIVE.txt
+VERSION...........: v1.0-DRAFT
+FECHA.............: 2026-06-03
+CIUDAD............: Santiago, Chile
+UBICACION_SISTEMA.: 08_DOCUMENTATION/00_MAP_OF_CONTENT
+AUTOR_HUMANO......: PABLO
+ESTADO............: ACTIVE_DRAFT
+
+ALCANCE...........:
+Define un modulo de revision de aprendizaje de sesion para detectar oportunidades de crear,
+actualizar o mejorar Skills/GRC a partir del chat activo, outputs terminales y fricciones reales.
+
+NO_CUBRE..........:
+No crea canon automaticamente.
+No modifica Skills/GRC sin decision humana.
+No reemplaza SESSION_CLOSE.
+No reemplaza BACKLOG.
+No decide merges, deletes o deprecaciones por si mismo.
+
+DEPENDENCIAS......:
+16_SOURCES/SKILLS/01.SKILLS/29.SKILL.CRITICAL_FEEDBACK.txt
+02_IDEAS/SKILLS_PROPOSED/SKILL_GRC.CANDIDATES.ACTIVE.txt
+08_DOCUMENTATION/00_MAP_OF_CONTENT/DOMAIN.REGISTRY.ACTIVE.txt
+08_DOCUMENTATION/00_MAP_OF_CONTENT/ARTIFACT.REGISTRY.ACTIVE.txt
+08_DOCUMENTATION/00_MAP_OF_CONTENT/CONTEXT.COMPOSER.RULES.ACTIVE.txt
+
+WHOAMI_REFRESH_IN_THIS_FILE=SUPERSEDED
+WHOAMI_ACTIVE_CANON=NO
+WHOAMI_REFRESH_REQUIRED=NO
+Historical session notes below that say to refresh WHOAMI with BATON are not current product rules.
+
+==========
+01.00_OBJETIVO
+==========
+
+El modulo SESSION_LEARNING_REVIEW se ejecuta como parte conceptual de SESSION_CLOSE.
+
+Su funcion es revisar lo ocurrido en la sesion y detectar:
+- reglas repetidas por el humano;
+- correcciones recurrentes;
+- fricciones operativas;
+- gaps de contexto;
+- oportunidades de Skill;
+- oportunidades de GRC;
+- posibles patches a artefactos existentes;
+- conflictos entre artefactos;
+- deuda tecnica emergente.
+
+==========
+02.00_CONTRATO_DURO
+==========
+
+Este modulo solo produce candidatos y recomendaciones.
+
+No puede:
+- crear Skills automaticamente;
+- crear GRC automaticamente;
+- modificar canon sin aprobacion humana;
+- borrar artefactos;
+- fusionar artefactos;
+- marcar deprecated sin revision.
+
+Toda mejora debe ir primero a backlog o a una minibattle explicita.
+
+==========
+03.00_FORMATO_DE_SALIDA
+==========
+
+La revision debe producir:
+
+01.00_DICTAMEN
+02.00_OPORTUNIDADES_DE_SKILL
+03.00_OPORTUNIDADES_DE_GRC
+04.00_PATCHES_A_ARTEFACTOS_EXISTENTES
+05.00_CONFLICTOS_Y_DUPLICIDAD
+06.00_DEUDA_TECNICA
+07.00_BACKLOG_PROPUESTO
+08.00_RECOMENDACION
+09.00_NEXT_ACTION
+
+==========
+04.00_CRITERIOS_DE_DETECCION
+==========
+
+Detectar candidatos si aparece cualquiera de estas senales:
+- el humano corrige la misma regla mas de una vez;
+- la IA pregunta algo que deberia estar en un artefacto;
+- aparece una convencion operacional recurrente;
+- se crea un workaround que deberia ser proceso;
+- una carpeta output necesita regla de uso;
+- un script necesita contrato;
+- un warning se repite;
+- un concepto aparece como termino de arte;
+- hay conflicto entre Skills/GRC/Usecases.
+
+==========
+05.00_INTEGRACION_CON_SESSION_CLOSE
+==========
+
+SESSION_CLOSE debe incluir una etapa final opcional:
+
+SESSION_LEARNING_REVIEW:
+- revisar sesion activa;
+- detectar candidatos;
+- clasificar prioridad;
+- actualizar backlog si procede;
+- proponer minibattle siguiente;
+- no modificar canon salvo instruccion explicita.
+
+==========
+06.00_ANTIPATRONES
+==========
+
+- Crear microSkills por cada conversacion.
+- Convertir cada preferencia de estilo en Skill.
+- Actualizar canon durante una sesion sin cierre.
+- Usar aprendizaje de sesion para justificar cambios no revisados.
+- Cerrar sin backlog cuando se detecto oportunidad real.
+- Mezclar feedback critico con halago o motivacion.
+
+==========
+07.00_CHANGELOG
+==========
+
+2026-06-03, v1.0-DRAFT
+- Creacion inicial del modulo SESSION_LEARNING_REVIEW.
+
+==========
+FIN_DEL_DOCUMENTO
+==========
+
+==========
+MB-GRC-033D_FOCUS_DRIFT_LEARNING_SIGNAL
+==========
+
+DATE..............: 2026-06-16
+STATUS............: ACTIVE
+LAYER.............: SESSION_LEARNING_REVIEW
+PURPOSE...........:
+Detectar como aprendizaje formal cuando la IA pierde el foco operativo de PS.SkillsMachine,
+omite el usecase aplicable, trata outputs generados como canon, o salta a desarrollo técnico
+sin validar primero el encuadre de sesión.
+
+SIGNAL............:
+Registrar candidato de mejora cuando ocurra cualquiera de estas señales:
+
+- El humano corrige que PS.SkillsMachine se usa por 07_PRODUCT/USECASES.
+- El humano recuerda que HUMAN es la capa de lectura prioritaria humana.
+- La IA propone crear documentación rectora dentro de 07_PRODUCT/USECASES.
+- La IA trata 07_PRODUCT/USECASES como canon primario en vez de output generado/subible.
+- La IA salta a scripts, branches, commits, RADAR, Nightshift o desarrollo técnico sin declarar USECASE_DETECTED.
+- La IA pide todo el repositorio o RADAR FULL por costumbre, sin justificar necesidad.
+- La IA confunde un laboratorio técnico con el propósito central de SkillsMachine.
+- La IA propone crear microSkills o microGRC sin revisar artefactos existentes y backlog.
+
+REQUIRED_REVIEW_OUTPUT:
+Cuando se detecte focus drift, SESSION_LEARNING_REVIEW debe producir:
+
+1. FOCUS_DRIFT_DETECTED:
+   YES/NO.
+
+2. CORRECTED_BY_HUMAN:
+   Regla corregida por el humano.
+
+3. ROOT_CAUSE:
+   Falta de HUMAN, falta de Context Composer, prompt usecase incompleto,
+   mal uso de output generado, o ejecución técnica prematura.
+
+4. PATCH_TARGET:
+   HUMAN, 08_DOCUMENTATION/00_MAP_OF_CONTENT, 16_SOURCES/SKILLS, 16_SOURCES/GRC, usecase prompt source, registry, BUILD,
+   .gitignore, Temp policy, o backlog.
+
+5. BACKLOG_OR_MINIBATTLE:
+   Registrar candidato o proponer minibattle explícita.
+
+6. NO_CANON_AUTO:
+   Confirmar que no se crea ni modifica canon sin instrucción humana o minibattle aprobada.
+
+SESSION_CLOSE_RULE:
+Al cerrar sesión, si hubo focus drift corregido por el humano,
+debe evaluarse explícitamente si corresponde patch a HUMAN, Context Composer,
+Session Learning, prompts de usecase o políticas de outputs generados.
+
+DONE_WHEN.........:
+La revisión de aprendizaje captura el desvío de foco como insumo de mejora estructural,
+sin crear canon automáticamente y sin convertir cada incidente en microSkill.
+
+==========
+FIN_MB-GRC-033D_FOCUS_DRIFT_LEARNING_SIGNAL
+==========
+
+----------
+SESSION_LEARNING_MB_SM_043C
+----------
+
+FECHA........................: 2026-07-01
+ORIGEN.......................: SESSION_CONTINUE startup correction
+LEARNING_TYPE................: OPERATIONAL_FAILURE_REVIEW
+SUMMARY......................: SESSION_CONTINUE startup must be driven by usecase package plus project BATON/WHOAMI/equivalent containing PROJECT_ROOT and TEMP_PATH. The assistant must generate an immediate compact context-pack script, clear TEMP_PATH, consolidate relevant files into up to 10 IA-readable files, emit compact AI_TAIL output, and not proceed to agents without human authorization.
+STATUS.......................: CAPTURED_PENDING_HUMAN_PRIORITIZATION
+
+========== MB-SM-043K_POST_TEMP_PATCH_SESSION_STATE_REFRESH ==========
+DATE_LOCAL=2026-07-01
+LEARNINGS:
+1. Root naming changes require live reference maps, not raw historical maps.
+2. Generated, historical, log, backup and clone outputs must be excluded from rename decision maps unless explicitly audited.
+3. Temp root cleanup path:
+   - audit root state,
+   - patch live references,
+   - validate precise references excluding SyS\Temp false positives,
+   - commit patch,
+   - remove empty root Temp only after commit/push confirmation.
+4. Write-Progress is sufficient for long PowerShell scripts in the user's TOVS workflow.
+5. PowerShell scripts must avoid ambiguous Sort-Object syntax; use explicit hashtable sort expressions.
+6. Scripts must not count Temp\ inside SyS\Temp\ as a legacy root Temp hit.
+7. User manually commits and pushes; scripts may prepare commit-ready gate but must not commit/push.
+==========
+
+========== MB-SM-044C_SESSION_STATE_REFRESH_AFTER_POWERSHELL_GATE ==========
+DATE_LOCAL=2026-07-01
+LEARNINGS:
+1. Downloadable PowerShell script generation must be backed by repository syntax validation.
+2. Validate-System is the right enforcement point because it already runs at pre-commit.
+3. PowerShell parser-based validation detects syntax errors without executing audited scripts.
+4. SyS\Temp outputs should remain excluded from repository syntax scans.
+5. IA.History should remain excluded from tooling scans unless explicitly needed.
+6. After this gate, repeated Sort-Object/parser-error regressions should be caught before commit.
+DECISION:
+- TD-SM-SCRIPT-VALIDATE-002 is closed.
+- Next strategic choice is line endings versus Nightshift Temp references.
+==========
+
+========== MB-SM-046C_SESSION_STATE_REFRESH_AFTER_SKILL_GRC_PATCH ==========
+DATE_LOCAL=2026-07-01
+LEARNINGS:
+1. The existing Skills/GRC architecture was sufficient; no new Skill/GRC was required for the PowerShell method.
+2. Patch-first is preferred over creating new Skills/GRCs when an existing owner naturally exists.
+3. The PowerShell method must be explicit in both Skill-level behavior and GRC/control-level evidence requirements.
+4. AI Tail is not only a formatting convention; it is an audit/control surface.
+5. Write-Progress is now part of the expected human-observable execution contract.
+6. Commit-ready gate must remain separate from actual commit/push.
+DECISION:
+- PowerShell methodology has been formalized in existing Skills/GRCs.
+- Continue using downloadable scripts with SyS\Temp and AI Tail standard for this repo.
+==========
+
+========== MB-SM-045E_SESSION_STATE_REFRESH_AFTER_LINE_ENDING_CORE_CLEANUP ==========
+DATE_LOCAL=2026-07-01
+LEARNINGS:
+1. Line-ending cleanup must be audit-first and scope-segmented.
+2. In this repository, core.autocrlf=true plus .gitattributes can make byte-level normalization produce no Git commit even when working-tree bytes are rewritten.
+3. The reliable success criterion is not whether a commit is produced; it is post-audit CORE_MIXED_COUNT=0 with Validate-System PASS and clean final.
+4. Never use git add --renormalize . in this repo without a specific minibattle and explicit human authorization.
+5. Generated bundles, logs, backups and labs must be excluded from core line-ending normalization.
+6. Ignored CORE_CLONE files must not be forced into Git merely because they appeared in a normalization allowlist.
+DECISION:
+- TD-SM-LINEEND-001 = CLOSED_FOR_CORE.
+- Remaining mixed line endings are deferred by scope, not blockers.
+==========
+
+========== MB-SM-048A_SESSION_CLOSE_STATUS_REFRESH ==========
+DATE_LOCAL=2026-07-01
+SKILL_GRC_LEARNING_REVIEW:
+- NEW_GRC_CANDIDATES: NONE. Existing Skills/GRCs were sufficient after MB-SM-046B patch.
+- GRC_IMPROVEMENT_CANDIDATES: Review whether GRC.SCRIPT_EXECUTION_STAGING should explicitly reference AI Tail and Write-Progress in a future patch.
+- SKILL_IMPROVEMENT_CANDIDATES: Re-audit Skill/GRC method coverage after MB-SM-046B if strict coverage is desired.
+- OPERATIONAL_RULES_TO_CANONIZE: Already canonized/formalized in MB-SM-046B.
+- DO_NOT_CANONIZE: Do not global-normalize historical/generated/lab line endings now.
+- CANDIDATES_REGISTER_UPDATED: YES, via backlog/status refresh in this minibattle.
+- NEXT_GRC_OR_SKILL_ACTION: MB-SM-046D_REAUDIT_SKILL_GRC_METHOD_COVERAGE_READONLY, optional after close.
+==========
+
+========== MB-SM-051B_SESSION_CLOSE_HARDENING_SOURCE_PATCH ==========
+DATE_LOCAL=2026-07-01
+SKILL_GRC_LEARNING_REVIEW:
+- NEW_GRC_CANDIDATES: NONE. Existing GRC.DRAGONFLYFOCUS and Project Lifecycle are the correct owners.
+- GRC_IMPROVEMENT_CANDIDATES: GRC.DRAGONFLYFOCUS requires explicit Session Close visible-decision rule.
+- SKILL_IMPROVEMENT_CANDIDATES: 22.SKILL.PROJECT_LIFECYCLE_POLICY requires mandatory accumulated-close output rule.
+- OPERATIONAL_RULES_TO_CANONIZE: Formal close must show accumulated debt/backlog/ideas/done/missing/current/path and saved-vs-pending status.
+- DO_NOT_CANONIZE: Do not patch generated 07_PRODUCT/USECASES delivery files manually.
+- CANDIDATES_REGISTER_UPDATED: YES.
+- NEXT_GRC_OR_SKILL_ACTION: Run post-rebuild audit MB-SM-051C to confirm 02.SESSION_CLOSE coverage.
+==========
+
+========== MB-SM-052A_CROSS_RUNTIME_EXECUTION_CONTRACT ==========
+DATE_LOCAL=2026-07-01
+SKILL_GRC_LEARNING_REVIEW:
+- NEW_SKILL_CREATED: SKILL.HUMAN_CONTROLLED_SCRIPT_EXECUTION.txt
+- NEW_GRC_CREATED: GRC.CROSS_RUNTIME_EXECUTION_CONTRACT.txt
+- RATIONALE: PowerShell method must be expressed as a shell/runtime-agnostic human-controlled execution contract.
+- OPERATIONAL_RULE_CANONIZED: AI gives executable, human saves in project TEMP, human runs from VS Code/terminal, AI_TAIL is returned, AI proceeds from evidence.
+- ADAPTER_RULE_CANONIZED: Tools that cannot emit AI_TAIL must declare limitations and recommend wrappers/adapters.
+- DO_NOT_CANONIZE: Do not treat PowerShell-specific implementation details as sufficient for Python/Bash/Node/Power Query without adapter declaration.
+- NEXT_GRC_OR_SKILL_ACTION: Run a future compliance audit over project scripts for cross-runtime AI_TAIL conformance.
+==========
+
+========== MB-SM-052C_PATCH_USECASE_REGISTRY_CROSS_RUNTIME ==========
+DATE_LOCAL=2026-07-01
+SKILL_GRC_LEARNING_REVIEW:
+- FINDING: New cross-runtime Skill/GRC existed in source but did not propagate to generated 07_PRODUCT/USECASES outputs.
+- ROOT_CAUSE: USECASE.REGISTRY.json did not include the new source artifacts in usecase bundle inputs.
+- ACTION: Registry patched and BUILD.ps1 rerun.
+- RULE: Source Skill/GRC creation is not complete until generated usecase outputs contain the intended contract markers.
+- NEXT_GRC_OR_SKILL_ACTION: Verify propagation and refresh WHOAMI after commit.
+==========
+
+========== MB-SM-052D_PATCH_GLOBAL_SKILL_VERSION_REGISTRY ==========
+DATE_LOCAL=2026-07-01
+SKILL_GRC_LEARNING_REVIEW:
+- FINDING: USECASE.REGISTRY propagation requires GLOBAL.SKILL.VERSION.REGISTRY registration first.
+- ROOT_CAUSE: New Skill/GRC were created and committed, but global version registry was not updated in MB-SM-052A.
+- ACTION: Patch global registry and rerun BUILD.ps1.
+- RULE: Creating a new Skill/GRC requires source file + global version registry + usecase registry/build propagation.
+- NEXT_GRC_OR_SKILL_ACTION: Add future checklist/gate for new Skill/GRC creation.
+==========
+
+========== MB-SM-052E_TEXT_PATCH_GLOBAL_VERSION_REGISTRY ==========
+DATE_LOCAL=2026-07-01
+SKILL_GRC_LEARNING_REVIEW:
+- FINDING: Object-clone patch did not persist new entries in GLOBAL.SKILL.VERSION.REGISTRY.json; diff showed only newline.
+- ACTION: Apply direct text patch anchored before GRC.DRAGONFLYFOCUS and validate JSON.
+- RULE: When registry patch reports entries added, verify diff contains actual new file paths before trusting build.
+- NEXT_GRC_OR_SKILL_ACTION: Add registry patch verification to future new Skill/GRC creation workflow.
+==========
+
+========== MB-SM-052I_FORMAL_SESSION_CLOSE_STATUS_BATON_BACKLOG::08_DOCUMENTATION\00_MAP_OF_CONTENT\SESSION.LEARNING.REVIEW.ACTIVE.txt ==========
+DATE_LOCAL=2026-07-01 17:15
+SKILL_GRC_LEARNING_REVIEW:
+- NEW_GRC_CANDIDATES: NONE. GRC.CROSS_RUNTIME_EXECUTION_CONTRACT was already created and propagated in this session.
+- GRC_IMPROVEMENT_CANDIDATES: Consider enhancing new Skill/GRC creation workflow to require source + GLOBAL.SKILL.VERSION.REGISTRY + USECASE.REGISTRY + BUILD + generated-output match verification.
+- SKILL_IMPROVEMENT_CANDIDATES: Consider adding runtime templates for PowerShell, Python, Bash and Node under a formal templates location.
+- OPERATIONAL_RULES_TO_CANONIZE: Future close/minibattle continuity commits should update BATON and WHOAMI together when readiness checks both against HEAD.
+- DO_NOT_CANONIZE: Do not turn every one-off script into canon; keep SyS\Temp scripts operational unless promoted explicitly.
+- CANDIDATES_REGISTER_UPDATED: YES.
+- NEXT_GRC_OR_SKILL_ACTION: Run MB-SM-053A_NEW_SKILL_GRC_CREATION_GATE_READONLY.
+==========
+
+========== MB-SM-052J_ENRICH_SKILL_GRC_LEARNING_CANDIDATES::08_DOCUMENTATION\00_MAP_OF_CONTENT\SESSION.LEARNING.REVIEW.ACTIVE.txt ==========
+DATE_LOCAL=2026-07-01 17:20
+STATUS=LEARNING_CANDIDATES_ENRICHED_FOR_NEXT_INSTANCE
+CONTEXT:
+The human explicitly requested visible recommendations to update, improve, or create Skills/GRCs and to save them for a future instance.
+NEW_GRC_CANDIDATES:
+1. GRC.NEW_SKILL_GRC_CREATION_GATE
+   PURPOSE: Enforce that any new Skill/GRC creation includes source file, GLOBAL.SKILL.VERSION.REGISTRY.json, USECASE.REGISTRY.json, BUILD.ps1 run, generated-output match verification, Validate-System, RADAR, BATON+WHOAMI same-head refresh and readiness.
+   REASON: MB-SM-052B/052C/052D/052E showed that creating source files alone is insufficient.
+2. GRC.AI_TAIL_SCRIPT_COMPLIANCE_GATE
+   PURPOSE: Read-only gate to detect scripts without AI_TAIL, without failure-tail, with git add dot, auto-commit, auto-push, ambiguous TEMP, or no dirty-set gate.
+   REASON: Prevent runtime/tool drift across ChatGPT, Codex and Claude.
+GRC_IMPROVEMENT_CANDIDATES:
+1. GRC.CROSS_RUNTIME_EXECUTION_CONTRACT
+   IMPROVEMENT: Add mandatory evidence fields for adapter limitation declarations and examples for SQL, Power Query, Excel/VBA and Docker wrapper patterns.
+2. GRC.UNKNOWN_WORKTREE_STATE_HARD_STOP
+   IMPROVEMENT: Add explicit classification flow for generated 07_PRODUCT/USECASES outputs vs source registries when build dirties generated files.
+3. GRC.DRAGONFLYFOCUS
+   IMPROVEMENT: Add session-close exception language allowing multiple closure sections while keeping one active NEXT_ACTION.
+SKILL_IMPROVEMENT_CANDIDATES:
+1. SKILL.HUMAN_CONTROLLED_SCRIPT_EXECUTION
+   IMPROVEMENT: Add canonical templates per runtime and explicit command examples for pwsh, python, bash and node.
+2. SKILL.PROJECT_LIFECYCLE_POLICY
+   IMPROVEMENT: Clarify that final continuity refresh should update BATON and WHOAMI in one commit when readiness checks both against HEAD.
+3. SKILL.RADAR
+   IMPROVEMENT: Add a note that RADAR freshness can be satisfied after final commit even when BATON/WHOAMI are committed together.
+4. SKILL.MANIFEST_PATH_SEMANTICS
+   IMPROVEMENT: Add a warning against object-clone registry patching without diff-path verification.
+OPERATIONAL_RULES_TO_CANONIZE:
+- Source-created is not done until generated usecase outputs contain the intended markers.
+- Registry patch success requires diff evidence of actual path additions.
+- BATON and WHOAMI must be refreshed together for final readiness when both are required fresh against HEAD.
+- Runtime adapters are allowed, but they must declare AI_TAIL support or wrapper limitation explicitly.
+DO_NOT_CANONIZE:
+- Do not canonize every temporary SyS\Temp script.
+- Do not canonize session-specific timestamps as doctrine.
+- Do not overfit SkillsMachine governance work into CloseReport delivery scope.
+CANDIDATES_REGISTER_UPDATED: YES
+NEXT_GRC_OR_SKILL_ACTION:
+Run MB-SM-053A_NEW_SKILL_GRC_CREATION_GATE_READONLY in the next SkillsMachine governance session.
+==========
+
+==========
+LL-ARTIFACT-PATH-CUSTODY-001
+==========
+
+RECORD_ID.........: LL-ARTIFACT-PATH-CUSTODY-001
+SOURCE_TASK.......: MB-SM-081A_TRANSVERSAL_EVIDENCE_INTEGRITY_PATH_GOVERNANCE
+WORK_CODE.........: SM.R3.7.C.001
+ORIGIN_PROJECT....: KT.MovemAcc
+ORIGIN_TASKS......: KTMA_TASK060;KTMA_TASK062;KTMA_TASK063;KTMA_TASK064;KTMA_SPECIALIST_003
+DETECTION_DATE....: 2026-10-27 America/Santiago
+EVIDENCE_DATES....: 2026-10-19;2026-10-21;2026-10-27
+INCIDENT_CATEGORY.: ARTIFACT_CUSTODY;PATH_RESOLUTION;DELIVERY_VERIFICATION;MANIFEST_DRIFT
+STATUS............: CAPTURED_PENDING_IMPLEMENTATION
+AUTHORITY_CLASS...: TRANSVERSAL_LEARNING_RECORD;NOT_SKILL;NOT_GRC;NOT_RUNTIME_CONTROL
+IMPLEMENTED.......: NO
+
+01.00_SYMPTOMS_AND_AFFECTED_ARTIFACTS
+- A Windows absolute destination containing private-use Unicode substitutions was
+  persisted as a workspace-relative filename under the KT.MovemAcc repository.
+- TASK060 evidence persisted in a packaged-application cache whose logical Windows
+  view and physical package-cache view do not have equivalent WSL2 accessibility.
+- TASK062 was reported as delivered to Downloads although the declared destination
+  did not exist and the physical file was an untracked malformed root filename.
+- SPECIALIST_003 outputs persisted and matched their observed original hashes, but
+  durable custody and registry ownership were not established.
+- Six of thirteen MORCH manifest records did not match their physical counterparts
+  at the 2026-10-27 forensic cut; no hash was auto-adopted.
+- TASK063/TASK064 local execution records were not found in the bounded search.
+  This absence does not prove that the tasks never occurred.
+
+02.00_VERIFIED_CAUSES
+- F-001: U+F03A was used instead of ASCII colon and U+F05C instead of ASCII
+  backslash; the resulting string was not a valid Windows absolute path and was
+  accepted as a repository-relative filename.
+- F-002: Codex packaged-application virtualization exposed TASK060 through a
+  logical local path while WSL2 could read the physical package-cache path only.
+- F-003: delivery success was asserted without independent post-write verification
+  of the declared physical destination.
+- F-008: documentary path guidance existed, but no executable regression control
+  covering the observed Unicode/path-custody failure was identified.
+
+03.00_PROBABLE_CAUSES
+- Producer/report logic trusted the requested destination string or tool success
+  instead of canonicalizing the actual created object and comparing file identity.
+- Destination configuration did not bind logical path, physical path, permitted
+  root, persistence class, and post-write receipt in one fail-closed transaction.
+- Manifest maintenance and evidence delivery lacked a common artifact identity and
+  reconciliation contract.
+
+04.00_UNVERIFIED_HYPOTHESES
+- The private-use substitutions may have originated in UI/clipboard/font or tool
+  serialization. No causal event trace proves which component introduced them.
+- TASK063/TASK064 records may exist outside the bounded local search, may have been
+  ephemeral, renamed, moved, or never persisted. No conclusion is adopted.
+
+05.00_CONSEQUENCES
+OPERATIONAL:
+- Declared paths could not be trusted as proof of existence or accessibility.
+- Cache-only evidence was at risk of cleanup, package reset, or cross-runtime loss.
+- Reconciliation completeness was overstated: TASK062 documented two cases
+  explicitly while thirty remained aggregated.
+GOVERNANCE:
+- Tool success, artifact existence, custody, adoption and acceptance were conflated.
+- Untracked status was treated ambiguously: neither proof of absence nor adoption.
+- Manifest drift could invite blind hash replacement without provenance review.
+
+06.00_DETECTION_WEAKNESSES
+- No code-point validation for Windows drive separators.
+- No canonical-root/real-object check before creation.
+- No post-write receipt binding requested path to actual path, size and SHA-256.
+- No Windows/WSL2 round-trip oracle where dual-runtime access was required.
+- No persistence-class or retention gate distinguishing application cache from
+  durable private custody.
+- No case-level evidence completeness gate for aggregate reconciliation claims.
+
+07.00_MANDATORY_LESSON
+No artifact may be declared successfully delivered solely because a tool reported
+that it wrote a file. Delivery requires verification of the actual physical
+destination, identity, persistence class, accessibility and integrity.
+
+08.00_PROHIBITIONS
+- Do not report PASS for a nonexistent declared destination.
+- Do not treat disposable application caches as guaranteed durable custody.
+- Do not assume logical Windows paths are physically accessible from WSL2.
+- Do not silently normalize Unicode path characters; reject ambiguity and preserve
+  the original attempted value as evidence.
+- Do not auto-adopt changed manifest hashes without validating provenance.
+- Do not treat an untracked file as missing or as officially adopted.
+- Do not declare complete reconciliation from aggregate counts when case-level
+  evidence is required.
+
+09.00_PREVENTIVE_CONTROLS_AND_TESTS
+- Implement the Artifact & Location Registry and Path Guard contracts specified in
+  `00_HUMAN/DECISIONS/ARTIFACT.PATH.CUSTODY.IMPLEMENTATION.CONTRACT.MB-SM-081A.txt`.
+- Required regression classes: valid Windows/WSL paths; malformed drive syntax;
+  U+F03A/U+F05C and other confusables; workspace-relative absolute-path escape;
+  allowed-root rejection; junction/symlink redirection; cache-versus-durable
+  custody; collision; write-then-missing; size/hash mismatch; manifest drift;
+  aggregate-without-case-evidence; and a valid positive delivery.
+
+10.00_STOP_REMEDIATION_ROLLBACK_VERIFICATION
+STOP_CONDITIONS:
+- ambiguous canonical path or file identity;
+- destination outside an explicit allowlist;
+- private-use/confusable separators;
+- cache custody presented as durable custody;
+- requested path and actual created object do not reconcile;
+- pre-existing destination collision without an overwrite grant;
+- missing provenance for a manifest hash change;
+- protected/private evidence classification unresolved.
+REMEDIATION_REQUIREMENTS:
+- inventory first; exact allowlist; immutable before-state; no financial mutation;
+  independent post-change verification; separately authorized move/copy/delete;
+  explicit handling of conflicts and case-level gaps.
+ROLLBACK_REQUIREMENTS:
+- reversible operation plan; source preserved until acceptance; before/after hashes;
+  registry event history; no destructive cleanup until HUMAN authorizes exact paths.
+VERIFICATION_AUTHORITY:
+- HUMAN acceptance remains superior; independent read-only verifier checks physical
+  destination, identity, integrity, accessibility, custody and registry consistency.
+
+11.00_APPLICABILITY_AND_REFERENCES
+APPLIES_TO........: ALL_PROJECTS_USING_WINDOWS_WSL2_CODEX_OR_MULTI_RUNTIME_DELIVERY
+GOVERNANCE_REFERENCES_WITH_OBSERVED_STATUS:
+- 16_SOURCES/SKILLS/00.MENU/00.SKILL.MENU.ACTIVE.txt [v1.0-CANON].
+- 16_SOURCES/SKILLS/01.SKILLS/SKILL.PROJECT_INFORMATION_ARCHITECTURE.txt [CANON].
+- 16_SOURCES/SKILLS/01.SKILLS/SKILL.MANIFEST.PATH_SEMANTICS.txt [ACTIVE v1.2].
+- 16_SOURCES/SKILLS/01.SKILLS/SKILL.REGISTRY.ALIGNMENT_AFTER_MIGRATION.txt [ACTIVE].
+- 16_SOURCES/SKILLS/01.SKILLS/SKILL.REPO.TEMP_ARTIFACT_MANAGEMENT.txt [ACTIVE v1.4].
+- 16_SOURCES/SKILLS/01.SKILLS/21.SKILL.OPERATIONAL_ARTIFACTS_POLICY.txt
+  [v1.3-DRAFT header with appended ACTIVE_RULE sections; status conflict preserved].
+- 16_SOURCES/SKILLS/01.SKILLS/28.SKILL.BASH.WSL2.txt [active-menu reference].
+- 16_SOURCES/GRC/00.POLICIES/POLICY.OPERATIONAL_ARTIFACT_RETENTION_AND_HYGIENE.txt
+  [v0.1-DRAFT; supporting policy reference, not silently promoted].
+EVIDENCE_REFERENCES:
+- Codex Desktop response task KTMA_SPECIALIST_EVIDENCE_PATH_FORENSICS_20261027,
+  forensic findings F-001 through F-009, 2026-10-27.
+- TASK060 physical Windows path:
+  C:\Users\aazcl\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\LocalCache\Local\KT.MovemAcc\private_evidence\KTMA_TASK060\KTMA_TASK060_FINANCIAL_ACCEPTANCE_MATRIX.jsonl
+  WSL path:
+  /mnt/c/Users/aazcl/AppData/Local/Packages/OpenAI.Codex_2p2nqsd0c76g0/LocalCache/Local/KT.MovemAcc/private_evidence/KTMA_TASK060/KTMA_TASK060_FINANCIAL_ACCEPTANCE_MATRIX.jsonl
+  SHA256 53ba4c1870b2c71c257187bc9c0a97452e6238e39fe554ce26ff5b8f479de91d.
+- TASK062 physical malformed Windows path:
+  C:\01. GitHub\Kumquat.TECH\KT.MovemAcc\CUsersaazclDownloadsKTMA_TASK062_STRUCTURAL_HIERARCHY_RECONCILIATION_REPORT.md
+  WSL path:
+  /mnt/c/01. GitHub/Kumquat.TECH/KT.MovemAcc/CUsersaazclDownloadsKTMA_TASK062_STRUCTURAL_HIERARCHY_RECONCILIATION_REPORT.md
+  SHA256 77db9a5e184db010b12238ce1744b7814212eeb0914a5d75cf88c4d2a1094148.
+- SPECIALIST_003 brief Windows path:
+  C:\01. GitHub\Kumquat.TECH\KT.MovemAcc\08_EVIDENCE\REPORTS\KTMA_SPECIALIST_003_FINANCIAL_RULE_DECISION_BRIEF.md
+  WSL path:
+  /mnt/c/01. GitHub/Kumquat.TECH/KT.MovemAcc/08_EVIDENCE/REPORTS/KTMA_SPECIALIST_003_FINANCIAL_RULE_DECISION_BRIEF.md
+  SHA256 e0f5d32c99ac69bd68af835a217d4057af2f0f202853297222ec6754553aa628.
+- SPECIALIST_003 mapping Windows path:
+  C:\01. GitHub\Kumquat.TECH\KT.MovemAcc\08_EVIDENCE\REPORTS\KTMA_SPECIALIST_003_UNIFIED_72_TARGET_MAPPING.csv
+  WSL path:
+  /mnt/c/01. GitHub/Kumquat.TECH/KT.MovemAcc/08_EVIDENCE/REPORTS/KTMA_SPECIALIST_003_UNIFIED_72_TARGET_MAPPING.csv
+  SHA256 fbd3b41de4f12d48330d36ddb88de1e8f696fc3357d4000b547a17c63a0ac8a9.
+
+12.00_AUTHORITY_CONFLICTS_AND_DISPOSITION
+- NTV v1.2 carries HUMAN_APPROVED_OFFICIAL content status but the observed
+  SkillsMachine copy is an untracked 07_PRODUCT/USECASES artifact and is not registered in
+  the canonical active menu. Content approval is not treated as installation proof.
+- SKILL-TRANSVERSAL-QA and both observed KT.MovemAcc QA profiles declare candidate,
+  not installed/not official status. They are supporting criteria only.
+- This record does not promote, install, or alter any Skill/GRC status. Reconciliation
+  requires a separate HUMAN-authorized authority/adoption task.
+
+FIN_LL-ARTIFACT-PATH-CUSTODY-001
+==========

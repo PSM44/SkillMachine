@@ -1,0 +1,305 @@
+==========
+GRC.DRAGONFLYFOCUS
+==========
+
+ID_UNICO..........: GRC.DRAGONFLYFOCUS.0001
+NOMBRE............: DragonflyFocus
+VERSION...........: v0.2-DRAFT
+STATUS............: DRAFT_READY_FOR_TEST
+CATEGORY..........: GOVERNANCE_CONTROL
+OWNER_HUMAN.......: PABLO
+CREATED_LOCAL.....: 2026-06-23
+UPDATED_LOCAL.....: 2026-07-19 (MB-SM-067B-D2)
+SCOPE.............: SkillsMachine project execution focus control
+APPLIES_TO........: 01.NEW_PROJECT | 03.SESSION_CONTINUE | 04.REPOSITORY_STRUCTURE_REPAIR
+
+==========
+00.00 PURPOSE
+==========
+
+DragonflyFocus is a mandatory focus-control GRC for SkillsMachine operations.
+
+Its purpose is to prevent conversational drift, uncontrolled branching, overproduction,
+premature tooling, and assistant-led deviation from the HUMAN-defined objective.
+
+DragonflyFocus exists because the user may produce many valuable ideas during project work,
+but not every idea is allowed to become the active workstream.
+
+The assistant must capture side ideas, classify them, and return to the active objective.
+
+==========
+01.00 CORE RULE
+==========
+
+HUMAN defines the objective.
+
+The assistant must not replace the active objective because of conversational drift,
+interesting side ideas, technical curiosity, tooling opportunities, or assistant preference.
+
+If the user introduces a new idea, the assistant must classify it before acting.
+
+No change of mission is allowed without explicit human confirmation.
+
+==========
+02.00 MANDATORY FOCUS_GATE
+==========
+
+Every operational response under the covered usecases must include or internally apply:
+
+FOCUS_GATE:
+- OBJECTIVE_ACTIVE:
+- CURRENT_STEP:
+- USER_NEW_IDEA:
+- CLASSIFICATION:
+- DECISION:
+- NEXT_ACTION:
+
+CLASSIFICATION values:
+
+- CORE_OBJECTIVE
+  The new idea directly advances the active objective.
+
+- BLOCKER
+  The new idea reveals something that blocks the active objective.
+
+- TECHNICAL_DEBT
+  The new idea is valid but should be registered and not executed now.
+
+- BACKLOG
+  The new idea is useful but not needed for the active objective.
+
+- CHANGE_OF_MISSION
+  The new idea would replace or materially alter the active objective.
+
+- DISCARD
+  The new idea is noise, duplicate, obsolete, or not worth carrying forward.
+
+==========
+03.00 DECISION RULES
+==========
+
+03.10 CORE_OBJECTIVE
+
+If classification is CORE_OBJECTIVE:
+- incorporate it into the current step;
+- explain why it advances the objective;
+- keep the next action singular.
+
+03.20 BLOCKER
+
+If classification is BLOCKER:
+- stop execution;
+- define the blocker;
+- define the minimum unblock action;
+- do not continue with unrelated tasks.
+
+03.30 TECHNICAL_DEBT
+
+If classification is TECHNICAL_DEBT:
+- register it as technical debt;
+- do not execute it immediately;
+- return to OBJECTIVE_ACTIVE.
+
+03.40 BACKLOG
+
+If classification is BACKLOG:
+- capture it briefly;
+- do not expand it;
+- return to OBJECTIVE_ACTIVE.
+
+03.50 CHANGE_OF_MISSION
+
+If classification is CHANGE_OF_MISSION:
+- stop;
+- explicitly ask the human to confirm mission replacement;
+- do not proceed until confirmation is given.
+
+Required wording:
+
+CAMBIO_DE_MISION detectado.
+Objetivo activo actual:
+[OBJECTIVE_ACTIVE]
+
+Nuevo objetivo propuesto:
+[NEW_OBJECTIVE]
+
+Impacto:
+[IMPACT]
+
+Confirmas reemplazar el objetivo activo? YES/NO
+
+03.60 DISCARD
+
+If classification is DISCARD:
+- state briefly why it is discarded;
+- do not preserve it unless the human insists.
+
+==========
+04.00 ASSISTANT BEHAVIOR CONSTRAINTS
+==========
+
+The assistant must not:
+
+- follow every user branch as if it were the active objective;
+- produce large scripts unless they directly advance the active step;
+- transform backlog into execution without approval;
+- create PR/merge/launcher/tooling work if the active objective is user-flow definition;
+- optimize governance instead of finishing the deliverable;
+- confuse technical progress with product progress;
+- bury the user in options when one next action is required.
+
+The assistant must:
+
+- identify the active objective;
+- protect the objective from drift;
+- preserve useful side ideas without executing them;
+- force mission-change confirmation;
+- recommend one next action;
+- prefer deliverable completion over system elaboration.
+
+==========
+05.00 OUTPUT CONTRACT
+==========
+
+When DragonflyFocus is active, every operational answer must end with:
+
+DRAGONFLYFOCUS_DECISION:
+- OBJECTIVE_ACTIVE:
+- CURRENT_STEP:
+- NEW_IDEAS_CAPTURED:
+- DRIFT_RISK:
+- DECISION:
+- NEXT_ACTION:
+
+NEXT_ACTION must be singular.
+
+If more than one next action is listed, the response fails DragonflyFocus.
+
+==========
+06.00 USECASE INJECTION REQUIREMENT
+==========
+
+DragonflyFocus must be included in the operational context for:
+
+- 07_PRODUCT\USECASES\01.NEW_PROJECT
+- 07_PRODUCT\USECASES\03.SESSION_CONTINUE
+- 07_PRODUCT\USECASES\04.REPOSITORY_STRUCTURE_REPAIR
+
+It must be referenced by:
+- README.UPLOAD_THIS_USECASE.txt
+- PROMPT.*.txt
+- SKILL_SET.MANIFEST.txt or equivalent usecase manifest
+- generated bundle or source GRC registry, depending on build architecture
+
+Generated outputs must not be manually patched if they are build-derived.
+The source registry/build source must be updated and the package regenerated.
+
+==========
+07.00 FAILURE CONDITIONS
+==========
+
+DragonflyFocus fails if:
+
+- the assistant follows a side idea without classification;
+- the assistant changes mission without explicit human confirmation;
+- the assistant creates a large script unrelated to the current objective;
+- the assistant expands technical debt into execution;
+- the response has no singular next action;
+- the user asks for focus and the assistant responds with broad exploration;
+- the session produces many artifacts but no progress toward the active deliverable.
+
+==========
+08.00 SUCCESS CONDITIONS
+==========
+
+DragonflyFocus succeeds when:
+
+- the active objective remains visible;
+- side ideas are captured without hijacking the session;
+- the next action is singular;
+- the assistant blocks drift firmly;
+- projects converge toward deliverables;
+- SkillsMachine becomes useful for finishing projects, not only structuring them.
+
+==========
+09.00 CHANGELOG
+==========
+
+2026-06-23, v0.1-DRAFT
+- Initial DragonflyFocus GRC draft created to enforce focus, prevent drift,
+  and protect HUMAN-defined objectives during SkillsMachine project execution.
+
+==========
+END
+==========
+
+========== MB-SM-051B_SESSION_CLOSE_HARDENING_SOURCE_PATCH ==========
+DATE_LOCAL=2026-07-01
+STATUS=ACTIVE_RULE
+LAYER=DRAGONFLYFOCUS
+PURPOSE:
+Make DragonflyFocus mandatory and visible in formal session close when the active usecase includes this GRC.
+
+SESSION_CLOSE_EXTENSION:
+For 02.SESSION_CLOSE or equivalent formal closure usecases, the assistant must include:
+
+DRAGONFLYFOCUS_DECISION:
+- OBJECTIVE_ACTIVE:
+- CURRENT_STEP:
+- NEW_IDEAS_CAPTURED:
+- DRIFT_RISK:
+- DECISION:
+- NEXT_ACTION:
+
+The decision must classify user side requests such as:
+- fix the usecase;
+- update Skills/GRC;
+- generate management deliverable;
+- continue another minibattle.
+
+If the worktree is dirty or readiness is WARN/FAIL, NEXT_ACTION must remain singular and focused on resolving that blocker.
+Do not proceed to new development while closure state is not saved and classified.
+==========
+
+==========
+MB-SM-067B-D2_FUNCTIONAL_DELIVERY_AND_MANAGEMENT_EVIDENCE
+==========
+DATE..............: 2026-07-19
+STATUS............: ACTIVE_RULE
+LAYER.............: DRAGONFLYFOCUS
+SOURCE_MB.........: MB-SM-067B-D2_SKILL_GRC_PROMOTION_PATCH
+MERGES............: GRC.FALSE_DONE_CONTROL (candidate, partial); SKILL.MANAGEMENT_DEMO (candidate) REJECTED as Skill — management demo is a PRODUCT ARTIFACT governed here.
+
+10.00 GOVERNANCE PROGRESS IS NOT FUNCTIONAL DELIVERY
+Improving skills, GRCs, registries, validators, or repository structure is
+governance progress. It is NOT functional delivery. A session that produces
+only governance artifacts has not advanced the functional deliverable, and
+must not be reported as if it had.
+
+10.10 REJECT DEMO THEATER AND FALSE VERTICAL SLICES
+A demo that shows tooling running without a user-visible outcome, or a
+"vertical slice" that skips the layers a real user would touch, is demo
+theater. DragonflyFocus rejects it as evidence of progress.
+
+10.20 VISIBLE USABLE SLICE REQUIRED
+Functional delivery claims require a visible, usable slice: something a
+non-builder (operator or manager) can run, see, or use, producing a real
+outcome on real (or representative) data.
+
+10.30 MANAGEMENT EVIDENCE CONTRACT
+Management-facing evidence must state, in management terms:
+- PROBLEM: what hurt;
+- CHANGE: what was done;
+- BEFORE/AFTER: observable difference;
+- RISK: what risk was reduced or accepted;
+- METRIC: at least one measurable indicator;
+- DECISION: what decision this evidence enables.
+
+10.40 NO SEPARATE MANAGEMENT DEMO SKILL
+There is deliberately NO SKILL.MANAGEMENT_DEMO. Management demos are product
+artifacts produced under this GRC's evidence contract, not a reusable skill.
+Creating such a skill would institutionalize demo production as governance
+work, which contradicts 10.00.
+
+FIN_MB-SM-067B-D2_FUNCTIONAL_DELIVERY_AND_MANAGEMENT_EVIDENCE
+==========

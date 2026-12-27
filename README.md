@@ -19,8 +19,8 @@ Importante: este README describe una arquitectura objetivo compatible con el can
 La arquitectura **DSH / Cline + OmniRoute** propone separar claramente cinco responsabilidades:
 
 1. **HUMAN** define intención, autoridad y criterio final.
-2. **GRCLake** define controles obligatorios y límites fail-closed.
-3. **SkillsLake** define cómo operar: routing, ejecución, validación, sandbox, costo y trazabilidad.
+2. **16_SOURCES/GRC** define controles obligatorios y límites fail-closed.
+3. **16_SOURCES/SKILLS** define cómo operar: routing, ejecución, validación, sandbox, costo y trazabilidad.
 4. **EXECUTOR Runtime (DSH / Cline)** actúa como front-end operativo para planificar y ejecutar tareas autorizadas.
 5. **OmniRoute** actúa como backplane de routing para seleccionar modelo, proveedor, modo y contexto según el tipo de trabajo.
 
@@ -72,7 +72,7 @@ Nada en Cline u OmniRoute reemplaza esta capa.
 
 ---
 
-### 3.2 GRCLake — capa de controles obligatorios
+### 3.2 16_SOURCES/GRC — capa de controles obligatorios
 
 Aquí viven los controles que no se negocian durante la ejecución.
 
@@ -90,7 +90,7 @@ OmniRoute puede enrutar una tarea, pero **no puede debilitar GRC**.
 
 ---
 
-### 3.3 SkillsLake — capa de procedimiento operativo
+### 3.3 16_SOURCES/SKILLS — capa de procedimiento operativo
 
 Esta capa define el **how-to** reutilizable.
 
@@ -157,9 +157,9 @@ La política fuente sigue estando en Skills/GRC/HUMAN.
 
 ---
 
-### 3.6 95.AI_MODULES — capa de adapters / transportes
+### 3.6 06_AI_HARNESS/PROVIDERS — capa de adapters / transportes
 
-La carpeta `95.AI_MODULES` representa la capa de integración con motores o herramientas específicas, por ejemplo:
+La carpeta `06_AI_HARNESS/PROVIDERS` representa la capa de integración con motores o herramientas específicas, por ejemplo:
 
 - `01.CODEX_DESKTOP`
 - `02.CLAUDE_CODE`
@@ -171,7 +171,7 @@ En una lectura arquitectónica:
 
 - **Cline** puede ser un canal/agente principal de trabajo.
 - **OmniRoute** puede decidir qué adapter usar.
-- **95.AI_MODULES** contiene los detalles específicos de activación, prompts base y runbooks.
+- **06_AI_HARNESS/PROVIDERS** contiene los detalles específicos de activación, prompts base y runbooks.
 
 ---
 
@@ -209,11 +209,11 @@ El flujo recomendado sería el siguiente:
 | Capa | Responsabilidad principal | No debe hacer |
 |---|---|---|
 | HUMAN | Intención, autoridad, aprobación | Delegar autoridad implícita al runtime |
-| GRCLake | Controles obligatorios | Convertirse en motor de ejecución |
-| SkillsLake | Procedimientos y policy | Reemplazar aprobación humana |
+| 16_SOURCES/GRC | Controles obligatorios | Convertirse en motor de ejecución |
+| 16_SOURCES/SKILLS | Procedimientos y policy | Reemplazar aprobación humana |
 | Cline | Interacción y ejecución asistida | Inventar autoridad o saltarse GRC |
 | OmniRoute | Routing de modelos y contexto | Reescribir policy canónica |
-| 95.AI_MODULES | Adapters y transportes | Definir significado del producto |
+| 06_AI_HARNESS/PROVIDERS | Adapters y transportes | Definir significado del producto |
 
 ---
 
@@ -315,13 +315,13 @@ EXECUTOR Runtime: DSH / Cline (Tooling / Mechanics / Applied Phase)
   |
   +--> Skills policies (routing, execution, validation, sandbox)
   |
-  +--> GRCLake controls (hard gates, authorization, fail-closed rules)
+  +--> 16_SOURCES/GRC controls (hard gates, authorization, fail-closed rules)
   |
   +--> OmniRoute (model/provider/context router: http://127.0.0.1:20128/v1)
           |
           +--> Local models (e.g. Para_DSH maxTokens=32768)
           +--> Cloud models
-          +--> Provider adapters in 95.AI_MODULES
+          +--> Provider adapters in 06_AI_HARNESS/PROVIDERS
   |
   v
 Workspace changes + evidence + validation results
@@ -360,8 +360,8 @@ Ese diseño permite:
 
 Install the local Git pre-commit hook:
 
-    powershell -ExecutionPolicy Bypass -File "./SyS/A_Tools/Validation/Install-PreCommitHook.ps1"
+    powershell -ExecutionPolicy Bypass -File "./18_TOOLS/A_Tools/Validation/Install-PreCommitHook.ps1"
 
 Validate manually:
 
-    powershell -ExecutionPolicy Bypass -File "./SyS/A_Tools/Validation/Validate-SkillMachineNaming.ps1"
+    powershell -ExecutionPolicy Bypass -File "./18_TOOLS/A_Tools/Validation/Validate-SkillMachineNaming.ps1"

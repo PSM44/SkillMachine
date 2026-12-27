@@ -1,0 +1,516 @@
+==========
+GRC.AI_CODE_AGENT_SEQUENTIAL_WORKFLOW
+==========
+
+ID_UNICO..........: GRC.AI_CODE_AGENT_SEQUENTIAL_WORKFLOW.0001
+NOMBRE............: AiCodeAgentSequentialWorkflow
+VERSION...........: v0.4-DRAFT_READY_FOR_TEST
+STATUS............: DRAFT_READY_FOR_TEST
+CATEGORY..........: GOVERNANCE_CONTROL
+OWNER_HUMAN.......: PABLO
+CREATED_LOCAL.....: 2026-06-30
+UPDATED_LOCAL.....: 2026-08-17 (MB-SM-077D)
+SCOPE.............: Cross-project control for Codex and Claude Code task execution in VS Code
+APPLIES_TO........: SkillsMachine and any project where AI code agents execute long-running development tasks
+
+==========
+00.00 PURPOSE
+==========
+
+AiCodeAgentSequentialWorkflow governs how AI code agents such as Codex and Claude Code should execute development tasks inside VS Code or similar IDE workflows.
+
+The goal is to allow AI agents to perform long development tasks while preserving human control over commit decisions, task boundaries, worktree integrity, validation, and final reporting.
+
+==========
+01.00 CORE PRINCIPLE
+==========
+
+AI code agents may develop, validate, and report long-running tasks, but the human owns commit decisions unless explicitly delegated.
+
+Operational form:
+
+IA develops -> IA validates -> IA reports -> IA stops at commit-ready gate -> human reviews -> human commits
+
+The default operating model is not:
+
+IA develops -> IA commits automatically
+
+==========
+02.00 SEQUENTIAL TASK EXECUTION
+==========
+
+Sequentiality remains the safe default for shared and canonical state mutation.
+
+Layered concurrency rule:
+
+NON_CANONICAL_ISOLATED_PROPOSAL_CONCURRENCY=CONDITIONALLY_ALLOWED
+SHARED_STATE_MUTATION_CONCURRENCY=RESTRICTED
+CANONICAL_MUTATION=SINGLE_OWNER_OR_EXPLICITLY_SEQUENCED
+
+For shared-state or canonical mutation, a compliant agent must:
+
+- start one mutating task at a time;
+- restate task ID and objective before work;
+- identify expected files to inspect or modify;
+- avoid mixing changes from different tasks;
+- avoid opportunistic edits outside task scope;
+- finish, validate, and classify the current task before starting the next one.
+
+Independent non-canonical proposal work may run in bounded parallel branches only if:
+
+- isolation is proven;
+- declared write/resource boundaries do not interfere;
+- no branch owns canonical apply authority;
+- branch results converge through controlled integration or selection.
+
+Parallel execution must not be recommended merely for speed.
+Shared-state interference returns execution to sequencing and single ownership.
+This GRC does not create a separate Parallelism control; the layer split lives here.
+
+Valid per-task result classifications:
+
+- PASS
+- PASS_WITH_WARNINGS
+- BLOCKED
+- FAILED
+- SKIPPED_DEPENDENCY_BLOCKED
+
+==========
+03.00 HUMAN COMMIT OWNERSHIP
+==========
+
+By default, Codex and Claude Code must not commit.
+
+Agents may prepare a commit-ready state, but the human performs the commit unless the human explicitly delegates commit authority.
+
+At a commit-ready gate, the agent must report:
+
+- exact files changed;
+- exact files recommended for staging;
+- exact files not to stage;
+- validation result;
+- suggested commit message;
+- known warnings;
+- unresolved blockers;
+- whether push is recommended or not.
+
+Agents must not use:
+
+- git add .
+- git add -A
+- git commit --no-verify
+
+unless the human explicitly instructs otherwise.
+
+==========
+04.00 UNKNOWN WORKTREE STATE
+==========
+
+If an unexpected file, change, dependency, local tool config, generated artifact, or worktree state appears, the agent must stop before continuing.
+
+Unknown worktree state must be classified before the agent proceeds.
+
+UNKNOWN_WORKTREE_STATE = HARD_STOP until classified.
+Classification details remain governed by GRC.UNKNOWN_WORKTREE_STATE_HARD_STOP.txt.
+This section is the sequential-workflow trigger. That GRC is the classification SSOT.
+
+The agent must not:
+
+- stage it;
+- delete it;
+- revert it;
+- ignore it;
+- continue to the next task;
+
+until the state is classified.
+
+Valid classifications include:
+
+- EXPECTED_FOR_CURRENT_TASK
+- INTENTIONAL_LOCAL_ONLY
+- GENERATED_REGENERABLE
+- CANONICAL_SOURCE
+- IGNORED_SAFE_TO_LEAVE
+- TRACKED_CHANGE_INTENDED
+- UNTRACKED_SHOULD_IGNORE
+- UNTRACKED_SHOULD_TRACK
+- SUSPICIOUS
+- BLOCKED_NEEDS_HUMAN_DECISION
+
+==========
+05.00 SCRIPT STAGING
+==========
+
+When a task requires a long executable script, the agent should follow:
+
+16_SOURCES\GRC\01.CONTROLS\GRC.SCRIPT_EXECUTION_STAGING.txt
+
+For SkillsMachine, long scripts should be staged in:
+
+C:\01. GitHub\Skills\SyS\Temp
+
+Temporary scripts are not canon by default.
+
+Long scripts should emit visible parseable progress:
+
+- START
+- STEP
+- HEARTBEAT when useful
+- FINAL_STATUS
+- REPORT
+
+If PowerShell enters continuation mode `>>` unexpectedly, stop with Ctrl+C and inspect whether the script file was actually created.
+
+==========
+06.00 VALIDATION CONTRACT
+==========
+
+After each task, the agent must run relevant validation.
+
+For SkillsMachine, the baseline validation is:
+
+pwsh.exe -NoProfile -ExecutionPolicy Bypass -File "18_TOOLS\A_Tools\Validation\Validate-System.ps1"
+
+The agent must also run:
+
+git status --short
+
+and inspect whether only expected files changed.
+
+==========
+07.00 FINAL REPORT CONTRACT
+==========
+
+After executing a sequence of tasks, the agent must produce a final consolidated report.
+
+The report must include:
+
+- overall status;
+- task-by-task status;
+- files changed;
+- validation results;
+- blockers;
+- warnings;
+- questions for the human;
+- commit-ready recommendation;
+- exact do-not-commit files;
+- exactly one recommended next action.
+
+Valid final statuses:
+
+- ALL_PASS
+- PASS_WITH_WARNINGS
+- PARTIAL
+- BLOCKED
+- FAILED
+
+==========
+08.00 RELATIONSHIP TO OTHER CONTROLS
+==========
+
+Related controls:
+
+16_SOURCES\GRC\01.CONTROLS\GRC.SCRIPT_EXECUTION_STAGING.txt
+- Governs staging long scripts before execution.
+
+16_SOURCES\GRC\01.CONTROLS\GRC.USECASE_TEMP_UPLOAD_STAGING.txt
+- Governs upload-ready context packaging and SyS\Temp context bundles.
+
+16_SOURCES\GRC\01.CONTROLS\GRC.UNKNOWN_WORKTREE_STATE_HARD_STOP.txt
+- Governs unknown-worktree classification detail. Section 04.00 of this GRC is the HARD_STOP trigger.
+
+==========
+09.00 FAILURE CONDITIONS
+==========
+
+This GRC fails if an AI code agent:
+
+- mutates shared or canonical state in parallel without an explicit sequenced/single-owner model;
+- runs parallel proposal work without proven isolation or with overlapping write/resource boundaries;
+- lets a proposal branch own or silently exercise canonical apply authority;
+- recommends parallelism merely for speed;
+- mixes unrelated tasks;
+- modifies files outside task scope;
+- hides validation failures;
+- continues after unknown worktree state;
+- commits without explicit human delegation;
+- stages broad file sets with git add . or git add -A;
+- omits final task status;
+- reports success while leaving unclassified dirty state.
+
+==========
+10.00 SUCCESS CONDITIONS
+==========
+
+This GRC succeeds when:
+
+- shared and canonical mutation remain sequential or single-owner;
+- any isolated proposal concurrency meets the conditions in 02.00;
+- each task has an explicit result;
+- the worktree state is known;
+- validation is run and reported;
+- temporary files are separated from canon;
+- commit decisions remain with the human;
+- blockers and doubts are surfaced rather than hidden;
+- the final report lets the human decide the next action.
+
+==========
+11.00 CHANGELOG
+==========
+
+2026-08-17, v0.4-DRAFT_READY_FOR_TEST
+- MB-SM-077D Slice D: exact human authority for canon promotion, destructive
+  operations, and BUILD/generated mutation; candidate-before-canon.
+- Graph-003 isolated-proposal concurrency and single-owner canonical mutation unchanged.
+
+2026-08-16, v0.3-DRAFT_READY_FOR_TEST
+- MB-SM-GRAPH-003: sequential remains the safe default for shared/canonical mutation.
+- Isolated non-canonical proposal concurrency is conditionally allowed; canonical mutation stays single-owner or explicitly sequenced.
+- No separate Parallelism GRC.
+
+2026-06-30, v0.1-DRAFT_READY_FOR_TEST
+- Initial GRC draft created to capture sequential Codex / Claude Code workflow with human-owned commits.
+
+==========
+END
+==========
+
+==========
+MB-SM-067B-D2_FAILURE_ESCALATION_CHECKPOINTS_AND_IDENTITY
+==========
+DATE..............: 2026-07-19
+STATUS............: ACTIVE_RULE
+LAYER.............: AI_CODE_AGENT_SEQUENTIAL_WORKFLOW
+SOURCE_MB.........: MB-SM-067B-D2_SKILL_GRC_PROMOTION_PATCH
+MERGES............: GRC.FAILURE_ESCALATION_BY_OBJECTIVE (candidate), GRC.LOOP_ENGINEERING_HUMAN_GATE (candidate)
+
+12.00 FAILURE COUNTING BY OBJECTIVE
+Failures are counted per objective (MB/task), not per command. The escalation
+ladder from 08.SKILL.PROBLEM_TROUBLE_INCIDENTS applies:
+first failure = diagnosis + one controlled correction; second = structural
+review; THIRD = hard stop with ESCALATION_REQUIRED=YES. No fourth retry
+without explicit human authorization.
+
+12.10 THIRD-FAILURE STOP
+After the third failure on the same objective, the agent must stop that
+objective entirely: no further edits, no new attempt variants, no loop
+engineering to circumvent the counter. Report state and wait for the human.
+
+12.20 CROSS-AGENT ESCALATION HUMAN GATE
+Escalating a failed objective to another agent (Codex, Claude Desktop, other
+runtime) is itself an action requiring explicit human authorization. An agent
+must never invoke or delegate to another autonomous agent on its own.
+
+12.30 CHECKPOINTS
+Long task sequences must define checkpoints (after preflight, after each
+mutation batch, before validation, before commit-ready gate). At each
+checkpoint the agent records objective status and worktree state, enabling
+precise rollback and diagnosis.
+
+12.40 HUMAN-OWNED COMMIT/PUSH (REAFFIRMED)
+Commit and push remain human-owned per section 03.00. Authorization is
+per-objective and does not carry across MBs.
+
+12.50 BLOCKER PARKING
+Parking a blocked objective to progress another front is allowed only when
+the fronts are independent (no shared files, state, or root cause), and the
+blocker plus resume condition are recorded.
+
+12.60 EXECUTION IDENTITY
+All reports must attribute execution to the ACTUAL agent and runtime that ran
+the work. Claiming Codex/Claude/other-agent execution when only a local shell
+ran, or vice versa, violates this GRC (see
+GRC.CROSS_RUNTIME_EXECUTION_CONTRACT and GRC.PROJECT_CONTEXT_IDENTITY).
+
+FIN_MB-SM-067B-D2_FAILURE_ESCALATION_CHECKPOINTS_AND_IDENTITY
+==========
+
+==========
+MB-SM-077D_EXACT_AUTHORITY_AND_CANDIDATE_BEFORE_CANON
+==========
+DATE..............: 2026-08-17
+STATUS............: ACTIVE_RULE
+LAYER.............: AI_CODE_AGENT_SEQUENTIAL_WORKFLOW
+SOURCE_MB.........: MB-SM-077D Slice D
+PRESERVES.........: MB-SM-GRAPH-003 section 02.00 concurrency layer split
+
+12.70 EXACT HUMAN AUTHORITY FOR SENSITIVE MUTATION
+Commit and push remain human-owned per 03.00 and 12.40.
+
+In addition, the following require exact human authorization for the current
+objective; authorization does not carry across minibattles:
+
+- CANON_PROMOTION: moving a candidate into 16_SOURCES/SKILLS/01.SKILLS or
+  16_SOURCES/GRC/01.CONTROLS, or treating a candidate as live product canon;
+- DESTRUCTIVE_OPERATIONS: irreversible git or filesystem actions
+  (force-push, hard reset, deleting durable canon or evidence required
+  for the current task);
+- BUILD_OR_GENERATED_MUTATION: running BUILD.ps1 or otherwise regenerating
+  07_PRODUCT/USECASES / generated outputs.
+
+12.80 CANDIDATE BEFORE CANON
+New Skill or GRC opportunities remain candidates (99.CANDIDATES) until the
+human explicitly authorizes promotion. Do not create a canonical Skill or GRC
+file from a candidate without that authorization. Do not treat AGENTS.md as
+a substitute for this GRC gate.
+
+This section does not change 02.00: isolated non-canonical proposal concurrency
+remains conditionally allowed; canonical mutation remains single-owner or
+explicitly sequenced.
+==========
+FIN_MB-SM-077D_EXACT_AUTHORITY_AND_CANDIDATE_BEFORE_CANON
+==========
+
+==========
+13.00_SM_AI_WORKFLOW_BATCH_A_ALIGNMENT
+==========
+
+ALIGNMENT_ID=SM-AI-WORKFLOW-BATCH-A
+SOURCE_AUTHORITY=00_HUMAN\HUMAN.AI.WORKFLOW.txt
+SOURCE_AUTHORITY_STATUS=ACTIVE_CANONICAL_CONCEPTUAL_OWNER
+ALIGNMENT_STATUS=ACTIVE
+ALIGNMENT_ACTIVE=YES
+HUMAN_REVIEW_REQUIRED=NO
+FRAMEWORK_NEUTRAL=YES
+FRAMEWORK_IS_NOT_AUTHORITY=YES
+ADAPTER_CANNOT_PROMOTE_CANON=YES
+CURRENT_ALIGNMENT_STATE=ACTIVE_IN_WORKTREE_UNCOMMITTED
+PROTOCOL_VIOLATION_ENFORCEMENT=ACTIVE_HARD_STOP
+DATE=2026-08-20
+ACTIVATION_DATE=2026-08-21
+TASK_ID=20260820.193910_SM-AI-WORKFLOW-BATCH-A-CORE-ALIGNMENT-EXECUTOR-001
+ACTIVATION_TASK_ID=20260821.005541_SM-AI-WORKFLOW-BATCH-A-ACTIVATION-EXECUTOR-001
+
+This block is ACTIVE mandatory-control language.
+It is not a graph how-to manual. How-to lives in 02.SKILL.AGENT_EXECUTION_POLICY.txt section 13.00.
+Existing ACTIVE_RULE MB blocks (12.00-12.80) remain as they were. This alignment is independently ACTIVE; it does not rely on those MBs for its own activation.
+
+The clauses below are live HARD_STOP / fail-closed controls unless a later Human decision narrows them.
+
+==========
+13.10_AUTHORITY_PATH_CONTROL
+==========
+
+- Work Units cannot bypass Executor.
+- Executor cannot bypass Coordinator to report directly to Orchestrator.
+- Coordinator cannot replace Human authorization.
+- Frameworks cannot create authority shortcuts.
+
+PROTOCOL_VIOLATION_ENFORCEMENT=ACTIVE_HARD_STOP
+
+If Coordinator is unavailable:
+- fail closed;
+- record the blocker;
+- do not bypass Coordinator;
+- do not mutate canon;
+- return BLOCKED through the authorized reporting mechanism when available.
+
+These communication clauses are live HARD_STOP controls.
+
+==========
+13.20_CANONICAL_APPLY_CONTROL
+==========
+
+- only one authorized Executor Apply Phase (fase de aplicación canónica);
+- Apply Phase is not a Work Unit (unidad de trabajo);
+- proposal is not canon;
+- recommendation is not authorization (RECOMMENDATION_IS_NOT_AUTHORIZATION=YES);
+- computational join (unión computacional) cannot choose canon;
+- graph runtime cannot enter Apply Path (GRAPH_RUNTIME_CANNOT_ENTER_APPLY_PATH_BY_ITSELF=YES);
+- canonical mutation requires exact authorization and allowlist (never git add -A / git add . unless Human explicitly instructs otherwise, per 03.00).
+
+==========
+13.30_PARALLELISM_CONTROL
+==========
+
+Existing 02.00 remains the live layered concurrency rule.
+
+This ACTIVE block restates and completes:
+
+- SPEED_ALONE_IS_INSUFFICIENT;
+- isolated proposal parallelism requires proven independence;
+- disjoint write boundaries;
+- no shared Git index across concurrent proposal writers;
+- deterministic consolidation;
+- no canonical mutation by workers;
+- sequential fallback when isolation is uncertain.
+
+SAFE_THROUGHPUT_OPTIMIZATION=REQUIRED
+UNSAFE_SPEED=PROHIBITED
+PARALLEL_READ_ONLY_DISCOVERY=ALLOWED_WHEN_ISOLATION_PROVEN
+PARALLEL_SHARED_STATE_MUTATION=FORBIDDEN_UNLESS_EXPLICITLY_SEQUENCED_AND_AUTHORIZED
+FIVE_PROMPT_EFFICIENCY_REVIEW=REQUIRED_WHEN_ACTIONABLE
+Speed alone remains insufficient; however, avoid unnecessary serialization of independent discovery, analysis, and decision-package drafting.
+
+==========
+13.40_LOOP_AND_RETRY_CONTROL
+==========
+
+Preserve the active three-equivalent-failure hard stop in 12.00-12.10 for mutating agent tasks:
+
+MAX_CONSECUTIVE_EQUIVALENT_FAILURES=3
+No fourth equivalent attempt without Human.
+Retries remain inside isolation.
+Iterations are not paths.
+No autonomous delegation as retry (12.20 remains ACTIVE_RULE).
+
+Do not turn PROPOSED_DEFAULT_MAX_ITERATIONS_PER_LOOP=6 into GRC enforcement in this batch.
+
+==========
+13.50_GRAPH_NON_PROMOTION_CONTROL
+==========
+
+- graph output is proposal;
+- recommendation exits through Result Path (ruta de resultado);
+- Human decision precedes Apply Path;
+- failed/partial branches cannot write canon;
+- a graph cannot authorize itself.
+
+RECOMMENDED → RESULT_PATH → COORDINATOR_RECOMMENDATION → ORCHESTRATOR_DECISION_PACKAGE → HUMAN_DECISION
+Only HUMAN_DECISION=AUTHORIZED may start Apply Path.
+
+==========
+13.60_FRAMEWORK_BOUNDARY
+==========
+
+FRAMEWORK_NEUTRAL=YES
+FRAMEWORK_IS_NOT_AUTHORITY=YES
+ADAPTER_CANNOT_PROMOTE_CANON=YES
+
+No vendor framework is required by this GRC.
+
+==========
+13.70_LIVE_HARD_STOPS
+==========
+
+LIVE_HARD_STOPS:
+- Work Unit bypassing Executor
+- Executor bypassing Coordinator to communicate directly with Orchestrator
+- Coordinator replacing Human authorization
+- unauthorized Apply Path
+- graph runtime entering Apply Path by itself
+- computational join selecting canon
+- graph self-authorization
+- unsafe concurrent proposal writers sharing a Git index when isolation is not proven
+
+These HARD_STOPS are ACTIVE.
+
+Section cross-reference:
+- 13.10 authority-path shortcuts
+- 13.20 Apply Path without Human authorization / allowlist
+- 13.20 graph runtime entering Apply Path
+- 13.20 computational join selecting canon
+- 13.50 graph self-authorization
+- 13.30 shared Git index across concurrent proposal writers (when isolation unproven)
+
+REMAIN_AS_ALREADY_ACTIVE (independent of this alignment):
+- 02.00 sequential default and isolation conditions
+- 03.00 human commit ownership
+- 04.00 unknown worktree HARD_STOP trigger
+- 12.00-12.10 three-equivalent-failure
+- 12.20 no autonomous cross-agent delegation
+- 12.70 exact Human authority for sensitive mutation
+
+==========
+FIN_13.00_SM_AI_WORKFLOW_BATCH_A_ALIGNMENT
+==========

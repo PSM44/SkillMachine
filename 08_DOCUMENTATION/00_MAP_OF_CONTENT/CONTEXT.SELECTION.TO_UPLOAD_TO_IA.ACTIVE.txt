@@ -1,0 +1,114 @@
+==========
+00.00_CONTEXT.SELECTION.TO_UPLOAD_TO_IA.ACTIVE
+==========
+
+ID_UNICO..........: CONTEXT.SELECTION.TO_UPLOAD_TO_IA.01.00
+NOMBRE_SUGERIDO...: CONTEXT.SELECTION.TO_UPLOAD_TO_IA.ACTIVE.txt
+VERSION...........: v0.1-DRAFT
+FECHA.............: 2026-06-02
+CIUDAD............: Santiago, Chile
+UBICACION_SISTEMA.: 08_DOCUMENTATION/00_MAP_OF_CONTENT
+AUTOR_HUMANO......: PABLO
+ESTADO............: ACTIVE_DRAFT
+
+ALCANCE...........:
+Define el módulo operativo para preparar paquetes temporales de contexto destinados a subir manualmente a una IA.
+
+NO_CUBRE..........:
+No crea canon.
+No decide qué Skill o GRC debe modificarse.
+No reemplaza RADAR.
+No reemplaza BUILD de usecases.
+No debe commitear SyS/Temp/TO_UPLOAD_TO_IA.
+
+DEPENDENCIAS......:
+16_SOURCES/SKILLS/00.MENU/00.SKILL.MENU.ACTIVE.txt
+07_PRODUCT/USECASES/GLOBAL.SKILL.VERSION.REGISTRY.json
+07_PRODUCT/USECASES/USECASE.REGISTRY.json
+08_DOCUMENTATION/00_MAP_OF_CONTENT/CONTEXT.COMPOSER.RULES.ACTIVE.txt
+18_TOOLS/A_Tools/Context/Build-ToUploadToIA.ps1
+
+==========
+01.00_PROPOSITO
+==========
+
+Permitir que una IA en blanco reciba un paquete mínimo suficiente de contexto sin subir todo el repositorio.
+
+El flujo es:
+1. La IA revisa menú/resumen disponible.
+2. La IA pide Skills/GRC/Catalog/Usecase necesarios.
+3. El humano ejecuta el generador con los archivos requeridos.
+4. El generador copia archivos a SyS/Temp/TO_UPLOAD_TO_IA.
+5. El humano sube el paquete a la IA.
+6. La IA confirma suficiencia o pide delta.
+
+==========
+02.00_RUTA_TEMPORAL
+==========
+
+RUTA_CANONICA_TEMPORAL:
+C:\01. GitHub\Skills\SyS\SyS\Temp\TO_UPLOAD_TO_IA
+
+Regla:
+SyS/Temp/TO_UPLOAD_TO_IA no es canon y puede regenerarse.
+
+==========
+03.00_BUCKETS
+==========
+
+10.SKILLS:
+Skills seleccionados desde 16_SOURCES/SKILLS/01.SKILLS.
+
+20.GRC:
+Políticas, controles y templates desde 16_SOURCES/GRC.
+
+30.CATALOG:
+Catálogos, registros, coverage audit y reglas de composición.
+
+40.USECASE:
+Manifests, prompts, bundles o usecase docs.
+
+90.EXTRA:
+Archivos útiles que no caen en buckets anteriores.
+
+==========
+04.00_REGLAS
+==========
+
+- Copiar, no mover.
+- No modificar archivos fuente.
+- No hacer git add de SyS/Temp/TO_UPLOAD_TO_IA.
+- Manifest obligatorio.
+- README de subida obligatorio.
+- Si falta contexto, regenerar con delta.
+- Si se detecta oportunidad de Skill/GRC, registrar candidato; no crear canon automático.
+
+==========
+05.00_ANTIPATRONES
+==========
+
+- Subir radar.full por costumbre.
+- Copiar todo el repo.
+- Crear Skills desde una conversación sin backlog.
+- Usar Temp como fuente de verdad.
+- Editar archivos dentro de Temp creyendo que actualizan canon.
+
+==========
+06.00_CHANGELOG
+==========
+
+2026-06-02, v0.1-DRAFT
+- Creación inicial del módulo TO_UPLOAD_TO_IA.
+
+==========
+FIN_DEL_DOCUMENTO
+==========
+
+==========
+99.10_MB-GRC-026D-1_EXPLICIT_INCLUDE_PATCH
+==========
+
+DATE...............: 2026-06-02 14:13:01 -0400
+DECISION...........: TO_UPLOAD_TO_IA is not an initial/default context package.
+RULE...............: Build-ToUploadToIA.ps1 must require explicit -Include or -IncludeFile.
+RATIONALE..........: Initial usecase folders already contain menu/registry/bundles. TO_UPLOAD_TO_IA is only for IA-requested delta context.

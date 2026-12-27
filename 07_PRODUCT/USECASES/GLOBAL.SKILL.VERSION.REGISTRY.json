@@ -1,0 +1,255 @@
+{
+  "version": "v1.0-CANON",
+  "generated_at": "2026-08-19 15:10:00",
+  "source_root": "C:\\01. GitHub\\Skills",
+  "skills": [
+    {
+      "file": "16_SOURCES/SKILLS/00.MENU/00.SKILL.MENU.ACTIVE.txt",
+      "version": "v1.0-CANON"
+    },
+    {
+      "file": "28.SKILL.BASH.WSL2.txt",
+      "version": "v1.0-DRAFT"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/02.SKILL.AGENT_EXECUTION_POLICY.txt",
+      "version": "v1.2-DRAFT"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/03.SKILL.SANDBOX_BOUNDARY.txt",
+      "version": "v1.2-DRAFT"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/04.SKILL.COST_CONTROL.txt",
+      "version": "v1.1-DRAFT"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/05.SKILL.ROUTING_POLICY.txt",
+      "version": "v1.0-CANON"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/06.SKILL.WBS.txt",
+      "version": "v1.4-DRAFT"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/07.SKILL.FILE_CONTENT.txt",
+      "version": "v1.5-DRAFT"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/08.SKILL.PROBLEM_TROUBLE_INCIDENTS.txt",
+      "version": "v1.5-DRAFT"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/09.SKILL.RADAR.txt",
+      "version": "v1.6-CANON"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/10.SKILL.BATON.txt",
+      "version": "v1.5-DRAFT"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/11.SKILL.HUMAN_README.txt",
+      "version": "UNKNOWN"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/12.SKILL.DRAG_AND_DROP.txt",
+      "version": "UNKNOWN"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/15.SKILL.LOGGING_AUDIT.txt",
+      "version": "v1.1-DRAFT"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/16.SKILL.CHECKPOINT_ROLLBACK.txt",
+      "version": "v1.0-DRAFT"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/17.SKILL.SECRETS_HANDLING.txt",
+      "version": "v1.0-DRAFT"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/18.SKILL.DEV_ENV_MINIMAL.txt",
+      "version": "v1.0-DRAFT"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/20.SKILL.PROJECT_BOOTSTRAP_POLICY.txt",
+      "version": "v1.3-CANON"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/21.SKILL.OPERATIONAL_ARTIFACTS_POLICY.txt",
+      "version": "v1.3-DRAFT"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/22.SKILL.PROJECT_LIFECYCLE_POLICY.txt",
+      "version": "v1.6-DRAFT"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/24.SKILL.GRC.CONTINUE.MODELOS.LOCALES.txt",
+      "version": "v1.0-CANON"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/25.SKILL.GRC.HUMAN_AI_COLLAB.txt",
+      "version": "v1.0-CANON"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/26.1_PROMPT.GRC.BASE.txt",
+      "version": "v1.0-CANON"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/26.SKILL.GRC.CORE.txt",
+      "version": "v1.0-CANON"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/27.SKILL.MODEL_ROUTING_POLICY.txt",
+      "version": "v1.0-CANON"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/28.SKILL.BASH.WSL2.txt",
+      "version": "v1.0-DRAFT"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/SKILL.AI_AGENT_TOOL_GOVERNANCE.txt",
+      "version": "v1.0-CANON"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/SKILL.GIT_STRUCTURAL_CHANGE_GOVERNANCE.txt",
+      "version": "v1.0-CANON"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/SKILL.LOCAL_MODEL_CAPABILITY_TESTING.txt",
+      "version": "v1.0-CANON"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/SKILL.MANIFEST.PATH_SEMANTICS.txt",
+      "version": "1.2"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/SKILL.PROJECT_INFORMATION_ARCHITECTURE.txt",
+      "version": "v0.1-CANON"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/SKILL.POWERSHELL.INTERACTIVE_SAFETY.txt",
+      "version": "v1.4"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/SKILL.REGISTRY.ALIGNMENT_AFTER_MIGRATION.txt",
+      "version": "v1.0-CANON"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/SKILL.REPO.TEMP_ARTIFACT_MANAGEMENT.txt",
+      "version": "1.4"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/29.SKILL.CRITICAL_FEEDBACK.txt",
+      "version": "v1.0-DRAFT",
+      "skill_id": "SKILL_CRITICAL_FEEDBACK",
+      "status": "ACTIVE"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/30.SKILL.PROMPT_ENGINEERING_DISCOVERY_CHALLENGE.txt",
+      "version": "v0.1-DRAFT_READY_FOR_TEST",
+      "sha256": "1CCA51C2D05CD484037CF2CA3F3995443E7E951070C2987D492E8573A2F96FD8"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/31.SKILL.MARKDOWN_FILE_CREATION_SAFETY.txt",
+      "version": "v0.2-DRAFT_READY_FOR_TEST",
+      "sha256": "CA1E375E4B8971BAD14CDB6987DB16E0133E137AFE7F2F222564F9001586560F"
+    },
+    {
+      "file": "31.SKILL.MARKDOWN_FILE_CREATION_SAFETY.txt",
+      "version": "v0.2-DRAFT_READY_FOR_TEST",
+      "sha256": "CA1E375E4B8971BAD14CDB6987DB16E0133E137AFE7F2F222564F9001586560F"
+    },
+    {
+      "file": "16_SOURCES/GRC/AA.CONSTITUTION/05.CONSTITUTION.OPERATING_BRIEF.AI.txt",
+      "version": "01.00",
+      "status": "ACTIVE",
+      "description": "AI operating brief for IT project delivery constitution self-containment in usecase bundles."
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/29.SKILL.CLAUDE.WORD.PLUGIN.EFFICIENT.PROMPTING.txt",
+      "version": "01.00",
+      "status": "ACTIVE",
+      "description": "Efficient prompting skill for Claude Word Plugin as a document-operation executor."
+    },
+        {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/SKILL.HUMAN_CONTROLLED_SCRIPT_EXECUTION.txt",
+      "version": "v1.2"
+    },    {
+      "file": "16_SOURCES/GRC/01.CONTROLS/GRC.CROSS_RUNTIME_EXECUTION_CONTRACT.txt",
+      "version": "v1.3"
+    },{
+      "file": "16_SOURCES/GRC/01.CONTROLS/GRC.DRAGONFLYFOCUS.txt",
+      "version": "v0.2-DRAFT",
+      "sha256": "2B6970502EB61289E195B4CED8DE62DDF6F3C06BDF17908C7871E8951285877E"
+    },
+    {
+      "file": "16_SOURCES/GRC/01.CONTROLS/GRC.USECASE_TEMP_UPLOAD_STAGING.txt",
+      "version": "v0.3-DRAFT_READY_FOR_TEST"
+    },
+    {
+      "file": "16_SOURCES/GRC/01.CONTROLS/GRC.SCRIPT_EXECUTION_STAGING.txt",
+      "version": "v0.3-DRAFT_READY_FOR_TEST"
+    },
+    {
+      "file": "16_SOURCES/GRC/01.CONTROLS/GRC.AI_CODE_AGENT_SEQUENTIAL_WORKFLOW.txt",
+      "version": "v0.4-DRAFT_READY_FOR_TEST"
+    },
+    {
+      "file": "16_SOURCES/GRC/01.CONTROLS/GRC.UNKNOWN_WORKTREE_STATE_HARD_STOP.txt",
+      "version": "v0.3-DRAFT_READY_FOR_TEST"
+    },
+    {
+      "file": "16_SOURCES/GRC/01.CONTROLS/GRC.PROJECT_CONTEXT_IDENTITY.txt",
+      "version": "v0.1-DRAFT_READY_FOR_TEST",
+      "status": "DRAFT_READY_FOR_TEST",
+      "sha256": "7047561822593D1E4E984661306E7FA00D8DCC5025D8141B8DFB50358FE6E21E",
+      "description": "Prevents operations on the wrong project, root, task, target artifacts, agent, or runtime; identity gates before mutation, decision-affecting BUILD/RADAR, commit, push, and session close."
+    },
+    {
+      "file": "16_SOURCES/GRC/01.CONTROLS/GRC.SESSION_CLOSE_DIRTY_SCOPE_CONTROL.txt",
+      "version": "v1.1"
+    },
+    {
+      "file": "16_SOURCES/SKILLS/01.SKILLS/SKILL.ACCUMULATED_PROJECT_REGISTERS.txt",
+      "version": "v1.1"
+    },
+    {
+      "file": "18_TOOLS/A_Tools/Update/Invoke-SkillsMachineUpdate.ps1",
+      "version": "v1.1-CORE"
+    },
+    {
+      "file": "18_TOOLS/A_Tools/Update/README.SKILLSMACHINE.UPDATE.txt",
+      "version": "v1.1-CORE"
+    },
+    {
+      "file": "18_TOOLS/A_Tools/Update/SKILLSMACHINE.PROJECT.BASELINE.schema.json",
+      "version": "v1.1-CORE"
+    },
+    {
+      "file": "18_TOOLS/A_Tools/Update/SKILLSMACHINE.UPDATE.MANIFEST.schema.json",
+      "version": "v1.1-CORE"
+    },
+    {
+      "file": "18_TOOLS/A_Tools/Update/Test-SkillsMachineUpdate.ps1",
+      "version": "v1.1-CORE"
+    },
+    {
+      "file": "18_TOOLS/A_Tools/Update/SupportPackage/PROMPT.SKILLSMACHINE_UPDATE.txt",
+      "version": "v1.0-MVP"
+    },
+    {
+      "file": "18_TOOLS/A_Tools/Update/SupportPackage/RUNBOOK.SKILLSMACHINE_UPDATE.txt",
+      "version": "v1.0-MVP"
+    }
+    ,
+    {
+      "file": "18_TOOLS/A_Tools/Update/SupportPackage/README.UPLOAD_THIS_PACKAGE.txt",
+      "version": "v1.0-MVP"
+    },
+    {
+      "file": "18_TOOLS/A_Tools/Update/SupportPackage/UPDATE.EXAMPLE.MANIFEST.json",
+      "version": "v1.0-MVP"
+    }
+  ]
+}

@@ -1,0 +1,1978 @@
+==========
+00.00_METADATOS_DEL_DOCUMENTO
+==========
+
+ID_UNICO..........: SKILL_GRC.CANDIDATES.ACTIVE.01.00
+NOMBRE_SUGERIDO...: SKILL_GRC.CANDIDATES.ACTIVE.txt
+VERSION...........: v0.1-DRAFT
+FECHA.............: 2026-05-14
+HORA..............: HH:MM
+CIUDAD............: Santiago, Chile
+UBICACION_SISTEMA.: 02_IDEAS\SKILLS_PROPOSED
+AUTOR_HUMANO......: Pablo
+ESTADO............: ACTIVE
+LAYER.............: SKILL_GRC_CANDIDATE_LEDGER
+NOT_PRODUCT_BACKLOG=YES
+PRODUCT_BACKLOG_SOT=02_IDEAS/PRODUCT/PROJECT.BACKLOG.ACTIVE.txt
+
+ALCANCE...........:
+Backlog único de candidatos para crear, mejorar, fusionar o rechazar Skills y GRC
+(Governance, Risk and Compliance).
+
+NO_CUBRE..........:
+No aprueba automáticamente nuevos artefactos.
+No reemplaza catálogo global.
+No reemplaza validación documental.
+No reemplaza decisión humana.
+
+DEPENDENCIAS......:
+08_DOCUMENTATION\00_MAP_OF_CONTENT\DOMAIN.REGISTRY.ACTIVE.txt
+08_DOCUMENTATION\00_MAP_OF_CONTENT\ARTIFACT.REGISTRY.ACTIVE.txt
+08_DOCUMENTATION\00_MAP_OF_CONTENT\CONTEXT.COMPOSER.RULES.ACTIVE.txt
+
+==========
+00.10_INDICE_GENERAL_WBS
+==========
+
+00.00 Metadatos
+00.10 Índice general WBS
+00.20 Propósito
+01.00 Reglas de uso
+02.00 Estados permitidos
+03.00 Campos obligatorios
+04.00 Candidatos activos
+05.00 Changelog
+
+==========
+00.20_PROPOSITO
+==========
+
+Este backlog evita que cada idea de chat se convierta automáticamente en un nuevo Skill o GRC.
+
+Toda mejora detectada entra primero como candidato, se clasifica y luego se decide.
+
+==========
+01.00_REGLAS_DE_USO
+==========
+
+01.10_REGLA_1_TODO_CANDIDATO_ENTRA_AQUI
+
+Toda idea de nuevo Skill, mejora de Skill, nuevo GRC, mejora de GRC, consolidación o fusión
+debe registrarse aquí antes de modificar canon.
+
+01.20_REGLA_2_NO_CREAR_SIN_DECISION
+
+Ningún candidato crea archivo por sí solo.
+
+01.30_REGLA_3_PRIORIZAR_MERGE
+
+Si la idea puede integrarse a un artefacto existente, se prefiere merge antes que creación.
+
+01.40_REGLA_4_EXCEPCION_HUMANA
+
+Toda separación de artefacto requiere aprobación humana explícita.
+
+==========
+02.00_ESTADOS_PERMITIDOS
+==========
+
+CANDIDATE
+CLASSIFIED
+APPROVED
+IMPLEMENTED
+REJECTED
+MERGED_WITH_EXISTING
+DEFERRED
+
+==========
+03.00_CAMPOS_OBLIGATORIOS
+==========
+
+Cada candidato debe registrar:
+
+- CANDIDATE_ID
+- FECHA
+- ORIGEN
+- IDEA
+- DOMINIO_AFECTADO
+- ARTEFACTO_RECTOR_AFECTADO
+- TIPO_DE_CAMBIO
+- PRIORIDAD
+- DECISION
+- ESTADO
+- MOTIVO
+- PROXIMO_PASO
+- APROBACION_HUMANA
+
+==========
+04.00_CANDIDATOS_ACTIVOS
+==========
+
+----------
+04.10_CANDIDATE_0001
+----------
+
+CANDIDATE_ID.................: CANDIDATE_0001
+FECHA........................: 2026-05-14
+ORIGEN.......................: Chat SkillsMachine, definición MB-GRC-018
+IDEA.........................: Crear capa global de catálogo y futuro compositor de contexto para seleccionar Skills/GRC por dominio amplio.
+DOMINIO_AFECTADO.............: GLOBAL
+ARTEFACTO_RECTOR_AFECTADO....: 08_DOCUMENTATION/00_MAP_OF_CONTENT
+TIPO_DE_CAMBIO...............: NEW_ARCHITECTURAL_LAYER
+PRIORIDAD....................: P0
+DECISION.....................: APPROVED_BY_HUMAN
+ESTADO.......................: IMPLEMENTED_INITIAL_DRAFT
+MOTIVO.......................: Evitar proliferación de cientos de Skills y GRC, mejorar precisión de contexto en chats.
+PROXIMO_PASO.................: Revisar documentación creada y luego definir validación documental.
+APROBACION_HUMANA............: SI, confirmada por Pablo el 2026-05-14.
+
+==========
+05.00_CHANGELOG
+==========
+
+2026-05-14, v0.1-DRAFT
+- Creación inicial del backlog único de candidatos Skill/GRC.
+- Se registra CANDIDATE_0001 asociado a MB-GRC-018.
+
+==========
+FIN_DEL_DOCUMENTO
+==========
+
+----------
+CANDIDATE_MB_GRC_021_SESSION_CLOSE_CONTINUITY
+----------
+
+CANDIDATE_ID.................: MB_GRC_021
+FECHA........................: 2026-05-18
+ORIGEN.......................: Cierre formal de sesión activado por "cierra sesión"
+IDEA.........................: Actualizar BATON, WhoAmI, backlog operativo, regenerar RADAR, validar readiness y dejar commit de continuidad.
+DOMINIO_AFECTADO.............: SESSION_MANAGEMENT
+ARTEFACTO_RECTOR_AFECTADO....: 22.SKILL.PROJECT_LIFECYCLE_POLICY.txt
+TIPO_DE_CAMBIO...............: CONTINUITY_UPDATE
+PRIORIDAD....................: P0
+DECISION.....................: APPROVED_BY_HUMAN
+ESTADO.......................: IN_PROGRESS
+MOTIVO.......................: El protocolo de cierre formal exige continuidad actualizada.
+PROXIMO_PASO.................: Ejecutar script MB-GRC-021 y commitear continuidad.
+APROBACION_HUMANA............: SI, frase exacta "cierra sesión".
+
+----------
+TECH_DEBT_MB_GRC_022_BUILD_TRANSACTIONAL
+----------
+
+CANDIDATE_ID.................: MB_GRC_022
+FECHA........................: 2026-05-18
+ORIGEN.......................: Hallazgo durante MB-GRC-020
+IDEA.........................: Endurecer BUILD.ps1 para que sea transaccional: preflight, staging temporal, validación y reemplazo final.
+DOMINIO_AFECTADO.............: USECASE_BUILD
+ARTEFACTO_RECTOR_AFECTADO....: 07_PRODUCT\USECASES\BUILD.ps1
+TIPO_DE_CAMBIO...............: TECH_DEBT
+PRIORIDAD....................: P1
+DECISION.....................: DEFERRED
+ESTADO.......................: OPEN
+MOTIVO.......................: BUILD.ps1 todavía limpia outputs antes de confirmar regeneración.
+PROXIMO_PASO.................: Diseñar MB-GRC-022.
+APROBACION_HUMANA............: PENDIENTE.
+
+----------
+BACKLOG_MB_GRC_023_DUPLICATE_SEMANTIC_VALIDATION
+----------
+
+CANDIDATE_ID.................: MB_GRC_023
+FECHA........................: 2026-05-18
+ORIGEN.......................: Capa 08_DOCUMENTATION/00_MAP_OF_CONTENT y regla anti-proliferación
+IDEA.........................: Crear validación documental de duplicidad Skill/GRC por contenido y propósito.
+DOMINIO_AFECTADO.............: SKILL_GRC_GOVERNANCE
+ARTEFACTO_RECTOR_AFECTADO....: 08_DOCUMENTATION/00_MAP_OF_CONTENT
+TIPO_DE_CAMBIO...............: GOVERNANCE_VALIDATION
+PRIORIDAD....................: P1
+DECISION.....................: DEFERRED
+ESTADO.......................: OPEN
+MOTIVO.......................: Evitar proliferación de Skills y GRC redundantes.
+PROXIMO_PASO.................: Definir validación documental antes de automatización.
+APROBACION_HUMANA............: PENDIENTE.
+
+
+==========
+BACKLOG_UPDATE_MB_GRC_20260529_SESSION_CLOSE
+==========
+
+FECHA........................: 2026-05-29 12:00:52
+FUENTE.......................: SESSION_CLOSE_MB_GRC_20260529
+HEAD_CONFIRMADO..............: 25c5572 20260519_MB-GRC-023_usecase_manifest_idempotency_hardening
+
+P0_OPEN:
+- MB-GRC-023B — USECASE.MANIFEST idempotency hardening — aparentemente cerrado en commit 25c5572; verificar build doble limpio.
+  Criterio: build doble limpio; no ocultar delivery_sha256 real; Validate-System OK.
+
+P1_OPEN:
+- MB-GRC-024 — line endings / .gitattributes.
+  Criterio: eliminar warnings CRLF/LF sin generar churn innecesario.
+- MB-GRC-024A — integrar 28.SKILL.BASH.WSL2.txt.
+  Criterio: revisar contenido, registrar en menú/registry si corresponde, validar sistema y commitear explícitamente.
+- MB-GRC-025 — duplicidad semántica Skill/GRC por contenido.
+  Criterio: detectar duplicidad por propósito/alcance/reglas, no solo por nombre.
+
+P2_OPEN:
+- Negative test formal de restore transaccional.
+- Evaluar push/tag de cierre si corresponde.
+
+TECH_DEBT_OPEN:
+- USECASE.MANIFEST.json no idempotente.
+- Manifests pueden estar stale respecto de delivery_sha256.
+- CRLF/LF warnings.
+- Skill WSL2 existe como candidato diferido; no está integrado todavía.
+- RADAR/readiness deben mantenerse frescos post cierre.
+
+==========
+FIN_BACKLOG_UPDATE_MB_GRC_20260529_SESSION_CLOSE
+==========
+
+==========
+BACKLOG_UPDATE_MB_GRC_023B_FINAL_20260529
+==========
+
+FECHA........................: 2026-05-29 12:43:47
+FUENTE.......................: SESSION_CLOSE_MB_GRC_023B_FINAL_20260529
+HEAD_CONFIRMADO_PRE_CIERRE...: 4dae4dc 20260529_MB-GRC-023B_fix_usecase_manifest_idempotency
+
+DONE:
+- MB-GRC-023B — USECASE.MANIFEST idempotency hardening.
+  Evidencia: build doble limpio confirmado por Codex y verificado antes del cierre.
+
+P1_OPEN:
+- MB-GRC-024A — integrar 28.SKILL.BASH.WSL2.txt.
+  Criterio: revisar contenido, registrar en menú/registry si corresponde, validar sistema y commitear explícitamente.
+- MB-GRC-024 — line endings / .gitattributes si aplica.
+- MB-GRC-025 — duplicidad semántica Skill/GRC por contenido.
+
+P2_OPEN:
+- Negative test formal de restore transaccional.
+
+TECH_DEBT_REMAINING:
+- Skill WSL2 diferido, no integrado.
+- CRLF/LF puede seguir como deuda si aparecen warnings.
+- Duplicidad semántica Skill/GRC pendiente.
+
+==========
+FIN_BACKLOG_UPDATE_MB_GRC_023B_FINAL_20260529
+==========
+
+==========
+BACKLOG_UPDATE_MB_GRC_024B_20260529
+==========
+
+FECHA........................: 2026-05-29 13:11:09
+FUENTE.......................: MB-GRC-024B_CLOSE_CONTINUITY_AFTER_WSL2_SKILL
+HEAD_CONFIRMADO..............: cecced5 20260529_MB-GRC-024A_integrate_bash_wsl2_skill
+
+DONE:
+- MB-GRC-024A — Integrar 28.SKILL.BASH.WSL2.txt.
+  Evidencia: skill agregado a 16_SOURCES/SKILLS/01.SKILLS, menu activo actualizado, registry actualizado, Build OK, Validate OK, RADAR OK, push OK.
+
+P1_OPEN:
+- MB-GRC-024 — line endings / .gitattributes si aplica.
+  Criterio: eliminar warnings CRLF/LF sin generar churn innecesario.
+- MB-GRC-025 — duplicidad semantica Skill/GRC por contenido.
+  Criterio: detectar duplicidad por proposito/alcance/reglas, no solo por nombre.
+
+P2_OPEN:
+- Negative test formal de restore transaccional.
+- Homologar formato/shape de GLOBAL.SKILL.VERSION.REGISTRY.json para evitar reserializacion completa.
+
+TECH_DEBT_REMAINING:
+- Posible deuda CRLF/LF.
+- Registry JSON tuvo churn de formato en MB-GRC-024A.
+- Duplicidad semantica Skill/GRC pendiente.
+
+==========
+FIN_BACKLOG_UPDATE_MB_GRC_024B_20260529
+==========
+
+==========
+BACKLOG_UPDATE_MB_GRC_024C_LINE_ENDINGS_20260529
+==========
+
+FECHA........................: 2026-05-29 13:18:46
+FUENTE.......................: MB-GRC-024C_LINE_ENDINGS_DECISION_CLOSE
+HEAD_BASE....................: eda55ba 20260529_MB-GRC-024B_close_continuity_after_wsl2_skill
+
+DONE:
+- MB-GRC-024 — diagnóstico CRLF/LF y decisión operativa.
+  Resultado: no cambiar .gitattributes/.editorconfig; no normalizar masivamente; configurar Git local WSL2.
+
+P1_OPEN:
+- MB-GRC-025 — duplicidad semántica Skill/GRC por contenido.
+  Criterio: detectar duplicidad por propósito/alcance/reglas, no solo por nombre.
+
+P2_OPEN:
+- Negative test formal de restore transaccional.
+- Normalización EOL controlada solo si vuelve a generar fricción real.
+
+TECH_DEBT_REMAINING:
+- Drift histórico de EOL en worktree.
+- Algunos archivos siguen MIXED, pero sin dirty state ni diff funcional.
+- Registry tuvo churn de formato durante MB-GRC-024A; posible cleanup menor futuro.
+
+==========
+FIN_BACKLOG_UPDATE_MB_GRC_024C_LINE_ENDINGS_20260529
+==========
+
+==========
+BACKLOG_UPDATE_MB_GRC_025B_DUPLICATE_SEMANTIC_REVIEW_20260529
+==========
+
+FECHA........................: 2026-05-29 13:25:54
+FUENTE.......................: MB-GRC-025B_DUPLICATE_SEMANTIC_REVIEW_REPORT
+HEAD_BASE....................: 6049906 20260529_MB-GRC-024C_close_line_endings_decision
+
+DONE:
+- MB-GRC-025B — validación documental inicial de duplicidad semántica Skill/GRC.
+  Evidencia: 08_DOCUMENTATION/00_MAP_OF_CONTENT/SKILL_GRC.DUPLICATE.SEMANTIC.REVIEW.ACTIVE.txt
+
+OPEN_DECISIONS:
+- MB-GRC-025C — revisar 05.SKILL.ROUTING_POLICY vs 27.SKILL.MODEL_ROUTING_POLICY.
+- MB-GRC-025D — clarificar boundary entre MANIFEST_PATH_SEMANTICS y REGISTRY_ALIGNMENT.
+- MB-GRC-025E — evaluar validator documental semiautomático.
+
+TECH_DEBT_REMAINING:
+- No hay merge aprobado.
+- No hay eliminación aprobada.
+- No hay rename aprobado.
+- Keyword overlap sigue siendo señal débil; requiere criterio humano/documental.
+
+==========
+FIN_BACKLOG_UPDATE_MB_GRC_025B_DUPLICATE_SEMANTIC_REVIEW_20260529
+==========
+
+==========
+BACKLOG_UPDATE_MB_GRC_025C_ROUTING_POLICY_REVIEW_20260529
+==========
+
+FECHA........................: 2026-05-29 13:31:54
+FUENTE.......................: MB-GRC-025C_ROUTING_POLICY_DEEP_REVIEW
+HEAD_BASE....................: 0f362aa 20260529_MB-GRC-025B_duplicate_semantic_review_report
+
+DONE:
+- MB-GRC-025C — revisión profunda de 05.SKILL.ROUTING_POLICY vs 27.SKILL.MODEL_ROUTING_POLICY.
+  Evidencia: 08_DOCUMENTATION/00_MAP_OF_CONTENT/SKILL_GRC.ROUTING_POLICY.DEEP_REVIEW.20260529.txt
+
+DICTAMEN:
+- Duplicidad evolutiva probable.
+- No hacer merge inmediato.
+- Mantener ambos con frontera explícita.
+
+P1_OPEN:
+- MB-GRC-025C-2 — boundary patch routing policy.
+  Criterio: 05 como routing general/base/histórico; 27 como model routing moderno/GRC enforced.
+
+P1_OPEN:
+- MB-GRC-025D — boundary patch MANIFEST_PATH_SEMANTICS vs REGISTRY_ALIGNMENT.
+- MB-GRC-025E — evaluar validator documental semiautomático.
+
+==========
+FIN_BACKLOG_UPDATE_MB_GRC_025C_ROUTING_POLICY_REVIEW_20260529
+==========
+
+==========
+BACKLOG_UPDATE_MB_GRC_0260_SESSION_CLOSE_20260602
+==========
+
+FECHA........................: 2026-06-02 11:00:21 -04
+FUENTE.......................: MB-GRC-0260_SESSION_CLOSE_20260602
+HEAD_BASE....................: 477b620 20260529_MB-GRC-025C_routing_policy_deep_review
+
+DONE_RECONOCIDO:
+- MB-GRC-022 transaction guard.
+- MB-GRC-023B idempotencia manifests/bundles.
+- MB-GRC-024A Bash WSL2 skill.
+- MB-GRC-024B continuidad post WSL2.
+- MB-GRC-024C line endings decision.
+- MB-GRC-025A duplicate semantic discovery.
+- MB-GRC-025B duplicate semantic review report.
+- MB-GRC-025C routing policy deep review.
+
+P0_NEXT:
+- MB-GRC-026A — auditar coverage de 07_PRODUCT/USECASES contra 16_SOURCES/SKILLS, 16_SOURCES/GRC y 08_DOCUMENTATION/00_MAP_OF_CONTENT.
+  Criterio: detectar canon no empaquetado, bundles obsoletos, registry gaps y manifest gaps.
+
+P1_OPEN:
+- MB-GRC-026B — aplicar patch de coverage si MB-GRC-026A detecta gaps.
+- MB-GRC-026C — build + validate + RADAR + readiness post coverage.
+- MB-GRC-025C-2 — boundary patch routing.
+- MB-GRC-025D — boundary patch MANIFEST_PATH_SEMANTICS vs REGISTRY_ALIGNMENT.
+- MB-GRC-025E — validator documental semiautomatico.
+
+P2_OPEN:
+- MB-GRC-027 — negative test restore transaccional.
+- MB-GRC-028 — demo gerencial funcional.
+- Normalizacion EOL controlada solo si vuelve a generar friccion real.
+
+==========
+FIN_BACKLOG_UPDATE_MB_GRC_0260_SESSION_CLOSE_20260602
+==========
+
+==========
+MB-GRC-026B_COVERAGE_REGISTRY_MENU_PATCH
+==========
+
+FECHA.............: 2026-06-02 13:15:58
+ESTADO............: DONE_BY_SCRIPT_PENDING_VALIDATION
+DECISION..........:
+- Alinear menu activo y GLOBAL.SKILL.VERSION.REGISTRY.json con 16_SOURCES/SKILLS/01.SKILLS.
+- Mantener criterio: registry completo no implica bundle completo.
+- Registrar GRC/CATALOG como brecha de discovery/context packaging, no como bundle masivo inmediato.
+
+NEXT_ACTIONS......:
+- MB-GRC-026C build/validate/RADAR/readiness close.
+- MB-GRC-026D context selection + SyS/Temp/TO_UPLOAD_TO_IA.
+- MB-GRC-026E SESSION_LEARNING_REVIEW para SESSION_CLOSE.
+- MB-GRC-026F 29.SKILL.CRITICAL_FEEDBACK.txt.
+
+----------
+MB-GRC-026D_CONTEXT_SELECTION_TO_UPLOAD_TO_IA
+----------
+STATUS............: DONE
+PRIORITY..........: P1
+TYPE..............: CONTEXT_PACKAGING
+SUMMARY...........: Created controlled TO_UPLOAD_TO_IA context package module and generator.
+NEXT..............: Consider integrating context selection README into usecase outputs in a later patch.
+
+----------
+MB-GRC-026D-1_FIX_TO_UPLOAD_TO_IA_EXPLICIT_INCLUDE
+----------
+STATUS............: DONE
+DATE..............: 2026-06-02 14:13:01 -0400
+RESULT............: Build-ToUploadToIA.ps1 now requires explicit Include/IncludeFile and no longer generates default context.
+NEXT..............: Test with a real IA-requested file list.
+
+==========
+MB-GRC-026D3_CONTINUITY_REFRESH
+==========
+DATE................: 2026-06-03 16:34:26 -0400
+STATUS..............: DONE
+SUMMARY.............: Refresh BATON/WHOAMI after D2 .gitignore temp-request fix so readiness can return to OK.
+
+
+----------
+MB-GRC-026E_SESSION_LEARNING_REVIEW_AND_CRITICAL_FEEDBACK
+----------
+STATUS............: DONE
+DATE..............: 2026-06-03 16:36:40
+SUMMARY...........: Created Critical Feedback skill and Session Learning Review module; integrated review concept into SESSION_CLOSE.
+NEXT..............: Use SESSION_LEARNING_REVIEW at session close to detect Skill/GRC improvement candidates.
+
+
+
+==========
+MB-GRC-026F1_DONE_CONTINUITY_REFRESH_RULE
+==========
+
+FECHA.............: 2026-06-04 10:35:38
+ESTADO............: DONE
+TIPO..............: PROCESS_HARDENING
+
+RESULTADO:
+Se documenta regla operacional para evitar ping-pong de readiness:
+BATON y WHOAMI deben refrescarse juntos cuando el cambio afecte continuidad.
+
+IMPACTO:
+- Reduce commits auxiliares.
+- Reduce WARN innecesarios.
+- Mejora cierre de sesión.
+- Refuerza disciplina de continuidad.
+
+FIN_MB-GRC-026F1_DONE_CONTINUITY_REFRESH_RULE
+==========
+
+==========
+MB-GRC-026_SESSION_CLOSE_20260604_BACKLOG_UPDATE
+==========
+
+FECHA.............: 2026-06-04 11:08:17 -04
+ESTADO............: ACTIVE_BACKLOG_UPDATE
+
+P1_OPEN:
+- MB-GRC-026F2_GENERATED_OUTPUT_POLICY_TEST: formalizar y probar politica de outputs generados, manifests e ignored outputs.
+- MB-GRC-026F3_REAL_TO_UPLOAD_TO_IA_DELTA_TEST: probar flujo real IA pide delta -> IncludeFile -> SyS/Temp/TO_UPLOAD_TO_IA -> IA confirma suficiencia.
+- MB-GRC-026F4_FORMAL_SESSION_LEARNING_REVIEW_RUN: ejecutar primer SESSION_LEARNING_REVIEW formal durante cierre real.
+- MB-GRC-027_TRANSACTION_GUARD_NEGATIVE_TEST: probar guardas de transaccion/rollback con caso negativo.
+- MB-GRC-028_GERENCIA_DEMO: preparar demo funcional a gerencia.
+
+P2_OPEN:
+- MB-GRC-026F5_CONTEXT_MODULE_BOUNDARY_NOTE: diferenciar CONTEXT.COMPOSER, CONTEXT.SELECTION.TO_UPLOAD_TO_IA y SESSION.LEARNING.REVIEW.
+- MB-GRC-025C-2_ROUTING_BOUNDARY_PATCH.
+- MB-GRC-025D_MANIFEST_REGISTRY_BOUNDARY_PATCH.
+
+P3_OPEN:
+- MB-GRC-025E_SEMANTIC_DUPLICATE_VALIDATOR.
+
+TECH_DEBT_OPEN:
+- BUILD debe detectar/stagear USECASE.MANIFEST.json generados cuando cambian hashes/tamanos.
+- Revisar warnings LF/CRLF como deuda separada, no mezclar con cambios funcionales.
+- Reducir commits auxiliares de freshness mediante orden correcto: source patch -> BUILD -> manifests -> BATON+WHOAMI -> commit -> RADAR -> readiness.
+
+FIN_MB-GRC-026_SESSION_CLOSE_20260604_BACKLOG_UPDATE
+==========
+
+==========
+MB-GRC-026F2_GENERATED_OUTPUT_POLICY_PATCH
+==========
+DATE..............: 2026-06-04 19:09:26 -04
+STATUS............: DONE
+DECISION..........: 07_PRODUCT/USECASES delivery artifacts must carry explicit GENERATED_OUTPUT_ONLY and DO_NOT_EDIT_MANUALLY markers.
+RATIONALE.........: Prevent manual drift in generated bundles, copied menus and usecase manifests.
+RECOVERY_NOTE.....: Initial patch appended post-processor after BUILD terminal flow; recovery inserted it before terminal exit.
+NEXT..............: Test TO_UPLOAD_TO_IA/context packaging only after generated-output policy remains stable through BUILD.
+
+==========
+MB-GRC-026G_TO_UPLOAD_TO_IA_CONTEXT_PACKAGE
+==========
+DATE..............: 2026-06-04 19:35:23 -04
+STATUS............: DONE
+DECISION..........: Create controlled context package generator for SyS/Temp/TO_UPLOAD_TO_IA.
+RATIONALE.........: IA-in-blank workflows need a repeatable way to collect selected usecase, skill, GRC and catalog files without contaminating canon.
+OUTPUTS...........:
+- 07_PRODUCT/USECASES/Prepare-ToUploadToIA.ps1
+- 07_PRODUCT/USECASES/CONTEXT.PACKAGE.TO_UPLOAD_TO_IA.README.txt
+- SyS/Temp/TO_UPLOAD_TO_IA generated package ignored by Git
+NEXT..............: Test with SESSION_CONTINUE and then decide whether usecase prompts should explicitly mention this tool.
+
+==========
+MB-GRC-026G_INCLUDEPATH_RECOVERY
+==========
+DATE..............: 2026-06-04 19:37:59 -04
+STATUS............: DONE
+DECISION..........: Prepare-ToUploadToIA.ps1 now normalizes IncludePath arrays and comma-separated strings.
+RATIONALE.........: Bash/PowerShell invocation can pass comma-separated include paths as one string; tool must split safely.
+
+==========
+MB-GRC-026G2_FINALIZE_RADAR_EXCLUSION_CORRECT_VERIFICATION
+==========
+DATE..............: 2026-06-04 19:44:33 -04
+STATUS............: DONE
+DECISION..........: Finalized RADAR exclusion for SyS/Temp/TO_UPLOAD_TO_IA using RootPath and section-aware verification.
+RATIONALE.........: SyS/Temp/TO_UPLOAD_TO_IA is generated upload context, not canonical repository content. It must appear in EXCLUDED_PATHS but not in RADAR file list sections.
+LESSON............: Grepping the whole RADAR LITE file creates false negatives because excluded paths intentionally appear in the header.
+NEXT..............: MB-GRC-026H patch usecase prompts to request TO_UPLOAD_TO_IA when context is insufficient.
+
+==========
+MB-GRC-026H_PATCH_USECASE_PROMPTS_CONTEXT_REQUEST
+==========
+DATE..............: 2026-06-04 19:47:10 -04
+STATUS............: DONE
+DECISION..........: Usecase prompts/docs now instruct IA to request SyS/Temp/TO_UPLOAD_TO_IA when attached context is insufficient.
+RATIONALE.........: IA-in-blank workflows need an explicit escalation path for missing context instead of guessing or asking for broad repo uploads.
+OUTPUTS...........:
+- 07_PRODUCT/USECASES/01.NEW_PROJECT/PROMPT.NEW_PROJECT.txt
+- 07_PRODUCT/USECASES/02.SESSION_CLOSE/PROMPT.SESSION_CLOSE.txt
+- 07_PRODUCT/USECASES/02.SESSION_CLOSE/RUNBOOK.SESSION_CLOSE.HARDENED.txt
+- 07_PRODUCT/USECASES/03.SESSION_CONTINUE/PROMPT.SESSION_CONTINUE.txt
+- 07_PRODUCT/USECASES/04.REPOSITORY_STRUCTURE_REPAIR/SKILL.md
+NEXT..............: Test end-to-end IA-in-blank package workflow or close session.
+
+==========
+MB-GRC-026I_END_TO_END_BLANK_IA_CONTEXT_PACKAGE_TEST
+==========
+DATE_REGISTERED...: 2026-06-04 19:49:22 -04
+STATUS............: NEXT
+TYPE..............: TEST / VALIDATION
+OBJECTIVE.........: Validate that an IA in blank state can operate with SyS/Temp/TO_UPLOAD_TO_IA package for SESSION_CONTINUE without broad repo upload.
+ACCEPTANCE........:
+- Package generated successfully.
+- IA receives package and identifies sufficiency/gaps.
+- Missing context is requested by exact path.
+- No canon is created automatically.
+- SESSION_LEARNING_REVIEW captures any Skill/GRC candidate.
+
+==========
+MB-GRC-026I_USECASE_FOLDER_IS_UPLOAD_PACKAGE
+==========
+DATE..............: 2026-06-04 20:01:58 -04
+STATUS............: DONE
+DECISION..........: Retire SyS/Temp/TO_UPLOAD_TO_IA model. Each 07_PRODUCT/USECASES/<USECASE_ID> folder is the direct upload package for IA context.
+RATIONALE.........: Human operator wants to take the corresponding usecase folder directly. Repetition across usecases is acceptable because usecase folders are self-contained operational packages.
+REMOVED...........:
+- 07_PRODUCT/USECASES/Prepare-ToUploadToIA.ps1
+- 07_PRODUCT/USECASES/CONTEXT.PACKAGE.TO_UPLOAD_TO_IA.README.txt
+- SyS/Temp/TO_UPLOAD_TO_IA workflow
+NEXT..............: Test sufficiency by uploading one complete 07_PRODUCT/USECASES folder to IA and verifying exact missing-path behavior.
+
+==========
+MB-GRC-026J_USECASE_FOLDER_SUFFICIENCY_TEST
+==========
+DATE_REGISTERED...: 2026-06-04 20:06:32 -04
+STATUS............: NEXT
+TYPE..............: TEST / VALIDATION
+OBJECTIVE.........: Validate that uploading a complete 07_PRODUCT/USECASES/<USECASE_ID> folder gives IA sufficient context to operate without broad repo upload.
+TEST_TARGET.......: 07_PRODUCT/USECASES/03.SESSION_CONTINUE
+ACCEPTANCE........:
+- IA reads README.UPLOAD_THIS_USECASE.txt.
+- IA uses manifests and bundles correctly.
+- IA requests exact missing paths only if needed.
+- IA does not request full repo.
+- SESSION_LEARNING_REVIEW captures Skill/GRC candidates if gaps are found.
+
+==========
+MB-GRC-026J_USECASE_FOLDER_SUFFICIENCY_TEST
+==========
+DATE_REGISTERED...: 2026-06-04 20:10:37 -04
+STATUS............: NEXT
+TYPE..............: TEST / VALIDATION
+PRIORITY..........: P0
+OBJECTIVE.........: Validate that uploading a full 07_PRODUCT/USECASES/<USECASE_ID> folder gives IA sufficient context without broad repo upload.
+TARGET_FIRST......: 07_PRODUCT/USECASES/03.SESSION_CONTINUE
+ACCEPTANCE........:
+- IA reads README.UPLOAD_THIS_USECASE.txt first.
+- IA understands usecase.
+- IA uses manifests and bundles.
+- IA does not ask for full repo.
+- IA requests exact additional paths only if required.
+
+==========
+MB-GRC-026K_ALIGN_USECASE_MANIFEST_WITH_FOLDER_PACKAGE_MODEL
+==========
+DATE_REGISTERED...: 2026-06-04 20:10:37 -04
+STATUS............: BACKLOG
+TYPE..............: GOVERNANCE / BUILD
+PRIORITY..........: P0
+OBJECTIVE.........: Align USECASE.MANIFEST.json and BUILD outputs with the real self-contained usecase folder package model.
+RATIONALE.........: Current manifest delivery_files model does not fully represent README.UPLOAD_THIS_USECASE.txt / runbook package content.
+
+==========
+MB-GRC-026L_REPLACE_BLANK_IA_LANGUAGE_WITH_CONTEXT_SUFFICIENCY_LANGUAGE
+==========
+DATE_REGISTERED...: 2026-06-04 20:10:37 -04
+STATUS............: BACKLOG
+TYPE..............: DOCTRINE / LANGUAGE
+PRIORITY..........: P1
+OBJECTIVE.........: Replace operationally misleading "IA en blanco" language with context sufficiency/currentness language where appropriate.
+
+==========
+MB-GRC-026M_GITIGNORE_RADAR_SOURCE_SPLIT
+==========
+DATE_REGISTERED...: 2026-06-04 20:10:37 -04
+STATUS............: BACKLOG
+TYPE..............: TOOLING / GIT
+PRIORITY..........: P1
+OBJECTIVE.........: Avoid recurring force-add behavior for RADAR.ps1 source changes while keeping RADAR generated outputs ignored.
+
+==========
+MB-GRC-026N_LINE_ENDINGS_POLICY_HARDENING
+==========
+DATE_REGISTERED...: 2026-06-04 20:10:37 -04
+STATUS............: BACKLOG
+TYPE..............: TOOLING / HYGIENE
+PRIORITY..........: P2
+OBJECTIVE.........: Reduce recurring LF/CRLF warning noise.
+
+==========
+MB-GRC-026O_USECASE_PACKAGE_SIZE_AND_DUPLICATION_AUDIT
+==========
+DATE_REGISTERED...: 2026-06-04 20:10:37 -04
+STATUS............: BACKLOG
+TYPE..............: AUDIT
+PRIORITY..........: P2
+OBJECTIVE.........: Audit size, duplication and divergence risk across 07_PRODUCT/USECASES self-contained packages.
+==========
+MB-GRC-027C_PROMPT_ENGINEERING_DISCOVERY_SKILL
+==========
+DATE..............: 2026-06-05 13:48:41 -04
+STATUS............: DONE
+DECISION..........: Added prompt engineering discovery/challenge skill as DRAFT_READY_FOR_TEST.
+RATIONALE.........: NEW_PROJECT and REPOSITORY_STRUCTURE_REPAIR need controlled prompt discovery/readiness without contaminating SESSION_CONTINUE or SESSION_CLOSE.
+OUTPUTS...........:
+- 16_SOURCES/SKILLS/01.SKILLS/30.SKILL.PROMPT_ENGINEERING_DISCOVERY_CHALLENGE.txt
+- 16_SOURCES/SKILLS/00.MENU/00.SKILL.MENU.ACTIVE.txt
+- 07_PRODUCT/USECASES/01.NEW_PROJECT/SKILL_SET.MANIFEST.txt
+- 07_PRODUCT/USECASES/04.REPOSITORY_STRUCTURE_REPAIR/SKILL_SET.MANIFEST.txt
+NEXT..............: Test whether BUILD bundles include the new skill only in intended usecases.
+==========
+MB-GRC-027C_EXACT_USECASE_REGISTRY_PATCH
+==========
+DATE..............: 2026-06-05 14:10:01 -04
+STATUS............: DONE
+DECISION..........: Added 30.SKILL.PROMPT_ENGINEERING_DISCOVERY_CHALLENGE.txt directly to USECASE.REGISTRY.json bundle_definitions[].GOVERNANCE.source_files for 01.NEW_PROJECT and 04.REPOSITORY_STRUCTURE_REPAIR.
+RATIONALE.........: USECASE.REGISTRY.json bundle_definitions is the effective source for generated bundle inclusion.
+VALIDATION.........: New skill appears only in target GOVERNANCE bundles and target USECASE.MANIFEST.json files.
+
+==========
+MB-GRC-028D_SESSION_CLOSE_AFTER_PROMPT_ENGINEERING_TESTS
+==========
+DATE..............: 2026-06-05 15:44:43 -04
+STATUS............: DONE
+SUMMARY...........: Formalized close after successful MB-GRC-028A/B/C tests.
+RESULT............: No patch needed for 01.NEW_PROJECT or 04.REPOSITORY_STRUCTURE_REPAIR.
+NEXT_CANDIDATE.....: MB-GRC-029A_REGISTRY_BUILD_SEMANTICS_DOCUMENTATION.
+TECHDEBT..........: Document precedence among SKILL_SET.MANIFEST.txt, GLOBAL.SKILL.VERSION.REGISTRY.json, USECASE.REGISTRY.json and generated USECASE.MANIFEST.json.
+==========
+MB-GRC-029B_REGISTRY_BUILD_SEMANTICS_DOCUMENTATION
+==========
+DATE..............: 2026-06-05 15:49:09 -04
+STATUS............: DONE
+DECISION..........: Documented source-of-truth semantics for SkillMachine registry/build pipeline.
+RATIONALE.........: MB-GRC-027C/028 exposed confusion risk between SKILL_SET.MANIFEST, GLOBAL.SKILL.VERSION.REGISTRY, USECASE.REGISTRY, USECASE.MANIFEST and generated bundles.
+OUTPUT............: 16_SOURCES/SKILLS/01.SKILLS/SKILL.MANIFEST.PATH_SEMANTICS.txt
+NEXT..............: Use this semantic contract before future usecase bundle changes.
+==========
+MB-GRC-029D2_GENERATED_OUTPUT_POLICY_SOURCE_PATCH
+==========
+DATE..............: 2026-06-05 15:58:06 -04
+STATUS............: DONE
+DECISION..........: Patched Apply-GeneratedOutputPolicy.ps1, not BUILD.ps1, because BUILD calls policy post-processor for generated output headers.
+RATIONALE.........: Headers must align with MB-GRC-029B semantics: USECASE.REGISTRY.json controls bundle inclusion and GLOBAL.SKILL.VERSION.REGISTRY.json controls registered source existence/version/hash.
+LESSON............: Do not infer generator from generated output; locate actual post-processor first.
+==========
+MB-GRC-029E_SESSION_CLOSE_BACKLOG
+==========
+DATE..............: 2026-06-05 16:03:30 -04
+STATUS............: ACTIVE_BACKLOG_UPDATE
+
+TECH_DEBT:
+- DT-001: One-shot scripts need formal quality gate: DISCOVER -> PATCH -> BUILD -> VERIFY -> STAGE_VERSIONABLE_ONLY -> COMMIT -> PUSH -> READINESS.
+- DT-002: Ignored generated outputs must not be force-staged without explicit human decision.
+- DT-003: CRLF/LF warnings remain monitored technical debt.
+- DT-004: Replace "IA en blanco" language with context sufficiency/currentness semantics.
+- DT-005: Clarify upload package vs delivery_files semantics.
+- DT-006: Generated-output patching must locate actual generator/post-processor before modification.
+
+BACKLOG:
+- BL-001: MB-GRC-030A_ONE_SHOT_SCRIPT_QUALITY_RULES.
+- BL-002: MB-GRC-030B_UPLOAD_PACKAGE_MANIFEST_SEMANTICS.
+- BL-003: MB-GRC-030C_CONTEXT_SEMANTICS_REPLACE_IA_BLANK_LANGUAGE.
+- BL-004: MB-GRC-030D_LINE_ENDING_POLICY_REVIEW.
+- BL-005: MB-GRC-031A_MANAGEMENT_FUNCTIONAL_DELIVERABLE_PATH.
+- BL-006: MB-GRC-033A_GERENCIA_PACK_V0_1.
+
+NEXT_ACTION:
+MB-GRC-030A_ONE_SHOT_SCRIPT_QUALITY_RULES.
+==========
+MB-GRC-030C_ONE_SHOT_SCRIPT_QUALITY_GATE
+==========
+DATE..............: 2026-06-08 09:42:50 -04
+STATUS............: DONE
+DECISION..........: Patch 28.SKILL.BASH.WSL2.txt instead of creating a new skill.
+RATIONALE.........: Existing Bash WSL2 skill already covers one-shots, staging, logs, commit/push and verification; missing element was a formal reusable lifecycle gate.
+RULE..............: DISCOVER -> BACKUP -> PATCH -> BUILD -> VERIFY -> STAGE_VERSIONABLE_ONLY -> COMMIT -> PUSH -> POST_PUSH_READINESS_READONLY.
+HARD_RULE.........: No write operations after git push. Post-push checks must be read-only.
+==========
+MB-GRC-030C-R2_READINESS_RADAR_FRESHNESS_POLICY
+==========
+DATE..............: 2026-06-08 09:47:42 -04
+STATUS............: DONE
+DECISION..........: Patch readiness policy so RADAR freshness is not compared blindly against HEAD commit timestamp.
+RATIONALE.........: RADAR is generated before commit; comparing RADAR_GENERATED_AT to HEAD_COMMIT_DATE creates false WARN after a correct lifecycle.
+RULE..............: For ignored runtime outputs, compare freshness against latest tracked file write date for HEAD or equivalent source evidence, not commit timestamp.
+NO_WRITE_AFTER_PUSH: Readiness that writes ACTIVE outputs must run before push; post-push must be read-only checks only.
+==========
+MB-GRC-030E_UPLOAD_PACKAGE_MANIFEST_SEMANTICS
+==========
+DATE..............: 2026-06-08 09:51:12 -04
+STATUS............: DONE
+DECISION..........: USECASE.MANIFEST.json must explicitly distinguish delivery_files from the full usecase folder upload package.
+RATIONALE.........: README.UPLOAD_THIS_USECASE.txt defines SELF_CONTAINED_USECASE_FOLDER, but generated manifests did not expose package semantics.
+SCOPE.............: Patch BUILD.ps1 so generated USECASE.MANIFEST.json files declare upload_package_model, upload_instruction_file, folder_upload_required and delivery_files_scope.
+RULE..............: delivery_files are generated/copied delivery artifacts only; the IA upload package is the full 07_PRODUCT/USECASES/<USECASE_ID> folder.
+
+==========
+MB-GRC-031B_IT_PROJECT_DELIVERY_CONSTITUTION
+==========
+DATE..............: 2026-06-08 12:19:30 -04
+STATUS............: DONE
+DECISION..........: Created 16_SOURCES/GRC/AA.CONSTITUTION as IT project delivery constitution root.
+OUTPUT_TYPES......: DEPLOY_DONE, DELIVERABLE_DONE.
+FILES.............:
+- 16_SOURCES/GRC/AA.CONSTITUTION/00.README.md
+- 16_SOURCES/GRC/AA.CONSTITUTION/01.CONSTITUTION.HUMAN.md
+- 16_SOURCES/GRC/AA.CONSTITUTION/02.CONSTITUTION.AI.txt
+- 16_SOURCES/GRC/AA.CONSTITUTION/03.OPERATING_CARD.HUMAN.md
+- 16_SOURCES/GRC/AA.CONSTITUTION/04.OPERATING_CARD.AI.txt
+USECASES_UPDATED..:
+- 07_PRODUCT/USECASES/01.NEW_PROJECT
+- 07_PRODUCT/USECASES/04.REPOSITORY_STRUCTURE_REPAIR
+RATIONALE.........: Prevent portfolio sprawl and missing stop-loss; prioritize first DEPLOY_DONE or DELIVERABLE_DONE.
+NEXT..............: Test constitution on a deployable project before expanding platform governance.
+
+==========
+MB-GRC-031E-R_MARKDOWN_CREATION_SAFETY_SKILL
+==========
+DATE..............: 2026-06-08 12:46:55 -04
+STATUS............: DONE
+DECISION..........: Created dedicated Markdown file creation safety skill and integrated it into selected usecases.
+SKILL.............: 16_SOURCES/SKILLS/01.SKILLS/31.SKILL.MARKDOWN_FILE_CREATION_SAFETY.txt
+GITIGNORE.........: SyS/Temp/ is ignored as local reusable operator workspace.
+RATIONALE.........: Prevent Markdown/Mermaid/fence rendering issues, shell paste failures and CRLF/BOM execution failures.
+CORRECTION........: Previous strategy was incomplete because scripts still contained literal triple backtick fences. New rule prohibits literal triple backticks in delivered IA scripts and requires character-code fence generation.
+USECASES_UPDATED..:
+- 01.NEW_PROJECT
+- 03.SESSION_CONTINUE
+- 04.REPOSITORY_STRUCTURE_REPAIR
+NEXT..............: Run blank-IA package test or apply constitution to next project once readiness is OK.
+
+==========
+MB-GRC-031F_SESSION_CLOSE_AFTER_031E
+==========
+DATE..............: 2026-06-08 13:20:40 -04
+STATUS............: DONE
+SUMMARY...........: Closed session after MB-GRC-031E Markdown file creation safety skill was committed and pushed.
+TECH_DEBT.........:
+- Schema-aware usecase registry patching required for future skill integration.
+- Avoid blind source_files insertion.
+- Avoid long pasted shell scripts when the channel is unstable.
+NEXT_RECOMMENDED..: MB-GRC-031G blank-IA package test before applying constitution to HIA/Nightshift.
+
+==========
+MB-GRC-031J_SCHEMA_AWARE_MARKDOWN_SKILL_BUNDLE_PATCH
+==========
+DATE..............: 2026-06-08 13:30:15 -04
+STATUS............: DONE
+SUMMARY...........: Schema-aware integration of 31.SKILL.MARKDOWN_FILE_CREATION_SAFETY.txt into CORE bundles for 01.NEW_PROJECT, 03.SESSION_CONTINUE and 04.REPOSITORY_STRUCTURE_REPAIR.
+RESULT............: BUILD OK after adding skill by full path inside bundle_definitions/source_files. No extra copied delivery files were generated.
+COMMITS...........:
+- 0aaa49b 20260608_MB-GRC-031J_schema_aware_markdown_skill_bundle_patch
+- d944d84 20260608_MB-GRC-031J_sync_session_close_manifest
+REMAINING_GAP.....: 031G blank-IA test still showed constitution self-containment gaps. Next patch should address AA.CONSTITUTION/package clarity, not Markdown skill integration.
+
+==========
+MB-GRC-031M_CONSTITUTION_AI_BRIEF_GOVERNANCE_PATCH
+==========
+DATE..............: 2026-06-08 13:44:51 -04
+STATUS............: DONE
+SUMMARY...........: Created AI operating brief for AA.CONSTITUTION self-containment and inserted it into GOVERNANCE bundles for 01.NEW_PROJECT, 03.SESSION_CONTINUE and 04.REPOSITORY_STRUCTURE_REPAIR.
+NAMING_RULE.......: Human-facing documentation must contain HUMAN in filename. Non-HUMAN files are treated as AI/operation/machine-facing even if they mention HUMAN as a concept.
+EXPECTED_RESULT...: Blank IA packages should now carry compact constitution operating rules without adding a sixth delivery file.
+
+==========
+MB-GRC-031O_SESSION_CLOSE_AFTER_031M_031N
+==========
+DATE..............: 2026-06-08 13:54:23 -04
+STATUS............: DONE
+SUMMARY...........: Formal close after constitution AI operating brief patch and blank-IA package self-containment test.
+CONFIRMED.........:
+- 031M commit ddacb7e pushed.
+- 031N read-only package test returned OK_BASIC_BLANK_IA_CONSTITUTION_SELF_CONTAINMENT.
+- Delivery count remained 5.
+- Governance bundles now carry compact AI constitution operating rules.
+NONBLOCKING_TD....:
+- Decide future naming treatment for 16_SOURCES/GRC/AA.CONSTITUTION/00.README.md.
+- Keep TempScript.sh as reusable local operator script for long scripts.
+NEXT_OPTIONS......:
+- Apply constitution workflow to HIA.
+- Apply constitution workflow to Nightshift.
+- Run true blank-IA manual test before applying to a real project.
+
+==========
+MB-GRC-032A_MIGRATE_NIGHTSHIFT_AS_LAB
+==========
+DATE..............: 2026-06-15 10:31:14 -04:00
+STATUS............: DONE
+SUMMARY...........: Migrated external Nightshift repo into PS.SkillsMachine as isolated LAB_ONLY environment under 02_IDEAS/RESEARCH/LABS/Nightshift.
+SOURCE............: C:\01. GitHub\Nightshift
+SOURCE_HEAD.......: a2e07e4 20260608_MB-NS-001B-R3_fix_runner_no_origin_handling
+TARGET............: 02_IDEAS/RESEARCH/LABS/Nightshift
+BOUNDARY..........: Lab content is not canonical. Findings require explicit promotion before modifying SkillsMachine core.
+NEXT_ACTION.......: Continue with MB-NS-001C_DEFINE_FIRST_PILOT_PROJECT inside 02_IDEAS/RESEARCH/LABS/Nightshift.
+
+==========
+MB-GRC-032B_PROMOTE_CLAUDE_WORD_SKILL
+==========
+DATE..............: 2026-06-15 10:39:47 -04:00
+STATUS............: DONE
+SUMMARY...........: Promoted accidental untracked Claude Word Plugin skill draft into canonical 16_SOURCES/SKILLS skill.
+SOURCE............: 16_SOURCES\SKILLS\01.SKILLS\Skill.Word.Claude.work. .txt
+TARGET............: 16_SOURCES\SKILLS\01.SKILLS\29.SKILL.CLAUDE.WORD.PLUGIN.EFFICIENT.PROMPTING.txt
+REGISTRY..........: 07_PRODUCT\USECASES\GLOBAL.SKILL.VERSION.REGISTRY.json
+RATIONALE.........: File content declared canonical title and contained real skill material, so it was promoted rather than discarded.
+NEXT_ACTION.......: Continue with MB-NS-001C inside 02_IDEAS/RESEARCH/LABS/Nightshift after readiness is OK.
+
+==========
+MB-NS-001C_DEFINE_FIRST_PILOT_PROJECT
+==========
+DATE..............: 2026-06-15 10:44:08 -04:00
+STATUS............: DONE
+SCOPE.............: LAB_ONLY inside 02_IDEAS/RESEARCH/LABS/Nightshift
+SUMMARY...........: Defined first Nightshift pilot project for controlled Codex vs Claude Code comparison.
+TARGET............: 02_IDEAS/RESEARCH/LABS/Nightshift/03_EXPERIMENTS/MB-NS-001C_FIRST_PILOT_PROJECT.AI.txt
+BOUNDARY..........: No SkillsMachine core method promoted. This is a lab-only definition.
+NEXT_ACTION.......: MB-NS-001D_CREATE_NS_PILOT_001_SCAFFOLD.
+
+==========
+MB-GRC-032C_FORMALIZE_TEMP_ONESHOT_EXECUTION_PROTOCOL
+==========
+DATE..............: 2026-06-15 11:16:31 -04:00
+STATUS............: DONE
+SUMMARY...........: Perfected existing skill with temporary executable one-shot protocol and included it in mandatory usecases.
+SKILL.............: 16_SOURCES\SKILLS\01.SKILLS\SKILL.POWERSHELL.INTERACTIVE_SAFETY.txt
+USECASE_01........: 07_PRODUCT\USECASES\01.NEW_PROJECT\00.BUNDLE.CORE.txt
+USECASE_04........: 07_PRODUCT\USECASES\04.REPOSITORY_STRUCTURE_REPAIR\00.BUNDLE.CORE.txt
+RATIONALE.........: Long one-shot scripts are valid for fast first-pass progress but must be run from SyS/Temp/<MB_ID>, produce START/END output, and support max-three-attempt escalation to Codex/Claude Desktop.
+NEXT_ACTION.......: Continue MB-NS-001D_CREATE_NS_PILOT_001_SCAFFOLD using the formalized Temp one-shot protocol.
+
+==========
+MB-NS-001D_CREATE_NS_PILOT_001_SCAFFOLD
+==========
+DATE..............: 2026-06-15 17:46:42 -04:00
+STATUS............: DONE
+SCOPE.............: LAB_ONLY inside 02_IDEAS/RESEARCH/LABS/Nightshift
+SUMMARY...........: Created scaffold for first Nightshift pilot.
+NEXT_ACTION.......: MB-NS-001E_CODEX_RUN_001.
+
+==========
+MB-NS-001Z_SESSION_CLOSE_BACKLOG_20260615
+==========
+DATE..............: 2026-06-15 19:21:36 -04:00
+PROJECT...........: Nightshift / SkillsMachine
+
+P0_OPEN...........: MB-NS-001G_COMPARE_CODEX_VS_CLAUDE_RUN_001
+P0_OPEN...........: Select promotion strategy: Codex, Claude, fusion, or discard.
+P0_OPEN...........: Integrate selected result to main through controlled merge/cherry-pick.
+P1_DEBT...........: Acceptance scripts must clean __pycache__ after tests and before git add.
+P1_DEBT...........: Python test runner must execute from pilot cwd or set PYTHONPATH.
+P1_DEBT...........: Claude Code may work in isolated branch/workspace; require import-control protocol.
+P1_DEBT...........: External tool push/MCP permissions must be handled as non-blocking local import.
+P1_DEBT...........: RADAR failure capture should preserve stderr/stdout for diagnosis.
+P1_DEBT...........: Avoid long nested here-strings in PowerShell interactive writer scripts.
+P2_BACKLOG........: Create managerial summary for Nightshift pilot.
+P2_BACKLOG........: Convert findings into candidate skill/core patches after review.
+PATH_TO_MGMT......: compare -> select -> promote -> summarize -> demo repeatable agent workflow.
+
+==========
+MB-CLOSE-002_CANDIDATE_FOR_SKILLSMACHINE_20260621
+==========
+FECHA.............: 2026-06-21 00:51:08 -04:00
+TIPO..............: CANDIDATE_FOR_SKILLSMACHINE
+SOURCE............: Nightshift NS-PILOT-001 + NS scoring rubric
+CANDIDATE.........: Evaluar promover rubrica de comparacion de agentes a skill global tras NS-PILOT-002.
+STATUS............: CANDIDATE_ONLY
+NEXT..............: Probar repetibilidad en NS-PILOT-002 antes de canonizar.
+==========
+FIN_MB-CLOSE-002_CANDIDATE_FOR_SKILLSMACHINE_20260621
+==========
+
+========== MB-CLOSE-003_SESSION_CLOSE_AFTER_NS_PILOT_001 ==========
+DONE..............: PowerShell long payload / ParseFile safety rule promoted to main.
+DONE..............: NS-PILOT-001 closed as lab evidence.
+P1_NEXT...........: MB-NS-003A_DESIGN_NS_PILOT_002_READONLY
+NOTE..............: Future long PowerShell scripts must be file-authored, then executed by short ParseFile launcher.
+
+========== MB-GRC-036B_CREATE_PROJECT_CONTINUITY_CLOSE_STRUCTURE ==========
+DONE..............: Created SkillsMachine-dedicated PROJECT_CONTINUITY and PROJECT_CLOSE folders under SyS.
+DONE..............: Clarified boundary between generic 07_PRODUCT/USECASES and SkillsMachine self-continuity/self-close.
+P1_NEXT...........: MB-NS-003A_DESIGN_NS_PILOT_002_READONLY
+
+========== BEGIN_MB_GRC_037A_CLAUDE_CODE_DESKTOP_AGENT_EXECUTION_PROTOCOL ==========
+CANDIDATE_FOR_SKILLSMACHINE
+ID................: CLAUDE_CODE_DESKTOP_AGENT_EXECUTION_PROTOCOL
+SOURCE............: NS-PILOT-002 Claude Code Desktop run
+TYPE..............: Skill / GRC operating rule candidate
+STATUS............: CANDIDATE
+DATE..............: 2026-06-21
+EVIDENCE..........: Claude Code Desktop successfully executed an agent branch, but required explicit gates, cleanup, evidence hash semantics, and PR discipline.
+LESSONS_REPORT....: 02_IDEAS\RESEARCH\LABS\Nightshift\05_REPORTS\CLAUDE_CODE_DESKTOP.LESSONS.20260621.AI.txt
+RECOMMENDATION....: Convert repeated lessons into a formal skill or GRC control after Codex run confirms cross-agent relevance.
+RULES_TO_CAPTURE..: environment gate, branch discipline, allowed paths, evidence protocol, cleanup protocol, no dirty tree, no automatic PR, no main push.
+========== END_MB_GRC_037A_CLAUDE_CODE_DESKTOP_AGENT_EXECUTION_PROTOCOL ==========
+
+========== BEGIN_MB_NS_004B_R0_AGENT_IDENTITY_ENFORCEMENT_PROTOCOL ==========
+CANDIDATE_FOR_SKILLSMACHINE
+ID................: AGENT_IDENTITY_ENFORCEMENT_PROTOCOL
+SOURCE............: NS-PILOT-002 Codex-labelled misrun executed by Claude Code
+TYPE..............: GRC operating rule candidate
+STATUS............: CANDIDATE
+DATE..............: 2026-06-21
+RULE..............: Agent-labelled branches, evidence, and run reports must match the actual execution environment.
+RATIONALE.........: Simulated agent identity invalidates comparison evidence.
+RECOMMENDATION....: Formalize as a cross-agent execution control before broader Nightshift automation.
+========== END_MB_NS_004B_R0_AGENT_IDENTITY_ENFORCEMENT_PROTOCOL ==========
+
+========== BEGIN_MB_CLOSE_004_NIGHTSHIFT_AGENT_RUN_CLOSE_AND_COMPARISON_PROTOCOL ==========
+CANDIDATE_FOR_SKILLSMACHINE
+ID................: NIGHTSHIFT_AGENT_RUN_CLOSE_AND_COMPARISON_PROTOCOL
+SOURCE............: MB-CLOSE-004_SESSION_CLOSE_AFTER_NS_PILOT_002_QUARANTINE
+TYPE..............: Skill / GRC operating control candidate
+STATUS............: CANDIDATE
+DATE_LOCAL........: 2026-06-21 23:45:00 -04:00
+RATIONALE.........: NS-PILOT-002 surfaced branch identity, evidence hash, runtime cleanup, and PR timing controls.
+RECOMMENDATION....: Formalize after real Codex run confirms cross-agent workflow.
+NEXT_ACTION.......: MB-GRC-037B_FORMALIZE_AGENT_EXECUTION_PROTOCOL after MB-NS-005A comparison.
+========== END_MB_CLOSE_004_NIGHTSHIFT_AGENT_RUN_CLOSE_AND_COMPARISON_PROTOCOL ==========
+
+
+================================================================================
+MB-NS-004B-R10B / BACKLOG UPDATE / 2026-06-22 15:29:15 -04:00
+================================================================================
+
+NEW_PRIORITY_BLOCK: BETA_FUNCTIONALITY_PIVOT
+
+P0 / ACTIVE:
+- Define and build the thinnest user-visible SkillsMachine beta workflow.
+- Candidate beta slice:
+  1. Continue session.
+  2. Generate upload/usecase package.
+  3. Close session with BATON/backlog/RADAR.
+  4. Show project state/readiness.
+- Acceptance: non-technical user can execute the workflow and obtain useful output without reading the repo.
+
+P0 / GOVERNANCE:
+- Apply CONTROL.BETA_FUNCTIONALITY_GATE to all future claims of beta readiness.
+- Reclassify pure reports, scorecards, agent comparisons, and GRC-only work as INTERNAL_ENABLEMENT unless connected to working user functionality.
+
+P1 / INTERNAL_ENABLEMENT:
+- Keep COVS as preferred implementation agent candidate for next beta-oriented slice.
+- Use Nightshift/COVS learnings to harden agent execution, but do not continue benchmarking unless it directly unblocks beta functionality.
+
+P2 / DEFER:
+- Additional presentations, management speeches, scorecards, or proof documents not tied to visible functionality.
+
+DECISION:
+- COVS won NS-PILOT-002 technically, but this does not itself create a SkillsMachine beta.
+- Next project analysis must focus on when SkillsMachine can become functional for user beta.
+
+================================================================================
+
+================================================================================
+MB-NS-004B-R12 / BACKLOG UPDATE / GENERAL BETA GATE / 2026-06-22 19:19:11 -04:00
+================================================================================
+
+P0 / GRC:
+- Apply CONTROL.BETA_FUNCTIONALITY_GATE across all projects, not only SkillsMachine.
+- Any claim of beta, MVP, demo, management-ready, directorio-ready, or functional deliverable must be tied to visible user functionality.
+
+P0 / PRODUCT:
+- For SkillsMachine, stop treating internal evidence as product progress.
+- Next work must define and build the thinnest executable user-facing workflow.
+
+P1 / METHOD:
+- Use reports and scorecards only as supporting evidence, not as deliverables to management.
+- Each project must define its target user, entrypoint, action, output, repeatability, and five-minute demo.
+
+================================================================================
+
+================================================================================
+MB-NS-004B-R14C / BACKLOG UPDATE / AI_TAIL OUTPUT CONTRACT / 2026-06-22 19:43:07 -04:00
+================================================================================
+
+P0 / EXECUTION STANDARD:
+- Apply CONTROL.SCRIPT_OUTPUT_AI_TAIL to future MB scripts.
+- R15 launcher must include AI_TAIL.
+- Long outputs must write full logs/reports to SyS/Temp/Handoff and print compact stdout.
+
+ACCEPTANCE:
+- Final pasted lines must be sufficient to determine success, blocker, branch, head, dirty state, files changed, commit/push status, report path, and next action.
+
+================================================================================
+
+================================================================================
+MB-NS-004B-R15B / BACKLOG UPDATE / AI_TAIL SKILL / 2026-06-22 19:47:44 -04:00
+================================================================================
+
+P0 / EXECUTION STANDARD:
+- Apply SKILL.SCRIPT_OUTPUT_AI_TAIL_CONTRACT to all future executable MB scripts.
+- Maintain CONTROL.SCRIPT_OUTPUT_AI_TAIL as the cross-project governance rule.
+- R16 and later scripts must use exact AI_TAIL delimiters and six blank lines before AI_TAIL_START.
+
+P1 / FUTURE HARDENING:
+- Consider adding validator support to detect missing AI_TAIL in generated one-shot scripts.
+
+================================================================================
+
+================================================================================
+MB-NS-004B-R20 / BACKLOG UPDATE / BETA DEMO GUIDE / 2026-06-23 08:54:02 -04:00
+================================================================================
+
+DONE / BETA DEMO SLICE:
+- Created user-facing demo guide for SkillsMachine launcher.
+- Confirmed demo entrypoint:
+  pwsh -File 18_TOOLS\A_Tools\Launcher\Start-SkillsMachine.ps1 -Action help
+- Confirmed safe demo actions:
+  help, status, radar-status, package-upload, build-usecase.
+
+NEXT:
+- R21 PR/readiness or management-facing branch status package.
+- Later: controlled test of build-usecase -RunBuild if required.
+
+================================================================================
+
+================================================================================
+MB-NS-004B-R21 / BACKLOG UPDATE / BRANCH STATUS PR READINESS / 2026-06-23 08:56:12 -04:00
+================================================================================
+
+DONE:
+- Branch status / PR readiness artifact created.
+- Demo-ready launcher slice formally documented.
+- PR readiness classified as PR_READY_WITH_LIMITATIONS.
+
+NEXT:
+- R22 prepare PR text / merge checklist.
+- Formal close only on explicit "cierra sesión".
+
+================================================================================
+
+================================================================================
+MB-NS-004B-R22 / BACKLOG UPDATE / FORMAL SESSION CLOSE / 2026-06-23 08:58:13 -04:00
+================================================================================
+
+DONE:
+- Formal session close artifact created.
+- BATON updated.
+- WHOAMI updated.
+- Backlog updated.
+- Demo-ready launcher slice status preserved.
+
+ACCUMULATED_BACKLOG:
+- R23 prepare PR text / merge checklist.
+- Decide PR/merge into main.
+- Validate launcher after merge if merged.
+- Refresh RADAR/BATON/WHOAMI after final branch decision.
+- Prepare management one-page summary.
+- Optional UI/dashboard launcher.
+- Controlled validation of build-usecase -RunBuild.
+
+CURRENT_LIMIT:
+- BETA_GATE remains PARTIAL until PR/merge/final validation and management artifact are complete.
+
+================================================================================
+
+==========
+BACKLOG_UPDATE_MB_SM_042B_POST_PR1_MERGE_20260630
+==========
+
+DONE:
+- PR #1 Core Beta 0.2 Internal RC merged to main.
+
+P0_NEXT:
+- choose next minibattle.
+
+P0_PRODUCT:
+- user-visible beta slice remains the next valid product-progress direction.
+
+P1:
+- Nightshift LAB PR can be separate.
+- project continuity/close PR can be separate.
+
+P2:
+- LF/CRLF policy remains debt.
+
+==========
+FIN_BACKLOG_UPDATE_MB_SM_042B_POST_PR1_MERGE_20260630
+==========
+
+==========
+BACKLOG_UPDATE_MB_SM_036B_SESSION_CLOSE_20260630
+==========
+
+FECHA........................: 2026-06-30 10:45
+FUENTE.......................: MB-SM-036B_SESSION_CLOSE_CONTINUITY_UPDATE
+HEAD_CONFIRMADO..............: b3b89ed 20260630.1042_RADAR_v1_4_full_human_skills_contract
+
+P0_OPEN:
+- MB-SM-036C — Readiness final post-continuity.
+  Criterio: Git clean, Validate-System OK, BATON/WHOAMI frescos contra HEAD, RADAR fresco o WARN explícitamente aceptado.
+- MB-SM-037A — Regenerar 07_PRODUCT/USECASES si RADAR v1.4 dejó bundles/manifests stale.
+  Criterio: BUILD.ps1 TOTAL_FAIL 0; diff revisado; commit separado si hay cambios reales.
+- MB-SM-038A — Preparar PR-readiness de lab/ns-pilot-002-codex-real.
+  Criterio: PR text, merge checklist, evidencia de commits y estado clean.
+- MB-SM-039A — Demo gerencial Beta 0.1.
+  Criterio: demo pack entendible por gerencia, con flujo, valor, límites y próximos pasos.
+
+P1_OPEN:
+- TD-SM-AITAIL-003 — Convertir patrón AI_TAIL en finally a regla/candidato formal si no está cubierto por Skill existente.
+- TD-SM-LOG-001 — Estandarizar salida TOVS KEY=VALUE, sin Format-Table para evidencia parseable.
+- TD-SM-PS-001 — Endurecer patrones PowerShell para evitar bugs de regex/interpolación.
+- TD-SM-MENU-001 — Evaluar registro de 31.SKILL.PROFESSIONAL_RECOMMENDATIONS.txt en menú/registry activo.
+- TD-SM-GENERATED-001 — Revisar si bloques manuales eliminados por build deben vivir en fuente canónica.
+
+P2_OPEN:
+- TD-SM-DRAGONFLY-002 — Evaluar incorporar DragonflyFocus en 02.SESSION_CLOSE.
+- TD-SM-LINEEND-001 — Revisar CRLF/LF sin churn innecesario.
+- Negative test formal de restore transaccional si sigue pendiente.
+
+IMPLEMENTED_THIS_SESSION:
+- MB-SM-033 — DragonflyFocus GRC usecase integration.
+- MB-SM-034 — Professional Recommendations canonical path.
+- MB-SM-035 — RADAR v1.4 full human/skills contract.
+
+PROXIMO_PASO.................:
+Cerrar MB-SM-036 con readiness final y luego avanzar a PR-readiness / demo gerencial Beta 0.1.
+
+==========
+FIN_BACKLOG_UPDATE_MB_SM_036B_SESSION_CLOSE_20260630
+==========
+
+==========
+TD-SM-037A_SESSION_LEARNING_REVIEW_OUTPUT_GATE
+==========
+
+TYPE..............: TECHNICAL_DEBT
+STATUS............: PATCH_APPLIED_PENDING_VALIDATION
+PRIORITY..........: P0
+AREA..............: 02.SESSION_CLOSE
+TITLE.............: Mandatory Skill/GRC learning review output gate
+
+DESCRIPTION:
+SESSION_CLOSE must include an explicit Skill/GRC improvement discovery gate. At every formal close, the IA must evaluate whether the session revealed opportunities to create, improve, consolidate, deprecate, or promote Skills/GRCs. If opportunities exist, they must be registered as candidates, not applied to canon automatically. If none exist, the IA must state NONE with a brief reason.
+
+IMPACT:
+Without this gate, SkillsMachine can operate sessions but fails to learn systematically from real usage. Lessons remain in chat, BATON or generic backlog instead of becoming traceable improvement candidates.
+
+EXPECTED_OUTPUT_SECTION:
+SKILL_GRC_IMPROVEMENT_OPPORTUNITIES
+
+AFFECTED_USECASE:
+07_PRODUCT\USECASES\02.SESSION_CLOSE
+
+SOURCE_EVENT:
+Detected during DragonflyFocus / Beta 0.1 focus recovery work, June 2026.
+
+NEXT_VALIDATION:
+Run SESSION_CLOSE package validation and confirm the prompt/readme contain MB-GRC-037A_SESSION_LEARNING_REVIEW_OUTPUT_GATE.
+
+==========
+TD-SM-USECASE-TEMP-001
+==========
+
+TYPE..............: TECHNICAL_DEBT
+STATUS............: GRC_SOURCE_CREATED_PENDING_REGISTRY_INJECTION
+PRIORITY..........: P1
+AREA..............: 07_PRODUCT\USECASES\Temp
+TITLE.............: Upload helper for additional Skills/GRCs
+
+DESCRIPTION:
+When the IA recommends additional Skills/GRCs, it must provide exact source paths and a one-shot script that clears C:\01. GitHub\Skills\07_PRODUCT\USECASES\Temp and consolidates the selected Skills/GRCs into an upload-ready bundle.
+
+IMPACT:
+Without this helper, the user must manually locate and upload multiple files, increasing friction, stale context, upload omissions and path mistakes.
+
+EXPECTED_BEHAVIOR:
+- Always show exact path for each recommended Skill/GRC.
+- Provide one-shot script executable from any location.
+- Clear previous 07_PRODUCT\USECASES\Temp contents.
+- Generate upload TXT bundle and JSON manifest.
+- Treat Temp as disposable output.
+- Do not touch canon.
+
+SOURCE_GRC:
+16_SOURCES\GRC\01.CONTROLS\GRC.USECASE_TEMP_UPLOAD_STAGING.txt
+
+NEXT_ACTION:
+Inject GRC.USECASE_TEMP_UPLOAD_STAGING into relevant governance bundle/registry if approved.
+
+==========
+BACKLOG_UPDATE_MB_SM_040A_RC_GATE_20260630
+==========
+
+FECHA........................: 2026-06-30 14:55
+FUENTE.......................: MB-SM-040B_BATON_BACKLOG_REFRESH
+HEAD_CONFIRMADO..............: c3a3d0c 20260630.1445_Add_ai_code_agent_sequential_workflow_grc
+
+P0_OPEN:
+- MB-SM-040C - Decide whether to promote GRC.UNKNOWN_WORKTREE_STATE_HARD_STOP.
+  Criterio: control source drafted, boundary with AI workflow / script staging clear, and stop behavior explicit.
+- MB-SM-040D - Refresh canonical RADAR v1.4 contract if stale against implementation.
+  Criterio: six ACTIVE outputs, heuristic FULL.HUMAN/FULL.SKILLS note, generated output boundary, and manifest/readiness semantics aligned.
+- MB-SM-040E - Harden SESSION_CLOSE learning review output contract.
+  Criterio: structured block for Skill/GRC opportunities present in canonical source, not only generic review text.
+
+P1_OPEN:
+- MB-SM-041A - Review whether 07_PRODUCT/USECASES should regenerate after RADAR v1.4 plus new GRC canon.
+- MB-SM-042A - Prepare PR-readiness / merge checklist for Beta 0.2 internal RC base.
+- MB-SM-043A - Prepare next functional / managerial package from the Beta 0.2 base.
+
+IMPLEMENTED_THIS_SESSION:
+- MB-SM-039A0 - SyS Temp upload staging GRC canonized in commit 425d2fe.
+- MB-SM-039A1 - RADAR v1.4 ACTIVE outputs implemented in commit cba476f.
+- MB-SM-039B / MB-SM-039C - demo preflight passed and demo pack ready.
+- MB-SM-040A - RC gate passed on HEAD c3a3d0c.
+- GRC.SCRIPT_EXECUTION_STAGING added in commit 7d9aa20.
+- GRC.AI_CODE_AGENT_SEQUENTIAL_WORKFLOW added in commit c3a3d0c.
+
+CANDIDATE_PENDING:
+- GRC.UNKNOWN_WORKTREE_STATE_HARD_STOP
+
+PROXIMO_PASO.................:
+Human review of continuity refresh diff, then choose whether MB-SM-040C, MB-SM-040D, or MB-SM-040E is the next canon minibattle.
+
+==========
+FIN_BACKLOG_UPDATE_MB_SM_040A_RC_GATE_20260630
+==========
+
+==========
+GRC.UNKNOWN_WORKTREE_STATE_HARD_STOP
+==========
+
+TYPE..............: GRC_CANDIDATE
+STATUS............: CANDIDATE_PENDING
+PRIORITY..........: P0
+AREA..............: Cross-project worktree safety
+TITLE.............: Unknown worktree state hard stop
+
+DESCRIPTION:
+If an unexpected file, modified file, untracked file, ignored-but-visible artifact,
+local config, generated output, or dependency state appears, the agent must stop
+the current task, classify the state, and avoid continuing until that state is understood.
+
+IMPACT:
+Without this control, long-task AI execution can silently continue on ambiguous
+worktree state, contaminating validation, staging scope, and final reporting.
+
+EXPECTED_BEHAVIOR:
+- run git status --short and git status -sb before each task;
+- classify unexpected state before continuing;
+- avoid stage/delete/revert/ignore actions until classified;
+- distinguish intentional local-only state from canonical or suspicious state;
+- require explicit human decision when classification remains ambiguous.
+
+RELATIONSHIP_TO_EXISTING_CONTROLS:
+- complements GRC.AI_CODE_AGENT_SEQUENTIAL_WORKFLOW
+- complements GRC.SCRIPT_EXECUTION_STAGING
+- should remain separate from upload staging concerns
+
+NEXT_ACTION:
+Draft canonical source only if the human approves MB-SM-040C as the next minibattle.
+
+==========
+BACKLOG_UPDATE_MB_SM_040F_FINAL_CONTINUITY_20260630
+==========
+
+FECHA........................: 2026-06-30 15:25
+FUENTE.......................: MB-SM-040F_FINAL_CONTINUITY_REFRESH_AFTER_SESSION_CLOSE_PREP
+HEAD_CONFIRMADO..............: 4130ad4 20260630.1515_Prepare_session_close_after_operational_learnings
+
+P0_OPEN:
+- MB-SM-040G - Commit/push final continuity refresh.
+- MB-SM-040H - Ejecutar RADAR y Test-SessionCloseReadiness despues del refresh final.
+
+P1_OPEN:
+- TD-SM-LINEEND-001 - Definir politica LF/CRLF sin churn innecesario.
+- TD-SM-RADAR-READY-001 - Confirmar frescura/readiness final de RADAR post continuity.
+- TD-SM-BETA02-PR-001 - Preparar PR/readiness package de Beta 0.2.
+
+IMPLEMENTED_THIS_SESSION:
+- MB-SM-040CDE - closed on HEAD 4130ad4.
+- GRC.UNKNOWN_WORKTREE_STATE_HARD_STOP now canonical.
+- SESSION_CLOSE hardened with structured SKILL_GRC_LEARNING_REVIEW.
+- SESSION_CLOSE runbook hardened for RADAR v1.4 six ACTIVE outputs.
+- Generated non-SESSION_CLOSE package diffs reviewed and classified as EXPECTED_REGENERATED_OUTPUTS.
+- Validation passed and repo was clean after commit/push.
+
+PROXIMO_PASO.................:
+Commit/push continuity refresh final, then run RADAR and Test-SessionCloseReadiness.
+
+==========
+FIN_BACKLOG_UPDATE_MB_SM_040F_FINAL_CONTINUITY_20260630
+==========
+
+----------
+MB-SM-043C_SESSION_CONTINUE_STARTUP_CONTRACT_FIX
+----------
+
+CANDIDATE_ID.................: MB-SM-043C
+FECHA........................: 2026-07-01
+ORIGEN.......................: SESSION_CONTINUE startup failure review
+IDEA.........................: Fix transversal SESSION_CONTINUE startup contract after failures in initial context sync.
+DOMINIO_AFECTADO.............: SESSION_MANAGEMENT | USECASE_PACKAGING | AI_CONTEXT_SYNC
+ARTEFACTO_RECTOR_AFECTADO....: 07_PRODUCT\USECASES\03.SESSION_CONTINUE
+TIPO_DE_CAMBIO...............: USECASE_PATCH_AND_BACKLOG_CAPTURE
+PRIORIDAD....................: P0
+DECISION.....................: APPROVED_BY_HUMAN
+ESTADO.......................: IN_PROGRESS_PATCHED_PENDING_VALIDATION
+MOTIVO.......................: The assistant failed to deliver immediate compact context sync correctly, misphrased the max-file rule, produced verbose console output, omitted required state/backlog/Dragonfly context, and did not treat BATON/WHOAMI TEMP_PATH as the true project-specific trigger.
+PROXIMO_PASO.................: Build if required, validate, inspect diff, stop at commit-ready gate.
+APROBACION_HUMANA............: SI, Pablo approved Option C on 2026-07-01.
+
+PUNTOS_INCUMPLIDOS_A_CONSERVAR:
+- TD-SM-SC-START-001: 03.SESSION_CONTINUE alone is not enough; project BATON/WHOAMI/equivalent with PROJECT_ROOT and TEMP_PATH is required.
+- TD-SM-SC-START-002: Say "consolidate relevant files into up to 10 IA-readable files", not "upload max 10 files".
+- TD-SM-SC-START-003: Long scripts must use launcher/child-script, not interactive paste.
+- TD-SM-SC-START-004: Terminal output must be compact and human-identifiable; five blank lines before AI_TAIL_START.
+- TD-SM-SC-START-005: First continue response must include done/current/missing/Dragonfly/debt/backlog.
+- TD-SM-SC-START-006: Context sync must include all relevant project files, not only Skills/GRC.
+- TD-SM-SC-START-007: Git capture must use explicit calls; prior wrapper produced git usage/help.
+- BL-SM-SC-START-001: Store missed points, technical doubts, and ideas; human decides when to resolve them.
+- BL-SM-SC-START-002: Codex/Claude blocked until human authorization after sync.
+- BL-SM-SC-START-003: 07_PRODUCT/USECASES packages should remain compact, target maximum 8 functional files.
+
+========== MB-SM-043K_POST_TEMP_PATCH_SESSION_STATE_REFRESH ==========
+DATE_LOCAL=2026-07-01
+CLOSED:
+- TD-SM-TEMP-ROOT-001: Root Temp removed; SyS\Temp confirmed as operational standard.
+- TD-SM-SCRIPT-PROGRESS-001: Write-Progress validated as sufficient progress signal for long scripts.
+- TD-SM-TEMP-CLEAN-001: SyS\Temp cleanup rule reinforced and used in MB-SM-043F/G/H/I/J.
+OPEN:
+- TD-SM-SCRIPT-VALIDATE-002: PowerShell downloadable scripts must pass syntax validation before delivery. Triggered by repeated Sort-Object/parser failures.
+- TD-SM-LINEEND-001: Git still warns LF will be replaced by CRLF on some touched files.
+- TD-SM-NIGHTSHIFT-TEMP-001: Nightshift keeps its own Temp references; handle in a separate Nightshift minibattle.
+DECISION:
+- IA.History is human-owned AI chat history. KEEP. Do not rename/delete/migrate unless human explicitly requests.
+- old was manually deleted by human. No tracked action needed.
+==========
+
+========== MB-SM-044C_SESSION_STATE_REFRESH_AFTER_POWERSHELL_GATE ==========
+DATE_LOCAL=2026-07-01
+CLOSED:
+- TD-SM-SCRIPT-VALIDATE-002: CLOSED. Repository now has a reusable PowerShell syntax validator and Validate-System hook.
+EVIDENCE:
+- 18_TOOLS\A_Tools\Validation\Test-PowerShellSyntax.ps1 created.
+- 18_TOOLS\A_Tools\Validation\Validate-System.ps1 now runs the PowerShell syntax gate.
+- Commit pushed: ee699c7 20260701.1458_Add_powershell_syntax_validation_gate.
+OPEN:
+- TD-SM-LINEEND-001: LF -> CRLF warnings remain.
+- TD-SM-NIGHTSHIFT-TEMP-001: Nightshift Temp references remain separate from core SkillsMachine standardization.
+NEXT_OPTIONS:
+- MB-SM-045A_LINE_ENDING_AUDIT_READONLY
+- MB-SM-046A_NIGHTSHIFT_TEMP_REFERENCE_AUDIT_READONLY
+==========
+
+========== MB-SM-046B_POWERSHELL_METHOD_STANDARD ==========
+DATE_LOCAL=2026-07-01
+CLOSED_OR_FORMALIZED:
+- TD-SM-SCRIPT-VALIDATE-002: Repository has Test-PowerShellSyntax.ps1 and Validate-System hook.
+- TD-SM-LINEEND-001: CLOSED_FOR_CORE; remaining mixed files are deferred history/log/generated/lab scopes.
+FORMALIZED_METHOD:
+- Downloadable PowerShell scripts copied to SyS\Temp.
+- SyS\Temp cleanup before output generation, preserving the executing script.
+- Write-Progress percent-complete required for long-running scripts.
+- AI_TAIL_START / AI_TAIL_END standard with five blank lines before tail.
+- CANON_MODIFIED and COMMIT_PUSH_PERFORMED required in AI tail.
+- Hard-stop on dirty worktree before mutation.
+- No auto-commit or auto-push.
+- Validate-System and PowerShell syntax gate required before commit-ready.
+OPEN:
+- TD-SM-NIGHTSHIFT-TEMP-001 remains open and should be handled in a separate Nightshift minibattle.
+==========
+
+========== MB-SM-046C_SESSION_STATE_REFRESH_AFTER_SKILL_GRC_PATCH ==========
+DATE_LOCAL=2026-07-01
+CLOSED_OR_FORMALIZED:
+- MB-SM-046A_SKILL_GRC_POWERSHELL_METHOD_AUDIT_READONLY: PASS.
+- MB-SM-046B_PATCH_POWERSHELL_METHOD_SKILL_GRC: PASS and pushed.
+- PowerShell methodology formalized in existing Skills/GRCs.
+UPDATED_STATUS:
+- TD-SM-SCRIPT-VALIDATE-002 remains CLOSED.
+- TD-SM-LINEEND-001 remains CLOSED_FOR_CORE.
+OPEN:
+- TD-SM-NIGHTSHIFT-TEMP-001 remains open.
+NEXT_OPTIONS:
+- MB-SM-045E_SESSION_STATE_REFRESH_AFTER_LINE_ENDING_CORE_CLEANUP.
+- MB-SM-046D_REAUDIT_SKILL_GRC_METHOD_COVERAGE_READONLY, optional quality gate.
+- MB-SM-047A_NIGHTSHIFT_TEMP_REFERENCE_AUDIT_READONLY.
+==========
+
+========== MB-SM-048A_SESSION_CLOSE_STATUS_REFRESH ==========
+DATE_LOCAL=2026-07-01
+TECHNICAL_DEBT_STATUS:
+- TD-SM-TEMP-ROOT-001: CLOSED.
+- TD-SM-SCRIPT-VALIDATE-002: CLOSED.
+- TD-SM-LINEEND-001: CLOSED_FOR_CORE.
+- TD-SM-NIGHTSHIFT-TEMP-001: OPEN.
+BACKLOG:
+- P0 MB-SM-047A_NIGHTSHIFT_TEMP_REFERENCE_AUDIT_READONLY.
+- P1 MB-SM-049A_USECASE_BUILD_REGEN_AFTER_GRC_PATCH if package drift is detected.
+- P1 MB-SM-046D_REAUDIT_SKILL_GRC_METHOD_COVERAGE_READONLY optional.
+- P2 MB-SM-050A_MANAGERIAL_DEMO_SLICE_PLAN.
+- P2 MB-SM-050B_MANAGERIAL_DEMO_SLICE_BUILD.
+IDEAS:
+- Treat AI Tail as audit/control evidence.
+- Use Write-Progress as mandatory human-visible execution signal.
+- Preserve audit-plan-apply-post-audit-refresh minibattle chain as standard.
+- Prepare a gerencia-facing demo/report once Nightshift and package drift are clean.
+==========
+
+========== MB-SM-051B_SESSION_CLOSE_HARDENING_SOURCE_PATCH ==========
+DATE_LOCAL=2026-07-01
+STATUS=OPEN
+TYPE=SKILL_GRC_IMPROVEMENT
+SOURCE=MB-SM-051A_SESSION_CLOSE_USECASE_SOURCE_AUDIT_READONLY
+FINDING:
+02.SESSION_CLOSE package behavior did not reliably force accumulated debt, backlog, ideas/opportunities,
+saved-vs-pending state, readiness blocker reporting, and visible DragonflyFocus.
+
+ACTIONS:
+- MB-SM-051B patch source lifecycle and DragonflyFocus rules.
+- Rebuild 07_PRODUCT/USECASES packages using BUILD.ps1.
+- Validate with a post-rebuild audit.
+- Do not manually patch generated outputs in 07_PRODUCT\USECASES\02.SESSION_CLOSE.
+
+STATUS_AFTER_051B:
+Pending validation and commit.
+==========
+
+========== MB-SM-052A_CROSS_RUNTIME_EXECUTION_CONTRACT ==========
+DATE_LOCAL=2026-07-01
+STATUS=CLOSED_BY_CANON_CREATION
+TYPE=SKILL_GRC_CREATION
+DECISION:
+Created A+B:
+- SKILL.HUMAN_CONTROLLED_SCRIPT_EXECUTION
+- GRC.CROSS_RUNTIME_EXECUTION_CONTRACT
+FOLLOW_UP:
+- Derive to 07_PRODUCT/USECASES via BUILD.ps1.
+- Future optional audit: cross-runtime script compliance checker.
+==========
+
+========== MB-SM-052C_PATCH_USECASE_REGISTRY_CROSS_RUNTIME ==========
+DATE_LOCAL=2026-07-01
+STATUS=PATCHED_PENDING_COMMIT
+TYPE=USECASE_PROPAGATION_FIX
+SOURCE=MB-SM-052B_VERIFY_USECASE_PROPAGATION_AND_REFRESH_WHOAMI
+FINDING:
+A+B were created and committed, but 07_PRODUCT/USECASES outputs had USECASE_MATCH_COUNT=0.
+ACTION:
+Patched registry and rebuilt outputs.
+NEXT:
+Commit/push if diff accepted; then refresh WHOAMI/readiness.
+==========
+
+========== MB-SM-052D_PATCH_GLOBAL_SKILL_VERSION_REGISTRY ==========
+DATE_LOCAL=2026-07-01
+STATUS=PATCHED_PENDING_COMMIT
+TYPE=GLOBAL_VERSION_REGISTRY_FIX
+SOURCE=MB-SM-052C_BUILD_PREFLIGHT
+FINDING:
+BUILD.ps1 failed preflight because SKILL.HUMAN_CONTROLLED_SCRIPT_EXECUTION was not registered in GLOBAL.SKILL.VERSION.REGISTRY.json.
+ACTION:
+Patched global version registry and reran build/validation.
+NEXT:
+Commit/push if gates pass.
+==========
+
+========== MB-SM-052E_TEXT_PATCH_GLOBAL_VERSION_REGISTRY ==========
+DATE_LOCAL=2026-07-01
+STATUS=PATCHED_PENDING_COMMIT
+TYPE=GLOBAL_REGISTRY_TEXT_PATCH_FIX
+SOURCE=MB-SM-052D_FAILED_BUILD
+FINDING:
+GLOBAL.SKILL.VERSION.REGISTRY.json patch reported REGISTRY_ENTRIES_ADDED=2 but diff showed no entries; build still failed.
+ACTION:
+Text-patched registry with explicit Skill/GRC entries.
+NEXT:
+Commit/push if gates pass.
+==========
+
+========== MB-SM-052I_FORMAL_SESSION_CLOSE_STATUS_BATON_BACKLOG::02_IDEAS\SKILLS_PROPOSED\SKILL_GRC.CANDIDATES.ACTIVE.txt ==========
+DATE_LOCAL=2026-07-01 17:15
+STATUS=ACTIVE_BACKLOG_REFRESH
+SESSION_CONTEXT:
+Formal close after cross-runtime execution contract creation and usecase propagation.
+CLOSED_ITEMS:
+- Cross-runtime human-controlled execution Skill created and propagated.
+- Cross-runtime execution GRC created and propagated.
+- GLOBAL.SKILL.VERSION.REGISTRY and USECASE.REGISTRY propagation gap resolved.
+- BATON/WHOAMI same-HEAD readiness semantics resolved operationally.
+OPEN_BACKLOG:
+1. MB-SM-053A_NEW_SKILL_GRC_CREATION_GATE_READONLY
+   PURPOSE: audit and formalize new Skill/GRC creation checklist.
+   WHY: creation requires source + global registry + usecase registry + build propagation + readiness.
+2. MB-SM-053B_SCRIPT_COMPLIANCE_CHECKER_READONLY
+   PURPOSE: audit scripts for AI_TAIL, root/temp, failure tail, no git add dot, no auto-commit.
+   WHY: prevent future Claude/Codex/ChatGPT script drift.
+3. MB-SM-053C_CROSS_RUNTIME_TEMPLATES
+   PURPOSE: create PowerShell, Python, Bash and Node AI_TAIL templates.
+   WHY: reduce per-session script generation risk and token cost.
+4. MB-CR-NEXT_CLOSE_REPORT_EXECUTION_UNDER_NEW_CONTRACT
+   PURPOSE: apply the newly canonized method to CloseReport.
+   WHY: deliver manager-facing functional beta flow.
+WATCHLIST:
+- LF/CRLF warnings are recurring but non-blocking; evaluate .gitattributes normalization later.
+==========
+
+========== MB-SM-052J_ENRICH_SKILL_GRC_LEARNING_CANDIDATES::02_IDEAS\SKILLS_PROPOSED\SKILL_GRC.CANDIDATES.ACTIVE.txt ==========
+DATE_LOCAL=2026-07-01 17:20
+STATUS=NEXT_INSTANCE_CANDIDATES_REGISTERED
+SOURCE=USER_EXPLICIT_REQUEST_FOR_SKILL_GRC_SUGGESTIONS
+CANDIDATE_01:
+ID=MB-SM-053A_NEW_SKILL_GRC_CREATION_GATE_READONLY
+TYPE=NEW_GRC_OR_SKILL_GATE
+PRIORITY=P1
+OUTPUT=Recommendation/patch plan for a formal new Skill/GRC creation gate.
+CANDIDATE_02:
+ID=MB-SM-053B_SCRIPT_COMPLIANCE_CHECKER_READONLY
+TYPE=TOOLING_CHECKER
+PRIORITY=P1
+OUTPUT=Read-only checker design for AI_TAIL and unsafe Git/script patterns.
+CANDIDATE_03:
+ID=MB-SM-053C_CROSS_RUNTIME_TEMPLATES
+TYPE=SKILL_TEMPLATE_SET
+PRIORITY=P2
+OUTPUT=PowerShell/Python/Bash/Node AI_TAIL templates.
+CANDIDATE_04:
+ID=MB-SM-053D_IMPROVE_CROSS_RUNTIME_EXECUTION_CONTRACT
+TYPE=GRC_IMPROVEMENT
+PRIORITY=P2
+OUTPUT=Patch proposal for adapter limitations and wrapper patterns.
+CANDIDATE_05:
+ID=MB-SM-053E_REGISTRY_PATCH_VERIFICATION_RULE
+TYPE=SKILL_GRC_IMPROVEMENT
+PRIORITY=P2
+OUTPUT=Patch proposal requiring diff evidence after registry mutation.
+NEXT_RECOMMENDED:
+MB-SM-053A_NEW_SKILL_GRC_CREATION_GATE_READONLY
+==========
+
+==========
+MB-SM-064A_BACKLOG_REFRESH_AFTER_063D
+==========
+UPDATED_AT...................: 2026-07-14 16:36:53 -04:00
+HEAD_CONFIRMED...............: f11002f08efaeb31869d440aec434c71024b3953
+STATUS.......................: ACTIVE_BACKLOG_REFRESH
+
+DONE:
+- MB-SM-063C_DOCUMENT_CONSISTENCY_AUDIT_CORE_HARDENING.
+- MB-SM-063D_PROJECT_SCOPED_DOCUMENT_AUDIT.
+- MB-SM-063D_CANONICAL_USECASE_SOURCE_MIGRATION.
+- MB-SM-063D_NESTED_COPIED_FILE_SUPPORT.
+- BL-009_BUILD_SUPPORT_PACKAGE_05_UPDATE_MVP: CORE_AND_PACKAGE_IMPLEMENTED.
+
+BL-009_ACCEPTANCE_REMAINDER:
+- Execute a golden installation/update test against a controlled target.
+- Verify version detection, preflight, dry-run, backup, update, validation and report.
+- Execute rollback and injected-failure cases.
+- Do not classify BL-009 as fully accepted until those tests pass.
+
+P0_OPEN:
+- MB-SM-064B_GOLDEN_UPDATE_INSTALLATION_TEST.
+- MB-SM-064C_UPDATE_ROLLBACK_AND_FAILURE_TEST.
+- MB-SM-065A_MANAGEMENT_VISIBLE_SKILLSMACHINE_UPDATE_DEMO.
+
+P1_OPEN:
+- BL-007_SESSION_CONTINUE_SKILL_GRC_CONTEXT_GATE.
+- BL-008_ACCUMULATED_REGISTER_STATUS_NORMALIZATION.
+- TD-006_CANDIDATE_TO_CANON_PROMOTION_BACKLOG.
+- TD-007_LONG_RUNNING_RUNNER_HEARTBEAT_NOT_CORE_PATCHED.
+
+WATCHLIST:
+- LF/CRLF warning noise.
+- Generated-output/source parity.
+- Cross-runtime validation behavior.
+- Document authority ambiguity tests.
+- Support-package compatibility/versioning evolution.
+
+NEXT_ACTION:
+Commit continuity refresh, regenerate RADAR, run readiness, then start MB-SM-064B.
+==========
+END_MB-SM-064A_BACKLOG_REFRESH_AFTER_063D
+
+==========
+MB-SM-064B_BACKLOG_SESSION_CLOSE
+==========
+UPDATED_AT...................: 2026-07-14 17:32:17 -04:00
+HEAD_BASE....................: da0b1fe075cc2997fb016842859829d05f5b985c
+
+STATUS_UPDATES:
+- BL-009_BUILD_SUPPORT_PACKAGE_05_UPDATE_MVP = IMPLEMENTED_PENDING_GOLDEN_ACCEPTANCE.
+- BL-010_MANAGEMENT_VISIBLE_UPDATE_DEMO = OPEN_P0_AFTER_GOLDEN_ACCEPTANCE.
+
+NEW_P0:
+- MB-SM-064B_GOLDEN_UPDATE_INSTALLATION_TEST.
+- MB-SM-064C_UPDATE_ROLLBACK_FAILURE_TAMPER_INTERRUPTION_TEST.
+- MB-SM-065A_MANAGEMENT_VISIBLE_SKILLSMACHINE_UPDATE_DEMO.
+- MB-SM-065B_MANAGEMENT_ACCEPTANCE_PACKAGE.
+
+NEW_TECHNICAL_REVIEW_ITEMS:
+- Verify update package authenticity and source provenance.
+- Add runtime JSON Schema validation for baseline and update manifest.
+- Preserve component_type during baseline inventory updates.
+- Define lock/concurrency and interrupted-process recovery.
+- Decide whether DocumentConsistencyAudit preflight becomes default-on.
+- Expand SemVer support beyond strict major.minor.patch if product roadmap requires it.
+
+NEXT_ACTION:
+MB-SM-064B_GOLDEN_UPDATE_INSTALLATION_TEST.
+==========
+END_MB-SM-064B_BACKLOG_SESSION_CLOSE
+
+========== MB-SM-066B_ACTIVE_BACKLOG_SOURCE_OF_TRUTH_NORMALIZATION ==========
+RECORDED_AT=2026-07-17 23:03:49 -04:00
+STATUS=ACTIVE_SOURCE_SEPARATION_APPLIED
+DECISION=02_IDEAS\SKILLS_PROPOSED\SKILL_GRC.CANDIDATES.ACTIVE.txt remains authoritative only for Skill/GRC candidates and candidate-related learning.
+PRODUCT_BACKLOG_SOURCE=02_IDEAS\PRODUCT\PROJECT.BACKLOG.ACTIVE.txt
+TECHNICAL_DEBT_SOURCE=02_IDEAS\PRODUCT\TECHNICAL.DEBT.ACTIVE.txt
+ROADMAP_SOURCE=00_HUMAN\ROADMAP.md
+CLOSED_SUPERSEDED_SOURCE=90_ARCHIVE\CLOSED.SUPERSEDED.REGISTER.txt
+HISTORICAL_ENTRIES=Preserved; stale OPEN values do not override the active registers.
+TD_006_CANDIDATE_TO_CANON_PROMOTION=OPEN
+NEXT_ACTION=MB-SM-069B_CANDIDATE_TO_CANON_DECISION_MATRIX
+========== END MB-SM-066B_ACTIVE_BACKLOG_SOURCE_OF_TRUTH_NORMALIZATION ==========
+
+========== MB-SM-067A_SKILL_GRC_LEARNING_REVIEW_20260718 ==========
+RECORDED_AT=2026-07-18 12:31:14 -04:00
+STATUS=CANDIDATES_RECORDED_NOT_CANONIZED
+
+CANDIDATE_ID=CAND-SM-AUTOMATION-COMMON-MODULE-001
+TYPE=IMPROVE_EXISTING_TOOLING
+PRIORITY=P0
+PROPOSAL=Create 18_TOOLS/A_Tools/Common/SkillsMachine.Automation.psm1 with tested Git, evidence, UTF-8, restore and validation helpers.
+RATIONALE=Repeated one-shot defects show copied helper code is now a systemic reliability risk.
+
+CANDIDATE_ID=CAND-SM-PESTER-ONESHOT-CONTRACT-001
+TYPE=NEW_TEST_SUITE_CANDIDATE
+PRIORITY=P0
+PROPOSAL=Add Pester tests for parser safety, native Git argument composition, tracked/untracked classification, exact dirty scope, post-push verification and output schema.
+RATIONALE=The PowerShell syntax gate validates repository scripts but not downloadable one-shots before delivery.
+
+CANDIDATE_ID=CAND-SM-OPERATOR-CLI-001
+TYPE=PRODUCT_UX_CANDIDATE
+PRIORITY=P1
+PROPOSAL=Expose updater operations through a stable operator CLI instead of MB-specific scripts.
+TARGET_COMMANDS=preflight;dry-run;apply;already-applied;rollback;recover;status
+RATIONALE=Nontechnical operators should not interpret source code or compose low-level parameters.
+
+CANDIDATE_ID=CAND-SM-MANAGEMENT-METRICS-001
+TYPE=MANAGEMENT_DEMO_CANDIDATE
+PRIORITY=P1
+PROPOSAL=Measure time saved, controls automated, rollback success, recovery time, compatible projects and update error reduction.
+RATIONALE=Management-visible value requires outcome metrics, not only technical evidence.
+
+NEXT_ACTION=Evaluate these candidates under MB-SM-069B candidate-to-canon decision matrix.
+========== END MB-SM-067A_SKILL_GRC_LEARNING_REVIEW_20260718 ==========
+
+========== MB-SM-067B-D2_CANDIDATE_DISPOSITION_MATRIX ==========
+RECORDED_AT=2026-07-19
+SOURCE_MB=MB-SM-067B-D2_SKILL_GRC_PROMOTION_PATCH
+STATUS=DISPOSITIONS_APPLIED
+NOTE=Dispositions below applied per SKILL.ACCUMULATED_PROJECT_REGISTERS lifecycle rules; history preserved, no prior entries modified.
+
+CANDIDATE=GRC.PROJECT_CONTEXT_IDENTITY
+DISPOSITION=APPROVED_FOR_CREATION / CREATED_IN_MB-SM-067B-D2
+TARGET=16_SOURCES/GRC/01.CONTROLS/GRC.PROJECT_CONTEXT_IDENTITY.txt (v0.1-DRAFT_READY_FOR_TEST)
+
+CANDIDATE=SKILL.MANAGEMENT_DEMO
+DISPOSITION=REJECT_AS_SKILL / PRODUCT_ARTIFACT_UNDER_DRAGONFLYFOCUS
+TARGET=GRC.DRAGONFLYFOCUS (management evidence contract, section 10.30/10.40)
+
+CANDIDATE=GRC.FAILURE_ESCALATION_BY_OBJECTIVE
+DISPOSITION=MERGED
+TARGET=08.SKILL.PROBLEM_TROUBLE_INCIDENTS (06.50) + GRC.AI_CODE_AGENT_SEQUENTIAL_WORKFLOW (12.00-12.50)
+
+CANDIDATE=GRC.GIT_ROOT_SUBTREE_STATUS_CONTRACT
+DISPOSITION=MERGED
+TARGET=GRC.UNKNOWN_WORKTREE_STATE_HARD_STOP (13.00-13.40)
+
+CANDIDATE=GRC.CANONICAL_DOCUMENT_AUTHORITY_MAP
+DISPOSITION=MERGED
+TARGET=21.SKILL.OPERATIONAL_ARTIFACTS_POLICY (11.00-11.50) + HUMAN README (deferred; HUMAN not patched in D2 by default)
+
+CANDIDATE=GRC.FALSE_DONE_CONTROL
+DISPOSITION=MERGED
+TARGET=GRC.DRAGONFLYFOCUS (10.00-10.20) + 08.SKILL.PROBLEM_TROUBLE_INCIDENTS (ANTI_FALSE_DONE)
+
+CANDIDATE=GRC.LOOP_ENGINEERING_HUMAN_GATE
+DISPOSITION=MERGED
+TARGET=GRC.AI_CODE_AGENT_SEQUENTIAL_WORKFLOW (12.10-12.20)
+
+CANDIDATE=GRC.DEVEFACT_RADAR_PROFILE
+DISPOSITION=PROJECT_LOCAL
+TARGET=Global 09.SKILL.RADAR receives only the configurable-profile contract; DEVEFACT profile stays project-local.
+
+CANDIDATE=SKILL.TOVS_SUMMARY_RUNNER_CONTRACT
+DISPOSITION=MERGED
+TARGET=SKILL.HUMAN_CONTROLLED_SCRIPT_EXECUTION (12.00-13.00) + 15.SKILL.LOGGING_AUDIT (12.00-12.50)
+
+CANDIDATE=SKILL.FlatTempUploadPackBuilder
+DISPOSITION=MERGED
+TARGET=SKILL.REPO.TEMP_ARTIFACT_MANAGEMENT (scope) + GRC.SCRIPT_EXECUTION_STAGING (10.00-10.30)
+
+CANDIDATE=SKILL.PowerShellScriptHardeningForExcelCOM
+DISPOSITION=PARTIAL_MERGE
+TARGET=SKILL.POWERSHELL.INTERACTIVE_SAFETY (22.x StrictMode/collection anti-patterns); Excel COM specifics remain CloseReport-local.
+
+NEXT_ACTION=MB-SM-067B-D3_CANONICAL_USECASE_SOURCE_MIGRATION
+========== END MB-SM-067B-D2_CANDIDATE_DISPOSITION_MATRIX ==========
+
+==========
+MB-SM-073A_SESSION_CLOSE_20260731_SKILL_GRC_LEARNING_REVIEW
+==========
+RECORDED_AT=2026-07-31 18:38:56 -04:00
+SOURCE=PS.SkillsMachine session continuity and SMDI-002 scope correction
+
+CANDIDATE_ID=CAND-SM-SCOPE-COMPLETION-GATE-001
+IDEA=Add an objective-completion gate that prevents an adjacent workstream from blocking or replacing the user's original requested outcome.
+DOMAIN_AFFECTED=Session control; DragonflyFocus; project lifecycle
+ARTIFACT_RECTOR_AFFECTED=GRC.DRAGONFLYFOCUS; 22.SKILL.PROJECT_LIFECYCLE_POLICY; SESSION_CLOSE
+TYPE_OF_CHANGE=MERGE_WITH_EXISTING_PREFERRED
+PRIORITY=P0
+DECISION=CLASSIFY
+STATUS=CANDIDATE
+REASON=The session demonstrated severe scope drift after continuity was already complete.
+NEXT_STEP=Deduplicate against DragonflyFocus and project lifecycle controls before promotion.
+HUMAN_APPROVAL=PENDING
+
+CANDIDATE_ID=CAND-SM-POWERSHELL-COMPATIBILITY-GATE-001
+IDEA=Require every downloadable PowerShell runner to declare runtime compatibility, pass parser validation and use safe patterns for process arguments and scalar output.
+DOMAIN_AFFECTED=Human-controlled execution; PowerShell safety
+ARTIFACT_RECTOR_AFFECTED=SKILL.POWERSHELL.INTERACTIVE_SAFETY; SKILL.HUMAN_CONTROLLED_SCRIPT_EXECUTION; TD-013
+TYPE_OF_CHANGE=IMPROVE_EXISTING
+PRIORITY=P0
+DECISION=CLASSIFY
+STATUS=CANDIDATE
+REASON=Two wrappers failed on ProcessStartInfo.ArgumentList and scalar-string indexing before reaching the real harness.
+NEXT_STEP=Merge into existing PowerShell and automation reliability controls; do not create a parallel standalone skill unless deduplication requires it.
+HUMAN_APPROVAL=PENDING
+
+CANDIDATE_ID=CAND-SM-TEST-LAYER-SEPARATION-001
+IDEA=Separate unit/core harness, integration fixture and management acceptance evidence contracts.
+DOMAIN_AFFECTED=Testing; release governance; evidence
+ARTIFACT_RECTOR_AFFECTED=Updater test harness; checkpoint/rollback skill; logging/audit skill
+TYPE_OF_CHANGE=IMPROVE_EXISTING
+PRIORITY=P1
+DECISION=CLASSIFY
+STATUS=CANDIDATE
+REASON=Core updater capability, harness coverage and retained SMDI evidence were treated as one contract.
+NEXT_STEP=Review candidate patch before deciding core-harness extension versus separate SMDI fixture.
+HUMAN_APPROVAL=PENDING
+
+DO_NOT_CANONIZE:
+- The current 153-line SMDI candidate patch.
+- SMDI storage/ingestion paths not approved by the human.
+- Project-specific temporary paths as universal doctrine.
+==========
+END_MB-SM-073A_SESSION_CLOSE_20260731_SKILL_GRC_LEARNING_REVIEW
+
+==========
+MB-SM-075A_CANDIDATE_NOTES
+==========
+CANDIDATE_ID=CAND-SM-DCA-ROLE-ROOTS-CONFIG-001
+IDEA=Configurable DocumentConsistencyAudit role-root profiles (DEC-CQ-002=B)
+STATUS=CANDIDATE
+PATH=18_TOOLS/A_Tools/DocumentConsistencyAudit/DCA_ROLE_ROOTS_CONFIGURABLE_DESIGN.V0.1.txt
+
+CANDIDATE_ID=CAND-SM-SMDI-ACCEPTANCE-FIXTURE-001
+IDEA=Separate SMDI acceptance fixture from core updater harness (DEC-CQ-003=B)
+STATUS=CANDIDATE
+PATH=18_TOOLS/A_Tools/Update/Fixtures/SMDI_Acceptance/README.SMDI_FIXTURE.txt
+
+CANDIDATE_ID=CAND-SM-TRANSCRIPT-CONSOLIDATION-EXEC-RECON-001
+STATUS=CANDIDATE
+PATH=02_IDEAS/SKILLS_PROPOSED/SKILLS/SKILL.TRANSCRIPT_CONSOLIDATION_EXECUTIVE_RECONSTRUCTION.CANDIDATE.md
+==========
+
+========== MB-SM-077D_CANDIDATE_DISPOSITION_MATRIX ==========
+RECORDED_AT=2026-08-17
+SOURCE_MB=MB-SM-077D
+STATUS=DISPOSITIONS_APPLIED_LOCAL_A_E
+NOTE=Append-only. Historical entries above are not rewritten. Local commits A-E already on main (unpushed). HUMAN_AUTHORIZATION=AUTHORIZE_077D_07_LEDGER_MUTATION.
+
+SLICE_A=20260816.SkillsMachine.077DCompactUploadLock
+CANDIDATE=SKILL.DETU_UPLOAD_PACK_MAX10_WORKFLOW.CANDIDATE
+DISPOSITION=MERGED / SUPERSEDED_ABSORBED_INTO_COMPACT
+TARGET=GRC.COMPACT_UPLOAD_PACK_ONLY; SKILL.COMPACT_UPLOAD_PACK_EXECUTION
+DO_NOT_PROMOTE=YES
+
+CANDIDATE=SKILL.GPT_UPLOAD_LOCK_WORKFLOW.CANDIDATE
+DISPOSITION=MERGED / SUPERSEDED_ABSORBED_AS_COMPACT_MODE
+TARGET=SKILL.COMPACT_UPLOAD_PACK_EXECUTION MODE=GPT.UPLOAD.LOCK; GRC.COMPACT_UPLOAD_PACK_ONLY MODE=GPT.UPLOAD.LOCK
+DO_NOT_PROMOTE=YES
+NOTE=GPT.Upload.Lock is a mode of the compact pair, not a standalone Skill or GRC.
+
+SLICE_B=20260816.SkillsMachine.077DPowerShellParserSafety
+CANDIDATE=SKILL.POWERSHELL_SCRIPT_PARSER_SAFETY.CANDIDATE
+DISPOSITION=SUPERSEDED_ABSORBED
+TARGET=16_SOURCES/SKILLS/01.SKILLS/SKILL.POWERSHELL.INTERACTIVE_SAFETY.txt section 23 (version 1.4)
+DO_NOT_PROMOTE=YES
+
+SLICE_C=20260817.SkillsMachine.077DWhoAmIHumanAuthorityMigration
+ITEM=WHOAMI_STANDALONE_ACTIVE_CANON
+DISPOSITION=RETIRED_AS_ACTIVE_CANON
+USEFUL_CONTENT=ABSORBED_INTO_HUMAN
+TARGET=00_HUMAN/HUMAN.OPERATING.MODEL.txt; 00_HUMAN/HUMAN.README.txt
+SKILL_23=HISTORICAL / ABSORBED (23.SKILL.WHOAMI_POLICY.txt remains file; WHOAMI_ACTIVE_CANON=NO)
+SKILL_20=v1.1-CANON HUMAN+BATON+RADAR; WhoAmI not required
+SKILL_22=v1.4-CANON WHOAMI_REFRESH_REQUIRED=NO; 026F1 superseded for WhoAmI
+FOLLOW_ON=NEW_PROJECT/SESSION_CONTINUE SKILL_SET.MANIFEST still lists 23.SKILL.WHOAMI_POLICY as required. That is consumer-list source debt, not 077D generated fallout. See CAND-SM-077D-WHOAMI-CONSUMER-LIST-001.
+
+SLICE_D=20260817.SkillsMachine.077DGuardrailRefinement
+CANDIDATE=GRC.GUARDRAILS.CORE.CANDIDATE
+DISPOSITION=SUPERSEDED_ABSORBED_INTO_EXISTING_CONTROLS
+TARGET=GRC.COMPACT_UPLOAD_PACK_ONLY (001-007,014); GRC.UNKNOWN_WORKTREE_STATE_HARD_STOP (008 dirty visibility); GRC.AI_CODE_AGENT_SEQUENTIAL_WORKFLOW (010 remainder, 013 candidate-before-canon); GRC.CROSS_RUNTIME_EXECUTION_CONTRACT (011 path quoting)
+DO_NOT_PROMOTE=YES
+
+SLICE_E=20260817.SkillsMachine.077DCompactSourceCopySync
+ITEM=COMPACT_SOURCE_COPY_SYNCHRONIZATION
+DISPOSITION=COMPLETED
+TARGET=GRC.CROSS_RUNTIME_EXECUTION_CONTRACT v1.3; SKILL.HUMAN_CONTROLLED_SCRIPT_EXECUTION v1.2; GRC.USECASE_TEMP_UPLOAD_STAGING v0.3; GRC.SCRIPT_EXECUTION_STAGING v0.3
+AUTHORITATIVE_PAIR=GRC.COMPACT_UPLOAD_PACK_ONLY + SKILL.COMPACT_UPLOAD_PACK_EXECUTION
+NOTE=Secondary artifacts now reference the pair; domain-specific staging/runtime deltas retained.
+
+KEEP_AG=SKILL.AGENT_GUARDRAIL_DESIGN_AND_TESTING.CANDIDATE
+DISPOSITION=KEEP_AS_CANDIDATE
+PATH=02_IDEAS/SKILLS_PROPOSED/SKILLS/SKILL.AGENT_GUARDRAIL_DESIGN_AND_TESTING.CANDIDATE.txt
+DO_NOT_PROMOTE=YES_WITHOUT_EXPLICIT_HUMAN_AUTHORIZATION
+NOTE=Design/testing method was not absorbed by Slices D/E.
+
+KEEP_TR=CAND-SM-TRANSCRIPT-CONSOLIDATION-EXEC-RECON-001
+DISPOSITION=DEFER
+PATH=02_IDEAS/SKILLS_PROPOSED/SKILLS/SKILL.TRANSCRIPT_CONSOLIDATION_EXECUTIVE_RECONSTRUCTION.CANDIDATE.md
+STATUS_LINK=Untracked inherited DEFER; entry above remains CANDIDATE.
+
+ITEM=PREFIX_29_31_IDENTITY_COLLISION
+DISPOSITION=DEFERRED_PENDING_EXPLICIT_MOVE_AUTHORITY
+KEEP=29.SKILL.CRITICAL_FEEDBACK; 31.SKILL.MARKDOWN_FILE_CREATION_SAFETY
+PROPOSED=29.SKILL.CLAUDE.WORD.PLUGIN.EFFICIENT.PROMPTING -> 32; 31.SKILL.PROFESSIONAL_RECOMMENDATIONS -> 33
+PREFIX_32_UNUSED=YES
+PREFIX_33_UNUSED=YES
+FANOUT=LOW
+NUMBERING_MOVE_AUTHORIZED=NO
+
+ITEM=TEMP_CLASS_DERIVED_HEADERS
+DISPOSITION=CLOSE_NO_ACTION
+REASON=REDUNDANT_WITH_CURRENT_DOCTRINE
+TAXONOMY=SKILL.REPO.TEMP_ARTIFACT_MANAGEMENT
+NOTE=No validator consumes TEMP_CLASS= headers. Compact GRC already names T.AI.SkillMachine; USECASE_TEMP already names SyS\Temp.
+
+ITEM=SYS_IMPROVEOP_20260817
+DISPOSITION=OUT_OF_SCOPE
+AUTHORITY_CLASS=OPERATOR_EVIDENCE
+NOT_CANON=YES
+DO_NOT_COMMIT_IN_077D=YES
+
+ITEM=GENERATED_SYNC
+DISPOSITION=PENDING_UNTIL_SUCCESSFUL_BUILD_THIS_TASK
+BUILD=07_PRODUCT/USECASES/BUILD.ps1
+HUMAN_AUTHORIZATION=AND_AUTHORIZE_DETERMINISTIC_BUILD_FOR_077D_GENERATED_SYNC
+
+CANDIDATE_ID=CAND-SM-077D-WHOAMI-CONSUMER-LIST-001
+IDEA=Retarget NEW_PROJECT and SESSION_CONTINUE SKILL_SET.MANIFEST (and UseCaseSources copies) so 23.SKILL.WHOAMI_POLICY is not REQUIRED for blank-IA bootstrap; keep Skill 23 as historical file.
+DOMAIN_AFFECTED=Usecase packaging; WhoAmI absorption completeness
+ARTIFACT_RECTOR_AFFECTED=18_TOOLS/A_Tools/UseCaseSources/01.NewProject/SKILL_SET.MANIFEST.txt; 03.SessionContinue/SKILL_SET.MANIFEST.txt; 07_PRODUCT/USECASES copies
+TYPE_OF_CHANGE=IMPROVE_EXISTING
+PRIORITY=P1
+DECISION=FOLLOW_ON_IMPROVEMENT_FLOW
+STATUS=CANDIDATE
+REASON=077D Slice C retired WhoAmI as active canon in HUMAN/Skill 20/22/23 headers. REQUIRED_FILES still lists 23. That is consumer-list source debt, not generated fallout. Out of 077D write-set.
+NEXT_STEP=Improvement Flow opportunity; do not create a new Skill/GRC.
+HUMAN_APPROVAL=PENDING
+========== END_MB-SM-077D_CANDIDATE_DISPOSITION_MATRIX ==========
+
+========== MB-SM-077D_GENERATED_SYNC_STATUS_LINK ==========
+RECORDED_AT=2026-08-17
+STATUS_LINK_TO=MB-SM-077D_CANDIDATE_DISPOSITION_MATRIX ITEM=GENERATED_SYNC
+BUILD_EXIT=0
+TOTAL_OK=5
+TOTAL_FAIL=0
+DISPOSITION=PASS
+RETAINED=4 compiled usecase files (01-04) + 4 USECASE.MANIFEST.json (compiled SHA256 / generated_at metadata)
+RESTORED=07_PRODUCT/USECASES/05.SKILLSMACHINE_UPDATE/SUPPORT_PACKAGE.MANIFEST.json (formatting-only; compiled SHA256 unchanged)
+UNEXPECTED_SEMANTIC_CHANGE_COUNT=0
+========== END_MB-SM-077D_GENERATED_SYNC_STATUS_LINK ==========
+
+========== CAND-SM-PIA-NAMING-PATH-ID-001 ==========
+CANDIDATE_ID=CAND-SM-PIA-NAMING-PATH-ID-001
+FECHA=2026-08-19
+ORIGEN=20260819.152636.SM-PIA-RADAR-DRAFT-ADOPTION-FORWARD-VALIDATION-COMMIT-001
+IDEA=POLICY.NAMING.PATH_ID remains an empty placeholder (TO_BE_DEFINED). PIA currently operates with live naming/path rules in SKILL.PROJECT_INFORMATION_ARCHITECTURE.txt, SKILL.MANIFEST.PATH_SEMANTICS.txt, and related consumers. A future dedicated policy should own PATH_ID construction, uniqueness, portability, and physical-path mapping without blocking this PIA DRAFT.
+DOMINIO_AFECTADO=PROJECT_INFORMATION_ARCHITECTURE; NAMING; PATH_ID
+ARTEFACTO_RECTOR_AFECTADO=16_SOURCES/GRC/00.POLICIES/POLICY.NAMING.PATH_ID.txt
+TIPO_DE_CAMBIO=IMPROVE_EXISTING
+PRIORITY_PROPOSED=P2
+PRIORITY_PROPOSED_LABEL=PROPOSAL_ONLY_NOT_AUTHORIZED_PRIORITY
+DECISION=DEFER_DO_NOT_IMPLEMENT_IN_THIS_DRAFT
+ESTADO=CANDIDATE
+MOTIVO=Human disposition POLICY_NAMING_PATH_ID_DISPOSITION=BACKLOG. Policy file is empty. PIA DRAFT is operable with current live naming rules. This item must not block DRAFT commit.
+PROXIMO_PASO=Human owner assignment, then specify PATH_ID grammar, uniqueness, portability, and PIA consumer contract. Do not create a new GRC or Skill in this task.
+APROBACION_HUMANA=PENDING
+OWNER_PENDING=YES
+ACCEPTANCE_CRITERIA=Policy is non-empty; PIA consumers reference it without duplicating the catalog; validators exist; no SkillsMachine-only PATH_ID invented as a silent default.
+DEPENDENCY=SKILL.PROJECT_INFORMATION_ARCHITECTURE.txt v0.1-DRAFT (or later CANON); SKILL.MANIFEST.PATH_SEMANTICS.txt
+DOES_NOT_BLOCK_PIA_DRAFT=YES
+DO_NOT_IMPLEMENT_NOW=YES
+========== END_CAND-SM-PIA-NAMING-PATH-ID-001 ==========

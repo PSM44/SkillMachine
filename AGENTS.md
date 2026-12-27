@@ -17,10 +17,10 @@ EXECUTOR (Mechanical Execution, Validation & Rollback Readiness)
   >
 WORK_UNITS
 ```
-- **BATON (`SyS/00.0_BATON_SKILLMACHINE.txt`)**: Authoritative recovery context for a **blank AI** to cold-start into any assigned role (`ORCHESTRATOR`, `COORDINATOR`, `EXECUTOR`).
-- **SESSION Continuity (`SyS/A_Tools/SessionContinue/`)**: Role-aware operational continuity for active sessions.
+- **BATON (`03_CONTINUITY/BATON/00.0_BATON_SKILLMACHINE.txt`)**: Authoritative recovery context for a **blank AI** to cold-start into any assigned role (`ORCHESTRATOR`, `COORDINATOR`, `EXECUTOR`).
+- **SESSION Continuity (`18_TOOLS/A_Tools/SessionContinue/`)**: Role-aware operational continuity for active sessions.
 - **EXECUTOR Runtime**: DeepSeek Harness (DSH) in WSL2 operates strictly as an execution/tooling mechanism with zero semantic authority.
-- **WORK_CODE & Timestamps**: Operational prompts and structured responses MUST place `<ProjectShort>.R<RoadmapNode>.<WorkStream>.<NNN>` on the FIRST and LAST line, reporting execution timestamps in `TIMEZONE=America/Santiago` (`YYYYMMDD.HHMMSS`) per `SkillsLake/01.SKILLS/02.SKILL.AGENT_EXECUTION_POLICY.txt`.
+- **WORK_CODE & Timestamps**: Operational prompts and structured responses MUST place `<ProjectShort>.R<RoadmapNode>.<WorkStream>.<NNN>` on the FIRST and LAST line, reporting execution timestamps in `TIMEZONE=America/Santiago` (`YYYYMMDD.HHMMSS`) per `16_SOURCES/SKILLS/01.SKILLS/02.SKILL.AGENT_EXECUTION_POLICY.txt`.
 
 ```
 ### DETU is the default when uploads are available
@@ -129,7 +129,7 @@ Rules for that path:
 ```
 Internal runtime scratch (validators, local work) is different and must not be treated as AI exchange.
 Validate-System uses %TEMP%\SkillsMachine.Validation as internal scratch.
-SyS\Temp and 90.USECASE\Temp are internal scratch/staging — classify before any rename.
+SyS\Temp and 07_PRODUCT\USECASES\Temp are internal scratch/staging — classify before any rename.
 ```
 ```
 Under GPT.Upload.Lock, do not require upload of generated files. Request a compact TOVS or targeted Get-Content / Select-String evidence block.
@@ -138,9 +138,9 @@ Under GPT.Upload.Lock, do not require upload of generated files. Request a compa
 ```
 Run and report relevant gates:
 ```
-- SyS\A_Tools\Validation\Validate-System.ps1
-- SyS\A_Tools\Radar\RADAR.ps1
-- SyS\A_Tools\SessionClose\Test-SessionCloseReadiness.ps1
+- 18_TOOLS\A_Tools\Validation\Validate-System.ps1
+- 18_TOOLS\A_Tools\Radar\RADAR.ps1
+- 18_TOOLS\A_Tools\SessionClose\Test-SessionCloseReadiness.ps1
 ```
 Before final session close or push-ready states, the expected standard is:
 ```
@@ -157,8 +157,8 @@ New Skill/GRC opportunities are candidates unless the human explicitly authorize
 Use candidate locations such as:
 ```
 ```text
-SkillsLake\99.CANDIDATES
-GRCLake\99.CANDIDATES
+02_IDEAS\SKILLS_PROPOSED\SKILLS
+02_IDEAS\SKILLS_PROPOSED\GRC
 ```
 ```
 Do not promote candidates to canon automatically.
@@ -254,8 +254,8 @@ Marker: MB-SM-057E_GUARDRAIL_CANDIDATES_REFERENCE
 SM-LAB-003 adds two guardrail candidates:
 ```
 ```text
-GRCLake\99.CANDIDATES\GRC.GUARDRAILS.CORE.CANDIDATE.txt
-SkillsLake\99.CANDIDATES\SKILL.AGENT_GUARDRAIL_DESIGN_AND_TESTING.CANDIDATE.txt
+02_IDEAS\SKILLS_PROPOSED\GRC\GRC.GUARDRAILS.CORE.CANDIDATE.txt
+02_IDEAS\SKILLS_PROPOSED\SKILLS\SKILL.AGENT_GUARDRAIL_DESIGN_AND_TESTING.CANDIDATE.txt
 ```
 ```
 These candidates govern:
@@ -296,7 +296,7 @@ PowerShell `.ps1` runners must follow SKILL.POWERSHELL.INTERACTIVE_SAFETY sectio
 (MB-SM-077D absorbed the former parser-safety candidate; do not promote a second Skill):
 
 ```text
-SkillsLake\01.SKILLS\SKILL.POWERSHELL.INTERACTIVE_SAFETY.txt
+16_SOURCES\SKILLS\01.SKILLS\SKILL.POWERSHELL.INTERACTIVE_SAFETY.txt
 ```
 Required controls before delivering long PowerShell runners:
 
@@ -319,7 +319,7 @@ Generic continuation rule: ORCHESTRATOR and EXECUTOR SESSION_CONTINUE packages m
 This repository's current operator payload is:
 
 ```text
-SyS\A_Tools\SessionContinue\USER_WORKING_PROFILE_AND_C1_CONTINUITY.txt
+18_TOOLS\A_Tools\SessionContinue\USER_WORKING_PROFILE_AND_C1_CONTINUITY.txt
 ```
 
 Cambridge C1 English-learning preferences and Pablo-specific collaboration behavior live only in that operator payload. They are not generic SkillsMachine product doctrine, not a Skill, not a GRC, and not a default for other users or projects.

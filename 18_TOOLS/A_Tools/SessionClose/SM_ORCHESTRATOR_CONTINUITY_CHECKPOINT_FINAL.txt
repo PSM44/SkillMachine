@@ -1,0 +1,187 @@
+==========
+ORCHESTRATOR_CONTINUITY_CHECKPOINT
+==========
+
+ARTIFACT_TYPE=ORCHESTRATOR_CONTINUITY_CHECKPOINT
+CHECKPOINT_VERSION=OCC_TRIGGER_V2_FINAL
+PROJECT_ID=PS.SkillsMachine
+ROLE=ORCHESTRATOR
+ROADMAP_NODE=R3.7
+CURRENT_PHASE=POST_DEPLOY_RECONCILIATION_LANDED
+LAST_COMPLETED_WU=SM.R3.7.B.025
+
+GENERATED_BY_WORK_CODE=SM.R3.7.B.026
+GENERATED_AT=2026-09-02 (America/Santiago)
+CHECKPOINT_LINEAGE=B.020→B.021→B.022→B.023→B.024→B.025→B.026
+
+==========
+REPOSITORY_STATE
+==========
+
+ROOT=/mnt/c/01. GitHub/Skills
+BRANCH=main
+HEAD=09e5302
+ORIGIN_MAIN=09e5302
+SYNC_STATUS=IN_SYNC
+
+TRACKED_MODIFIED_COUNT=2
+TRACKED_MODIFIED_PATHS=
+  - 16_SOURCES/SKILLS/01.SKILLS/02.SKILL.AGENT_EXECUTION_POLICY.txt (v1.3-DRAFT; ECB section 13.110 canonicalized)
+  - 02_IDEAS/PRODUCT/TECHNICAL.DEBT.ACTIVE.txt (TD-021 added; DSH session context overflow)
+
+STAGED_COUNT=0
+UNTRACKED_COUNT=54 (prior WU artifacts + B.025/B.026 checkpoints; no active mutation)
+MERGE_CONFLICT_COUNT=0
+
+==========
+CURRENT PRODUCT STATE
+==========
+
+CURRENT_GATE=BL-PROD-001_PROJECT_SELECTION_DEFERRED
+GLOBAL_SKILLSMACHINE_BLOCKER=NONE
+BL_PROD_001_BRANCH_BLOCKER=PROJECT_SELECTION_DEFERRED_BY_HUMAN
+PILOT_BRANCH_STATUS=FROZEN_BY_HUMAN_DEFERRAL
+
+PROJECT_SELECTION_STATUS=DEFERRED_BY_HUMAN
+
+CURRENT_CRITICAL_PATH=BL-PROD-001 (project selection) → BL-PROD-002 → BL-PROD-004 → BL-PROD-005
+
+BL_PROD_003_STATUS=IN_PROGRESS_CONTENT_COMPLETE_PENDING_HUMAN_REVIEW
+BL_PROD_003_SECTIONS_1_12=READY_FOR_HUMAN_OPERATOR_REVIEW
+BL_PROD_003_SECTIONS_A_D=EVIDENCE_BLOCKED_BY_DEFERRED_PILOT_PROJECT_SELECTION
+BL_PROD_003_CANONICAL_PATH=18_TOOLS/A_Tools/UseCaseSources/05.SKILLSMACHINE_UPDATE/RUNBOOK.BL-PROD-003.OPERATOR_RUNBOOK.DRAFT_V0.txt
+
+ACTUAL_OPERATOR_FEEDBACK_FOUND=NO
+
+HIGH_VALUE_PRODUCT_REMAINDER=YES (sections 1-12 ready for review)
+HIGH_VALUE_EXECUTOR_REMAINDER=NO_UNTIL_HUMAN_FEEDBACK (no new EXECUTOR work until review completes)
+
+==========
+HUMAN REVIEW GATE
+==========
+
+RUNBOOK_SECTION=14.00_DRAFT_STATUS_AND_NEXT_STEPS
+RUNBOOK_PATH=18_TOOLS/A_Tools/UseCaseSources/05.SKILLSMACHINE_UPDATE/RUNBOOK.BL-PROD-003.OPERATOR_RUNBOOK.DRAFT_V0.txt
+
+OPERATOR_REVIEW_QUESTIONS=4
+
+Question 1: Are sections 1-12 clear and actionable?
+Question 2: Are there missing decision points or ambiguities?
+Question 3: What additional context would help during execution?
+Question 4: Any concerns about the approval gates or recovery guidance?
+
+FORMAL_SUCCESS_GATE=
+Nontechnical operator can execute and recover without interpreting source code.
+
+NEXT_HUMAN_ACTION=
+Provide feedback on the four canonical questions above, or defer feedback and accept DRAFT_V0 as-is pending real-project sections A-D discovery.
+
+==========
+DO_NOT_REOPEN
+==========
+
+FIRST_DEPLOY_V1: CLOSED (do not reopen readiness)
+WhoAmI: ELIMINATION_COMPLETE (no remaining references)
+NightShift: LAB_ONLY (no semantic promotion)
+PROJECT_SELECTION: DEFERRED_BY_HUMAN (no reopen without new HUMAN authorization)
+ECB_ARCHITECTURE: CLOSED (no replay of B.020-B.025 mechanics without new evidence)
+OCC_TRIGGER_V2_ARCHITECTURE: CLOSED (canonical form established)
+
+PILOT_CANDIDATES_NOT_SELECTED:
+  - BeSmartRevEng: RANK_1_RECOMMENDED (GitHub remote, lower risk) NOT_SELECTED
+  - TSCR: RANK_2_ALTERNATIVE (no remote backup) NOT_SELECTED
+
+==========
+BLOCKED_AND_DEFERRED_WORK
+==========
+
+BLOCKED_WORK:
+  - BL-PROD-002 (awaits BL-PROD-001)
+  - BL-PROD-004 (awaits BL-PROD-003 completion)
+  - BL-PROD-005 (awaits BL-PROD-001/002/003/004)
+  - BL-PROD-006 (awaits BL-PROD-002)
+  - BL-PROD-007 (awaits BL-PROD-006)
+
+DEFERRED_WORK:
+  - BL-PROD-008 (post-beta terminology alignment)
+  - BL-PROD-009 (post-project-evidence scaffold evaluation)
+  - BL-PROD-012 (owner assessment required; external project responsibility)
+
+==========
+NEXT ACTION
+==========
+
+NEXT_ACTION_CLASS=HUMAN_OPERATOR_REVIEW
+
+NEXT_SAFE_ACTION=
+HUMAN reviews BL-PROD-003 sections 1-12 using the four canonical operator review questions (documented in this OCC). No new EXECUTOR work unit should proceed until HUMAN review produces feedback or formal acceptance evidence.
+
+NEXT_EXPECTED_WORK_CODE=
+SM.R3.7.B.027 (IF_HUMAN_FEEDBACK_REQUIRES_EXECUTOR_MUTATION)
+
+Important:
+Do not assume B.027 is automatically executable. Only activate B.027 if HUMAN feedback on sections 1-12 requires corrections or refinements that an EXECUTOR must implement.
+
+==========
+EXECUTION_CONVERGENCE_BARRIER
+==========
+
+EXECUTION_CONVERGENCE_BARRIER=PASS
+
+ECB_WORK_CODE=SM.R3.7.B.026
+ECB_SCOPE=CURRENT_WORK_UNIT (B.026 participants only)
+
+All B.026 tasks, loops, graphs, agents, subagents, jobs: TERMINAL
+RUNNING_COUNT=0
+PENDING_COUNT=0
+WAITING_COUNT=0
+ALL_RESULTS_COLLECTED=YES
+CROSS_GRAPH_RECONCILIATION=COMPLETE
+CROSS_GRAPH_CONFLICT_SCAN=COMPLETE
+MATERIAL_FINDINGS_FROZEN=YES
+
+MATERIAL_FINDINGS_TOTAL=3
+MATERIAL_FINDINGS_OCC_COVERED=3
+OCC_COVERAGE_PERCENT=100
+
+Finding_1: Live repository state aligns with B.025 expectations; no material divergence
+Finding_2: BL-PROD-003 sections 1-12 ready for HUMAN operator review; four canonical questions documented
+Finding_3: B.026 OCC generation authorized by complete ECB convergence
+
+==========
+RECOVERY POINTERS
+==========
+
+CANONICAL_POLICY_HOME=16_SOURCES/SKILLS/01.SKILLS/02.SKILL.AGENT_EXECUTION_POLICY.txt (section 13.110_EXECUTION_CONVERGENCE_BARRIER)
+BATON_RECOVERY=03_CONTINUITY/BATON/00.0_BATON_SKILLMACHINE.txt (cold-start role discovery)
+ROLE_HIERARCHY=AGENTS.md (HUMAN > ORCHESTRATOR > COORDINATOR > EXECUTOR)
+ROADMAP=00_HUMAN/ROADMAP.md (R3.7 phase)
+BACKLOG=02_IDEAS/PRODUCT/PROJECT.BACKLOG.ACTIVE.txt (critical path, dependencies)
+TECHNICAL_DEBT=02_IDEAS/PRODUCT/TECHNICAL.DEBT.ACTIVE.txt (open items)
+
+OPERATOR_RUNBOOK_LOCATION=18_TOOLS/A_Tools/UseCaseSources/05.SKILLSMACHINE_UPDATE/RUNBOOK.BL-PROD-003.OPERATOR_RUNBOOK.DRAFT_V0.txt
+OPERATOR_PROFILE=18_TOOLS/A_Tools/SessionContinue/USER_WORKING_PROFILE_AND_C1_CONTINUITY.txt
+
+RECENT_ORCHESTRATOR_HANDOFF=
+/mnt/c/Users/aazcl/Downloads/T.AI.SkillMachine/SM_ORCHESTRATOR_HANDOFF.txt (B.025 findings)
+
+==========
+FUTURE_ORCHESTRATOR_BOOT_PROMPT
+==========
+
+Resume PS.SkillsMachine as ORCHESTRATOR from this OCC.
+
+Critical context:
+- This is continuation from B.025 (live-state revalidation and independent product decision).
+- Revalidate live mutable state from C:\01. GitHub\Skills before substantive action.
+- Challenge OCC statements contradicted by canonical evidence; preserve HUMAN authority as absolute.
+- PROJECT_SELECTION remains DEFERRED_BY_HUMAN; no reopen without explicit new authorization.
+- HUMAN has four operator review questions on BL-PROD-003 sections 1-12; this is the current blocking gate.
+- Do not advance EXECUTOR work until HUMAN review feedback received or deferred.
+- Do not reopen FIRST_DEPLOY_V1, WhoAmI, NightShift, ECB/OCC architecture without new material evidence.
+- External projects (TSCR, BeSmartRevEng) remain READ_ONLY; isolated sandbox copies required for experiments.
+- All ECB-converged findings are frozen; no re-execution of B.020-B.026 mechanics without new evidence.
+
+==========
+OCC END
+==========

@@ -1,0 +1,120 @@
+==========
+SKILLMACHINE.STATUS.EXECUTIVE.20260714
+==========
+
+CLASSIFICATION=HISTORICAL_SNAPSHOT
+SNAPSHOT_HEAD=f11002f08efaeb31869d440aec434c71024b3953
+NOT_CURRENT_HEAD=YES
+CURRENT_HEAD_SOT=live git
+CURRENT_CATALOG_INDEX=08_DOCUMENTATION/00_MAP_OF_CONTENT/ARTIFACT.REGISTRY.ACTIVE.txt
+CURRENT_COLD_START_SOT=03_CONTINUITY/BATON/00.0_BATON_SKILLMACHINE.txt (verify live git; do not trust embedded HEAD)
+
+FECHA........................: 2026-07-14 16:36:53 -04:00
+PROYECTO.....................: SkillsMachine
+ROOT_WIN.....................: C:\01. GitHub\Skills
+ROOT_WSL.....................: /mnt/c/01. GitHub/Skills
+BRANCH.......................: main
+HEAD.........................: f11002f 20260714.1531_MB-SM-063D_Integrate_Canonical_UseCase_Sources_And_Update_Package
+LOCAL_HASH...................: f11002f08efaeb31869d440aec434c71024b3953
+REMOTE_HASH..................: f11002f08efaeb31869d440aec434c71024b3953
+
+==========
+01.00_ESTADO_ACTUAL
+==========
+
+SkillsMachine is a governed technical MVP with:
+- canonical 16_SOURCES/SKILLS / 16_SOURCES/GRC / 08_DOCUMENTATION/00_MAP_OF_CONTENT / 07_PRODUCT/USECASES architecture;
+- idempotent usecase and support-package build;
+- canonical sources for SESSION_CONTINUE and REPOSITORY_STRUCTURE_REPAIR;
+- functional 05.SkillsMachineUpdate support package foundation;
+- project-scoped DocumentConsistencyAudit;
+- PowerShell 7 and 5.1 validation compatibility;
+- main synchronized with origin/main and a clean worktree before this refresh.
+
+Latest completed block:
+- MB-SM-063D canonical source, updater support package and document-audit integration.
+
+==========
+02.00_LOGROS_RECIENTES
+==========
+
+- DocumentConsistencyAudit now isolates root-project HUMAN/WHOAMI/BATON authority.
+- README, generated outputs, internal source trees and nested labs do not compete as root authority.
+- Genuine equal-precedence ambiguity remains a HARD_CONFLICT.
+- 03.SESSION_CONTINUE and 04.REPOSITORY_STRUCTURE_REPAIR are rebuilt from canonical source directories.
+- Nested copied-file paths are supported and validated.
+- 05.SkillsMachineUpdate is built from 18_TOOLS\A_Tools\Update and validated as a support package.
+- BUILD passed three consecutive runs with zero hash drift.
+- Validate-System passed and the changes were committed and pushed.
+
+==========
+03.00_DEUDA_TECNICA_ACUMULADA
+==========
+
+P0:
+- Golden installation/update acceptance test for SkillsMachineUpdate.
+- Rollback and injected-failure acceptance test.
+- Management-visible functional demonstration.
+
+P1:
+- SessionContinue Skill/GRC menu/context gate.
+- Accumulated register lifecycle/status normalization.
+- Candidate-to-canon promotion decision process.
+- Long-running runner heartbeat/time-budget hardening.
+
+WATCH:
+- LF/CRLF warning noise remains non-blocking.
+- Continue monitoring generated/source parity and cross-runtime validation.
+
+==========
+04.00_BACKLOG_ACTIVO
+==========
+
+DONE:
+- MB-SM-063C DocumentConsistencyAudit core hardening.
+- MB-SM-063D project-scoped authority hardening.
+- MB-SM-063D canonical usecase source migration.
+- MB-SM-063D updater support package integration.
+- BL-009 implementation phase: core and package built.
+
+OPEN:
+- MB-SM-064B golden installation/update test.
+- MB-SM-064C rollback/failure test.
+- MB-SM-065A management-visible SkillsMachineUpdate demo.
+- BL-007 SessionContinue Skill/GRC context gate.
+- BL-008 accumulated register status normalization.
+
+==========
+05.00_EN_QUE_ESTAMOS
+==========
+
+The updater and document-governance foundation is integrated and published.
+The project is now at acceptance-testing stage, not additional architecture-definition stage.
+
+==========
+06.00_PATH_A_ENTREGABLE_FUNCIONAL_GERENCIA
+==========
+
+MB-SM-064A continuity refresh.
+MB-SM-064B golden installation/update test.
+MB-SM-064C rollback and injected-failure test.
+MB-SM-065A 5-10 minute management-visible demo.
+MB-SM-065B acceptance package and executive decision.
+
+Management deliverable:
+A visible execution showing version detection, dry-run, backup, update, validation,
+rollback and an executive result without requiring management to read repository internals.
+
+==========
+07.00_DECISIONES
+==========
+
+- HUMAN remains unchanged.
+- 07_PRODUCT/USECASES remains generated output.
+- Improvements must be made in core/source and rebuilt.
+- Internal reports alone do not count as product completion.
+- Management readiness requires visible executable evidence.
+
+==========
+FIN_DEL_DOCUMENTO
+==========
