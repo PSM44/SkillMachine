@@ -92,7 +92,9 @@ for s in skills:
     chk(re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", nombre or "x_"), f"{s.parent.name}: name no es kebab-case")
     chk(0 < len(desc) <= 1024, f"{s.parent.name}: description fuera de rango")
     chk(len(nombre) <= 64, f"{s.parent.name}: name supera 64 caracteres")
-    chk(re.fullmatch(r"\d{4}\.\d{2}\.\d{2}\.\d{2}\.\d{2}", campo("aprobado")), f"{s.parent.name}: aprobado mal formado")
+    # una candidata puede no tener aprobacion todavia; una vigente no
+    pendiente = campo("aprobado")=="PENDIENTE" and campo("estado")=="CANDIDATO"
+    chk(pendiente or re.fullmatch(r"\d{4}\.\d{2}\.\d{2}\.\d{2}\.\d{2}", campo("aprobado")), f"{s.parent.name}: aprobado mal formado")
     chk(campo("estado") in ("VIGENTE","CANDIDATO","ARCHIVO"), f"{s.parent.name}: estado invalido")
     for sec in SECCIONES:
         chk(sec in txt, f"{s.parent.name}: falta la seccion {sec}")
@@ -103,6 +105,18 @@ for s in skills:
         if not (ROOT/ruta).exists(): avisos.append(f"{s.parent.name}: fuente no encontrada -> {ruta}")
     for ruta in [x.strip() for x in campo("controles").split(";") if x.strip()]:
         if not (ROOT/ruta).exists(): avisos.append(f"{s.parent.name}: control no encontrado -> {ruta}")
+
+# El catalogo de exploracion-de-skills repite cada descripcion: debe ser identica
+def descripcion(p):
+    m = re.search(r'^description: "(.*)"\s*$', p.read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else ""
+EXPLORACION = "exploracion-de-skills"
+if (RAIZ/"skills"/EXPLORACION/"SKILL.md").exists():
+    t = (RAIZ/"skills"/EXPLORACION/"SKILL.md").read_text(encoding="utf-8")
+    listadas = dict(re.findall(r"^- \*\*([a-z0-9-]+)\*\*: (.+?)\s*$", t.split("## Catalogo",1)[-1], re.M))
+    reales = {s.parent.name: descripcion(s) for s in skills if s.parent.name!=EXPLORACION}
+    for n in sorted(set(listadas)|set(reales)):
+        chk(listadas.get(n)==reales.get(n), f"{EXPLORACION}: el catalogo no coincide con {n}")
 
 # 5. Casos de evaluacion: uno por skill
 casos = (RAIZ/"evals"/"CASOS.md")

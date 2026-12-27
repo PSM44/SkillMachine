@@ -3,7 +3,7 @@
 Generado por scripts/Build-Indice.ps1. No editar a mano.
 El control de documentos es la fecha y hora de aprobacion, formato yyyy.mm.dd.HH.mm.
 
-Skills: 13. Decisiones: 8.
+Skills: 16. Decisiones: 8.
 
 ## Skills
 
@@ -22,6 +22,9 @@ Skills: 13. Decisiones: 8.
 | [seguridad-y-secretos](skills/seguridad-y-secretos/SKILL.md) | 2026.12.27.03.37 | VIGENTE | PENDIENTE | 52 |
 | [seleccion-de-modelo](skills/seleccion-de-modelo/SKILL.md) | 2026.12.27.03.37 | VIGENTE | PENDIENTE | 51 |
 | [verificacion-y-entrega](skills/verificacion-y-entrega/SKILL.md) | 2026.12.27.03.37 | CANDIDATO | PENDIENTE | 52 |
+| [ejecucion-multifrente](skills/ejecucion-multifrente/SKILL.md) | PENDIENTE | CANDIDATO | PENDIENTE | 50 |
+| [exploracion-de-skills](skills/exploracion-de-skills/SKILL.md) | PENDIENTE | CANDIDATO | PENDIENTE | 74 |
+| [forma-de-trabajo](skills/forma-de-trabajo/SKILL.md) | PENDIENTE | CANDIDATO | PENDIENTE | 52 |
 
 ## Decisiones
 
@@ -41,7 +44,10 @@ Skills: 13. Decisiones: 8.
 - **arquitectura-de-proyecto**: Decide que carpetas y archivos deben existir en un proyecto, cuando materializar una nueva y como nombrar rutas e identificadores. Usala al crear o reparar la estructura de un repositorio, al decidir donde va un artefacto nuevo, y al promover o retirar una carpeta. No la uses para el contenido interno de los archivos ni para el inventario, que es inventario-del-proyecto.
 - **continuidad-de-sesion**: Abre, continua y cierra sesiones de trabajo sin perder contexto entre una y otra. Usala al retomar un proyecto en frio, al terminar una sesion, y cuando haya que dejar o leer el estado para quien siga. No la uses para dar de alta un proyecto nuevo ni para reconstruir el historial de chats.
 - **ejecucion-de-scripts**: Entrega y ejecuta scripts de forma controlada por el humano, con salida final parseable. Usala cuando la IA deba producir un ejecutable en PowerShell, Bash, Python o Node, cuando un script sea largo para pegar en la terminal, o cuando haya que devolver evidencia de una corrida. No la uses para comandos sueltos de lectura ni para decidir que modelo usar.
+- **ejecucion-multifrente**: Coordina un trabajo de varias partes sin vision de tunel: mira el resultado completo, separa las dependencias reales y avanza en paralelo lo que se puede. Tambien se llama NTV (No Tunnel Vision). Usala cuando un encargo tenga tres o mas partes, cuando algo quede bloqueado y haya que decidir que sigue, y al cerrar un trabajo de varios frentes. No la uses para una tarea corta de un solo paso ni para decidir si un resultado esta probado, que es verificacion-y-entrega.
+- **exploracion-de-skills**: Trae la lista de skills de SkillsMachine y el metodo para acordar con el humano cuales usar, exportarlas y comprobar que llegaron. Tambien se llama SKILLS_EXPLORATION. Usala en un chat sin acceso a las carpetas ni el paquete instalado, cuando el humano pregunte que skills hay, y cuando cambie el tipo de trabajo. No la uses para crear o archivar skills, que es mejora-de-skills.
 - **feedback-critico**: Revisa un documento, un plan, un prompt o una propuesta buscando fisuras, omisiones y riesgos, sin halagos ni relleno. Usala cuando se pida opinion o revision, antes de aprobar algo, y antes de escribir un prompt relevante. No la uses para depurar una falla tecnica ni para ejecutar el trabajo revisado.
+- **forma-de-trabajo**: Fija como colaborar y comunicarse con el humano en este entorno: idioma, tono, cuando preguntar, como separar lo comprobado de lo supuesto y como reportar. Usala al empezar a trabajar con una IA que no conoce estas preferencias, al preparar un encargo o un reporte, y cuando el humano diga que la respuesta no le sirve asi. No la uses para revisar un documento, que es feedback-critico, ni para coordinar varios frentes, que es ejecucion-multifrente.
 - **git-staging-explicito**: Prepara, confirma y publica cambios en git con stage explicito, archivo por archivo. Usala antes de cualquier git add, commit, push o merge, y cuando el worktree tenga cambios sin clasificar. No la uses para resolver conflictos de merge, reescribir historia, ni para operaciones de solo lectura como status, log o diff.
 - **inicio-de-proyecto**: Da de alta un proyecto nuevo: define su primer resultado, sus limites de inversion y el conjunto minimo de skills y controles que va a usar. Usala cuando se crea un proyecto, cuando se inscribe uno existente en SkillsMachine, o cuando un proyecto no tiene HUMAN, BATON ni inventario. No la uses para retomar una sesion ya abierta ni para reparar la estructura de un repositorio existente.
 - **intercambio-con-ia**: Prepara y entrega contexto y evidencia a una IA sin inundarla ni perder archivos. Usala cuando haya que subir contexto o resultados a un chat, cuando una entrega se deba partir en tandas, y cuando se use una carpeta temporal de intercambio. No la uses para decidir el contenido ni para publicar en el repositorio.

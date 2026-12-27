@@ -71,4 +71,19 @@ descripcion y cada vez que se cambia de modelo.
 - No activa: "por que falla el instalador"
 - Ambiguo: "ya esta listo?" -> activa, y responde con evidencia o con lo que falta probar
 
-Estado: los 39 casos siguen sin correr. Se corren en una sesion real con el paquete instalado.
+## ejecucion-multifrente
+- Activa: "hay que lanzar la web, migrar los datos y capacitar al equipo, como lo ordenamos"
+- No activa: "cambia el titulo de este archivo"
+- Ambiguo: "estamos trabados con el permiso del servidor" -> activa, porque hay que decidir que sigue mientras tanto
+
+## forma-de-trabajo
+- Activa: "esta IA es nueva, explicale como me gusta trabajar"
+- No activa: "critica este plan"
+- Ambiguo: "no me sirve asi la respuesta" -> activa, y corrige la forma sin cambiar lo ya acordado
+
+## exploracion-de-skills
+- Activa: "que skills tenemos para esto"
+- No activa: "archivemos las skills que no se usan"
+- Ambiguo: "ahora pasemos a otro tema" -> activa si es un chat sin el paquete instalado
+
+Estado: los 48 casos siguen sin correr. Se corren en una sesion real con el paquete instalado.

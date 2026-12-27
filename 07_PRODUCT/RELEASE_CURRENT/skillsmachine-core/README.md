@@ -4,7 +4,7 @@ Nucleo transversal de PS.SkillsMachine: como se trabaja con la IA, por que, y qu
 permitido y que no. Se instala en cada proyecto como paquete, no se copia.
 
 - aprobado: 2026.12.27.03.37
-- contenido: 13 skills (una candidata), 8 decisiones, 39 casos de evaluacion y el catalogo de estructura
+- contenido: 16 skills (cuatro candidatas), 8 decisiones, 48 casos de evaluacion y el catalogo de estructura
 - indice: [INDICE.md](INDICE.md) | inventario de origen: [INVENTARIO.md](INVENTARIO.md) | propuestas incorporadas, sin medir: [PROPUESTAS.md](PROPUESTAS.md)
 
 ## Que resuelve
@@ -50,6 +50,12 @@ ahi y su caso en la prueba. No hay que tocar codigo.
 Para fijar la version, el proyecto declara el paquete con su numero en su propia configuracion.
 El control de documentos de las skills es la fecha de aprobacion, no ese numero.
 
+## Como se usa en un chat sin el paquete
+
+Subir solo `skills/exploracion-de-skills/SKILL.md`. Trae la lista de skills y el metodo para acordar cuales
+usar, exportarlas con `scripts/Exportar-Skills.ps1` y comprobar que llegaron. En un chat no rigen los
+bloqueos automaticos.
+
 ## Como se comprueba que funciona
 
 Desde la raiz del paquete:
@@ -78,6 +84,7 @@ skillsmachine-core/
   scripts/Invoke-GuardiaComandos.ps1
   scripts/Invoke-GuardiaEscritura.ps1
   scripts/Build-Indice.ps1       genera INDICE.md por fecha de aprobacion
+  scripts/Exportar-Skills.ps1    copia las skills elegidas para subirlas a un chat
   scripts/test/                  pruebas portables
   skills/arquitectura-de-proyecto/references/CATALOGO.md
                                  las 25 carpetas, los archivos minimos y que NO va en cada uno

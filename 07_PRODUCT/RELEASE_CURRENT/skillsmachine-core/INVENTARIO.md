@@ -90,7 +90,9 @@ Total revisado: 66 artefactos. ARCHIVO: 3, CANDIDATO: 2, PENDIENTE: 1, REVISAR: 
   `AI_PERSONALITY`, `ROOT_STRUCTURE` y `Transversal`, que contienen las skills escritas a mano
   entre octubre y diciembre de 2026, con duplicados entre si y versiones distintas del mismo tema.
   Ese bloque necesita una reconciliacion propia, que empieza por su archivo `00_RECONCILIACION`
-  del 15 de diciembre. No se toco en este release.
+  del 15 de diciembre. No se toco en este release. Desde el 2026-12-27 dos skills candidatas resumen
+  parte de ese bloque: `ejecucion-multifrente` (NTV) y `forma-de-trabajo` (AI_behavior y PSM). El
+  resto sigue sin reconciliar, y las fuentes no cambiaron.
 - `old/` son 879 MB de corridas historicas del inventario, ignoradas por git. Es casi todo el peso
   del repositorio y lo primero que conviene sacar del root a un respaldo externo.
 - `IA.History/` son 36 MB de documentos de referencia, ignorados por git. Solo metadatos.
