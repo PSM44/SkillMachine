@@ -1,5 +1,15 @@
 # Mapa de las 45 propuestas
 
+## Resumen
+
+1. Entraron 44 propuestas y se descarto 1. Tambien quedaron fuera dos puntos de propuestas agrupadas.
+2. Los contratos crecieron cerca de 23 por ciento, de 36.620 a 45.226 bytes, contando la skill nueva.
+3. Se agregaron una skill candidata, 13 anexos y tres reglas mecanicas.
+4. Nada esta medido todavia: no se sabe si las skills ayudan mas que antes.
+5. El siguiente paso es medir, y esa decision es de Pablo.
+
+## Datos del mapa
+
 - aprobado: 2026.12.27.03.37
 - decision: Pablo eligio incorporar las 45 propuestas el 2026-12-27
 - medicion: NINGUNA esta medida. Incorporada no significa probada
@@ -94,7 +104,7 @@ Avance: 44 incorporadas, 1 descartada, 0 pendientes.
 
 Se incorporo la version coherente con el canon vigente. La otra queda anotada aca.
 
-1. **Lineas en blanco del bloque final (A-004, B-022).** Los textos vigentes piden seis en unas partes y cinco en otras. Queda seis, que es lo que dice la skill `ejecucion-de-scripts`. Los textos de `16_SOURCES` que dicen cinco siguen iguales hasta que Pablo decida.
+1. **Lineas en blanco del bloque final (A-004, B-022).** Los textos vigentes piden seis en unas partes y cinco en otras. Queda seis, que es lo que dice la skill `ejecucion-de-scripts`. Los textos de `16_SOURCES` que dicen cinco siguen iguales hasta que Pablo decida. Estado: ABIERTO. La sesion coordinadora recomienda seis en todo el repositorio.
 2. **Estado "deseado" dentro del roadmap (B-025).** Choca con el ADR-0006: lo no comprometido vive en `02_IDEAS`. Entra la separacion entre producto y trabajo, sin ese estado.
 3. **Roadmap de 18 secciones y 4 diagramas (C-302, punto 004) contra B-025.** Un roadmap puede cumplir las 18 secciones y no decir que hace el producto, que es la confusion que el ADR-0006 quiere evitar. Entra B-025 y se descarta la otra.
 4. **Dos intentos o tres (B-009, C-302, C-303).** Conviven: a la segunda falla equivalente se cambia de estrategia, y a la tercera se escala, como ya decia `problemas-e-incidentes`.
