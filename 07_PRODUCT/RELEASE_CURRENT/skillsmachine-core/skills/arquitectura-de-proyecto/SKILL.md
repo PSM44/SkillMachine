@@ -8,6 +8,7 @@ metadata:
   dueno: Pablo San Martin
   fuentes: "16_SOURCES/SKILLS/01.SKILLS/SKILL.PROJECT_INFORMATION_ARCHITECTURE.txt; 16_SOURCES/SKILLS/01.SKILLS/06.SKILL.WBS.txt; 16_SOURCES/SKILLS/01.SKILLS/07.SKILL.FILE_CONTENT.txt; 16_SOURCES/GRC/00.POLICIES/POLICY.REPOSITORY.ARCHITECTURE.txt"
   controles: "16_SOURCES/GRC/01.CONTROLS/CONTROL.REPOSITORY.ARCHITECTURE.VALIDATION.txt"
+  alcance_fuentes: "solo en SkillsMachine"
   ultima_evaluacion: "PENDIENTE"
 ---
 # Arquitectura de proyecto
@@ -46,12 +47,11 @@ metadata:
 
 El catalogo completo de carpetas, subcarpetas y archivos minimos esta en `references/CATALOGO.md`, con lo que va y lo que no va en cada uno.
 Donde vive el roadmap y por que, en `decisiones/ADR-0006-donde-vive-el-roadmap.md`.
-El catalogo de roles, los perfiles y el ciclo de materializacion estan en `16_SOURCES/SKILLS/01.SKILLS/SKILL.PROJECT_INFORMATION_ARCHITECTURE.txt`, que es el dueno unico de este tema.
-Los identificadores y el WBS interno, en `16_SOURCES/SKILLS/01.SKILLS/06.SKILL.WBS.txt`.
-Las reglas locales de este repositorio, en `16_SOURCES/GRC/00.POLICIES/POLICY.REPOSITORY.ARCHITECTURE.txt`.
+El catalogo de roles, los perfiles y el ciclo de materializacion, en `16_SOURCES/SKILLS/01.SKILLS/SKILL.PROJECT_INFORMATION_ARCHITECTURE.txt` (solo en SkillsMachine).
+Los identificadores y el WBS interno, en `16_SOURCES/SKILLS/01.SKILLS/06.SKILL.WBS.txt` (solo en SkillsMachine).
 
 ## Nota para Pablo
 
-Esta es la skill que ya decia que las carpetas vacias estan prohibidas y que las cinco lakes de este repositorio son una excepcion declarada. Por eso el starter kit quedo como estandar para los proyectos que consumen, y no como forma de este root.
+Esta es la skill que ya decia que las carpetas vacias estan prohibidas y que las cinco lakes de SkillsMachine son una excepcion declarada. Por eso el starter kit quedo como estandar para los proyectos que consumen, y no como forma del root de SkillsMachine.
 
 El catalogo es la respuesta a tu pedido de un documento que explique todas las carpetas, subcarpetas y archivos minimos, con una explicacion de cada uno. La parte que mas te sirve es la tabla de desambiguacion: la regla corta es que el ROADMAP lleva solo lo comprometido, el plan de la tarea de hoy va en el BATON porque muere con la sesion, y lo que se esta conversando va en 02_IDEAS hasta que se decida.

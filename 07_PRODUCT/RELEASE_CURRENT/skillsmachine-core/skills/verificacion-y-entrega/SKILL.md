@@ -8,6 +8,7 @@ metadata:
   dueno: Pablo San Martin
   fuentes: "16_SOURCES/SKILLS/01.SKILLS/15.SKILL.LOGGING_AUDIT.txt"
   controles: "16_SOURCES/GRC/01.CONTROLS/CONTROL.BETA_FUNCTIONALITY_GATE.txt"
+  alcance_fuentes: "solo en SkillsMachine"
   ultima_evaluacion: "PENDIENTE"
 ---
 # Verificacion y entrega
@@ -44,8 +45,7 @@ Como probar que un control sirve, y quien puede comprobar, en `references/contro
 Como aceptar un archivo o paquete que va a otra persona, en `references/aceptacion-del-entregable.md`.
 Como comprobar datos publicados y transformaciones, en `references/datos-y-transformaciones.md`.
 Como comprobar un documento contra la regla que lo gobierna, en `references/contratos-de-documentos.md`.
-Los registros de auditoria, en `16_SOURCES/SKILLS/01.SKILLS/15.SKILL.LOGGING_AUDIT.txt`.
-La compuerta que decide si algo ya es una beta, en `16_SOURCES/GRC/01.CONTROLS/CONTROL.BETA_FUNCTIONALITY_GATE.txt`.
+Cuando algo ya se puede llamar beta, al final de `references/aceptacion-del-entregable.md`.
 
 ## Nota para Pablo
 

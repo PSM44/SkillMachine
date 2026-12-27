@@ -8,6 +8,7 @@ metadata:
   dueno: Pablo San Martin
   fuentes: "16_SOURCES/GRC/AA.CONSTITUTION/; 16_SOURCES/SKILLS/01.SKILLS/20.SKILL.PROJECT_BOOTSTRAP_POLICY.txt; 07_PRODUCT/USECASES/01.NEW_PROJECT/"
   controles: "16_SOURCES/GRC/01.CONTROLS/CONTROL.BETA_FUNCTIONALITY_GATE.txt"
+  alcance_fuentes: "solo en SkillsMachine"
   ultima_evaluacion: "PENDIENTE"
 ---
 # Inicio de proyecto
@@ -41,9 +42,8 @@ metadata:
 
 ## Detalle
 
-La secuencia completa y los criterios de cierre estan en `16_SOURCES/GRC/AA.CONSTITUTION/`.
-El contrato de nacimiento fisico y los artefactos minimos, en `16_SOURCES/SKILLS/01.SKILLS/20.SKILL.PROJECT_BOOTSTRAP_POLICY.txt`.
-La plantilla de carpetas para el proyecto que recibe esta en el starter kit, que es material del proyecto consumidor y no de este repositorio.
+La secuencia completa y los criterios de cierre estan en `16_SOURCES/GRC/AA.CONSTITUTION/` (solo en SkillsMachine).
+Que carpetas y archivos puede tener el proyecto, en el catalogo de la skill `arquitectura-de-proyecto`.
 
 ## Nota para Pablo
 

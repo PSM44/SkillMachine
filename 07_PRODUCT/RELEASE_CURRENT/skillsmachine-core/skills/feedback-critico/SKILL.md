@@ -7,6 +7,7 @@ metadata:
   estado: VIGENTE
   dueno: Pablo San Martin
   fuentes: "16_SOURCES/SKILLS/01.SKILLS/29.SKILL.CRITICAL_FEEDBACK.txt; 16_SOURCES/SKILLS/01.SKILLS/30.SKILL.PROMPT_ENGINEERING_DISCOVERY_CHALLENGE.txt; 16_SOURCES/SKILLS/01.SKILLS/26.SKILL.GRC.CORE.txt"
+  alcance_fuentes: "solo en SkillsMachine"
   ultima_evaluacion: "PENDIENTE"
 ---
 # Feedback critico
@@ -38,8 +39,7 @@ metadata:
 
 ## Detalle
 
-El formato y los antipatrones estan en `16_SOURCES/SKILLS/01.SKILLS/29.SKILL.CRITICAL_FEEDBACK.txt`.
-El descubrimiento y desafio previos a escribir un prompt, en `16_SOURCES/SKILLS/01.SKILLS/30.SKILL.PROMPT_ENGINEERING_DISCOVERY_CHALLENGE.txt`.
+El descubrimiento y desafio previos a escribir un prompt, en `16_SOURCES/SKILLS/01.SKILLS/30.SKILL.PROMPT_ENGINEERING_DISCOVERY_CHALLENGE.txt` (solo en SkillsMachine).
 
 ## Nota para Pablo
 

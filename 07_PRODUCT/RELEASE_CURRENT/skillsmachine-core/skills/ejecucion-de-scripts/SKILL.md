@@ -8,6 +8,7 @@ metadata:
   dueno: Pablo San Martin
   fuentes: "16_SOURCES/SKILLS/01.SKILLS/SKILL.HUMAN_CONTROLLED_SCRIPT_EXECUTION.txt; 16_SOURCES/SKILLS/01.SKILLS/SKILL.SCRIPT_OUTPUT_AI_TAIL_CONTRACT.txt; 16_SOURCES/SKILLS/01.SKILLS/SKILL.POWERSHELL.INTERACTIVE_SAFETY.txt; 16_SOURCES/SKILLS/01.SKILLS/28.SKILL.BASH.WSL2.txt"
   controles: "16_SOURCES/GRC/01.CONTROLS/GRC.CROSS_RUNTIME_EXECUTION_CONTRACT.txt; 16_SOURCES/GRC/01.CONTROLS/GRC.SCRIPT_EXECUTION_STAGING.txt"
+  alcance_fuentes: "solo en SkillsMachine"
   ultima_evaluacion: "PENDIENTE"
 ---
 # Ejecucion de scripts
@@ -23,7 +24,7 @@ metadata:
 2. Escribir el script en la carpeta temporal, nunca pegarlo entero en la terminal interactiva.
 3. Pasar la compuerta de sintaxis antes de ejecutar. Si no parsea, no se ejecuta.
 4. El humano lo corre con el comando exacto entregado.
-5. El script termina imprimiendo un bloque final de estado, con cinco lineas en blanco antes. Cinco es lo que imprime `New-AiTail` y lo que exige su prueba J2, asi que es lo unico que hoy pasa las comprobaciones. Aviso: los textos canonicos se contradicen entre si, piden seis en la prosa y cinco en la lista de reglas, y esa contradiccion sigue abierta hasta que Pablo elija un numero. Ver `PROPUESTAS.md`, A-004. [sin medir: A-004, B-022]
+5. El script termina imprimiendo un bloque final de estado, con cinco lineas en blanco antes. [sin medir: A-004, B-022]
 6. El humano devuelve ese bloque, no el log completo.
 
 **Cuando termina.** Cuando el bloque final existe y declara estado, bloqueo, rama, HEAD, si hubo cambios y cual es la siguiente accion. Un script sin ese bloque no esta terminado.
@@ -40,9 +41,10 @@ metadata:
 
 ## Detalle
 
-El contrato del bloque final esta en `16_SOURCES/SKILLS/01.SKILLS/SKILL.SCRIPT_OUTPUT_AI_TAIL_CONTRACT.txt` y su control en `16_SOURCES/GRC/01.CONTROLS/CONTROL.SCRIPT_OUTPUT_AI_TAIL.txt`.
-Las trampas concretas de PowerShell, en `16_SOURCES/SKILLS/01.SKILLS/SKILL.POWERSHELL.INTERACTIVE_SAFETY.txt`.
-Rutas, saltos de linea y entorno en WSL2, en `16_SOURCES/SKILLS/01.SKILLS/28.SKILL.BASH.WSL2.txt`.
+Los campos opcionales del bloque final, en `16_SOURCES/SKILLS/01.SKILLS/SKILL.SCRIPT_OUTPUT_AI_TAIL_CONTRACT.txt` (solo en SkillsMachine).
+Son cinco lineas en blanco porque es lo que imprime `New-AiTail` y exige su prueba J2 (solo en SkillsMachine). Los textos canonicos todavia se contradicen entre cinco y seis, hasta que Pablo elija: ver `PROPUESTAS.md`, A-004.
+Las trampas concretas de PowerShell, en `16_SOURCES/SKILLS/01.SKILLS/SKILL.POWERSHELL.INTERACTIVE_SAFETY.txt` (solo en SkillsMachine).
+Rutas, saltos de linea y entorno en WSL2, en `16_SOURCES/SKILLS/01.SKILLS/28.SKILL.BASH.WSL2.txt` (solo en SkillsMachine).
 
 ## Nota para Pablo
 

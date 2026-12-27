@@ -8,6 +8,7 @@ metadata:
   dueno: Pablo San Martin
   fuentes: "16_SOURCES/SKILLS/01.SKILLS/SKILL.GIT_STRUCTURAL_CHANGE_GOVERNANCE.txt; 16_SOURCES/SKILLS/01.SKILLS/16.SKILL.CHECKPOINT_ROLLBACK.txt; AGENTS.md"
   controles: "16_SOURCES/GRC/01.CONTROLS/GRC.UNKNOWN_WORKTREE_STATE_HARD_STOP.txt"
+  alcance_fuentes: "solo en SkillsMachine"
   ultima_evaluacion: "PENDIENTE"
 ---
 # Stage explicito en git
@@ -43,8 +44,8 @@ metadata:
 
 ## Detalle
 
-La reconciliacion de movimientos por hash y la clasificacion fina estan en `16_SOURCES/SKILLS/01.SKILLS/SKILL.GIT_STRUCTURAL_CHANGE_GOVERNANCE.txt`.
-El punto de retorno antes de aplicar cambios, en `16_SOURCES/SKILLS/01.SKILLS/16.SKILL.CHECKPOINT_ROLLBACK.txt`.
+La reconciliacion de movimientos por hash y la clasificacion fina estan en `16_SOURCES/SKILLS/01.SKILLS/SKILL.GIT_STRUCTURAL_CHANGE_GOVERNANCE.txt` (solo en SkillsMachine).
+El respaldo y la vuelta atras, en `references/respaldo-y-promocion.md`.
 
 ## Nota para Pablo
 

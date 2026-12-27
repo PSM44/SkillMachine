@@ -8,6 +8,7 @@ metadata:
   dueno: Pablo San Martin
   fuentes: "16_SOURCES/SKILLS/01.SKILLS/SKILL.COMPACT_UPLOAD_PACK_EXECUTION.txt; 16_SOURCES/SKILLS/01.SKILLS/12.SKILL.DRAG_AND_DROP.txt; 16_SOURCES/SKILLS/01.SKILLS/SKILL.REPO.TEMP_ARTIFACT_MANAGEMENT.txt"
   controles: "16_SOURCES/GRC/01.CONTROLS/GRC.COMPACT_UPLOAD_PACK_ONLY.txt; 16_SOURCES/GRC/01.CONTROLS/GRC.USECASE_TEMP_UPLOAD_STAGING.txt"
+  alcance_fuentes: "solo en SkillsMachine"
   ultima_evaluacion: "PENDIENTE"
 ---
 # Intercambio con una IA
@@ -42,9 +43,8 @@ metadata:
 
 ## Detalle
 
-El metodo y los modos de salida estan en `16_SOURCES/SKILLS/01.SKILLS/SKILL.COMPACT_UPLOAD_PACK_EXECUTION.txt`, con su control en `16_SOURCES/GRC/01.CONTROLS/GRC.COMPACT_UPLOAD_PACK_ONLY.txt`.
-El protocolo de tandas, en `16_SOURCES/SKILLS/01.SKILLS/12.SKILL.DRAG_AND_DROP.txt`.
-Las clases de carpeta temporal y su autoridad, en `16_SOURCES/SKILLS/01.SKILLS/SKILL.REPO.TEMP_ARTIFACT_MANAGEMENT.txt`.
+El metodo y los modos de salida estan en `16_SOURCES/SKILLS/01.SKILLS/SKILL.COMPACT_UPLOAD_PACK_EXECUTION.txt` (solo en SkillsMachine).
+Que hacer con los temporales, en `references/recepcion-y-temporales.md`.
 
 ## Nota para Pablo
 

@@ -8,6 +8,7 @@ metadata:
   dueno: Pablo San Martin
   fuentes: "16_SOURCES/SKILLS/01.SKILLS/08.SKILL.PROBLEM_TROUBLE_INCIDENTS.txt; 16_SOURCES/SKILLS/01.SKILLS/15.SKILL.LOGGING_AUDIT.txt"
   controles: "16_SOURCES/GRC/01.CONTROLS/GRC.AI_CODE_AGENT_SEQUENTIAL_WORKFLOW.txt"
+  alcance_fuentes: "solo en SkillsMachine"
   ultima_evaluacion: "PENDIENTE"
 ---
 # Problemas e incidentes
@@ -41,9 +42,8 @@ metadata:
 
 ## Detalle
 
-El registro de problemas, la severidad y las trampas concretas estan en `16_SOURCES/SKILLS/01.SKILLS/08.SKILL.PROBLEM_TROUBLE_INCIDENTS.txt`.
+El registro de problemas, la severidad y las trampas concretas estan en `16_SOURCES/SKILLS/01.SKILLS/08.SKILL.PROBLEM_TROUBLE_INCIDENTS.txt` (solo en SkillsMachine).
 Que mirar segun el tipo de falla y como no repetir trabajo, en `references/ejecucion-eficaz.md`.
-Los identificadores correlacionables para seguir un caso entre corridas, en `16_SOURCES/SKILLS/01.SKILLS/15.SKILL.LOGGING_AUDIT.txt`.
 
 ## Nota para Pablo
 

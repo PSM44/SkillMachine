@@ -8,6 +8,7 @@ metadata:
   dueno: Pablo San Martin
   fuentes: "16_SOURCES/SKILLS/01.SKILLS/10.SKILL.BATON.txt; 16_SOURCES/SKILLS/01.SKILLS/22.SKILL.PROJECT_LIFECYCLE_POLICY.txt; 03_CONTINUITY/BATON/00.0_BATON_SKILLMACHINE.txt"
   controles: "16_SOURCES/GRC/01.CONTROLS/GRC.SESSION_CLOSE_DIRTY_SCOPE_CONTROL.txt; 16_SOURCES/GRC/01.CONTROLS/GRC.PROJECT_CONTEXT_IDENTITY.txt"
+  alcance_fuentes: "solo en SkillsMachine"
   ultima_evaluacion: "PENDIENTE"
 ---
 # Continuidad de sesion
@@ -42,11 +43,10 @@ metadata:
 
 ## Detalle
 
-El contenido y el formato del BATON estan en `16_SOURCES/SKILLS/01.SKILLS/10.SKILL.BATON.txt`.
-El procedimiento de apertura, ejecucion y cierre, en `16_SOURCES/SKILLS/01.SKILLS/22.SKILL.PROJECT_LIFECYCLE_POLICY.txt`.
+El formato completo del BATON, en `16_SOURCES/SKILLS/01.SKILLS/10.SKILL.BATON.txt` (solo en SkillsMachine).
 El traspaso, la recuperacion despues de un corte y el cierre, en `references/traspaso-y-cierre.md`.
-El BATON vivo de este repositorio es `03_CONTINUITY/BATON/00.0_BATON_SKILLMACHINE.txt`.
+El BATON vivo de SkillsMachine es `03_CONTINUITY/BATON/00.0_BATON_SKILLMACHINE.txt` (solo en SkillsMachine). Otro proyecto usa el suyo.
 
 ## Nota para Pablo
 
-El BATON de este repositorio tiene 141 KB y bloques de HEAD antiguos. Esta anotado en el inventario como deuda: sirve, pero hay que podarlo para que siga siendo un arranque y no un archivo historico.
+El BATON de SkillsMachine tiene 141 KB y bloques de HEAD antiguos. Esta anotado en el inventario como deuda: sirve, pero hay que podarlo para que siga siendo un arranque y no un archivo historico.

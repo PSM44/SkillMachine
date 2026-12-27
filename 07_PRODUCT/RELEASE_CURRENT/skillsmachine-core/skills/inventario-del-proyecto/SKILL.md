@@ -7,6 +7,7 @@ metadata:
   estado: VIGENTE
   dueno: Pablo San Martin
   fuentes: "16_SOURCES/SKILLS/01.SKILLS/09.SKILL.RADAR.txt; 18_TOOLS/A_Tools/Radar/"
+  alcance_fuentes: "solo en SkillsMachine"
   ultima_evaluacion: "PENDIENTE"
 ---
 # Inventario del proyecto
@@ -38,8 +39,8 @@ metadata:
 
 ## Detalle
 
-El contrato completo de salidas, segmentacion y campos esta en `16_SOURCES/SKILLS/01.SKILLS/09.SKILL.RADAR.txt`.
-La implementacion y las corridas de este repositorio estan en `18_TOOLS/A_Tools/Radar/`.
+El contrato completo de salidas, segmentacion y campos esta en `16_SOURCES/SKILLS/01.SKILLS/09.SKILL.RADAR.txt` (solo en SkillsMachine).
+El programa que lo genera y sus corridas, en `18_TOOLS/A_Tools/Radar/` (solo en SkillsMachine). En otro proyecto hay que llevar uno, o armar el inventario a mano y decirlo.
 
 ## Nota para Pablo
 

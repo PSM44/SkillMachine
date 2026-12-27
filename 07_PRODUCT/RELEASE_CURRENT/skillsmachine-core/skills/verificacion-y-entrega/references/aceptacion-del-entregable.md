@@ -26,3 +26,12 @@ ambiente limpio, uso por una persona y auditoria externa. La aceptacion humana e
 Un paquete entregado en otra carpeta no es un cambio aplicado en el proyecto. Decir cual de los dos es.
 
 **Salida**: una tabla con cada afirmacion, su evidencia, su hash y PASA, FALLA o NO PROBADO.
+
+## Cuando se puede llamar beta
+
+Resumen de `16_SOURCES/GRC/01.CONTROLS/CONTROL.BETA_FUNCTIONALITY_GATE.txt` (solo en SkillsMachine),
+tomado el 2026-12-27.
+
+Es beta si otra persona sabe donde empezar, ejecuta un flujo real y obtiene un resultado que le sirve,
+lo puede repetir, y se muestra en cinco minutos. Todo eso sin leer el repositorio ni pedir
+explicaciones. Informes, planes y documentos internos no son beta: son trabajo interno.

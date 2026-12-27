@@ -7,6 +7,7 @@ metadata:
   estado: VIGENTE
   dueno: Pablo San Martin
   fuentes: "16_SOURCES/SKILLS/01.SKILLS/27.SKILL.MODEL_ROUTING_POLICY.txt; 16_SOURCES/SKILLS/01.SKILLS/04.SKILL.COST_CONTROL.txt; 16_SOURCES/SKILLS/01.SKILLS/SKILL.LOCAL_MODEL_CAPABILITY_TESTING.txt; 16_SOURCES/SKILLS/01.SKILLS/SKILL.AI_AGENT_TOOL_GOVERNANCE.txt"
+  alcance_fuentes: "solo en SkillsMachine"
   ultima_evaluacion: "PENDIENTE"
 ---
 # Seleccion de modelo y de herramienta
@@ -42,9 +43,8 @@ metadata:
 
 ## Detalle
 
-La matriz practica de modelos y modos esta en `16_SOURCES/SKILLS/01.SKILLS/27.SKILL.MODEL_ROUTING_POLICY.txt`.
-Los presupuestos, la estimacion previa y el corte duro, en `16_SOURCES/SKILLS/01.SKILLS/04.SKILL.COST_CONTROL.txt`, que es el dueno del corte.
-Las pruebas de un modelo local, en `16_SOURCES/SKILLS/01.SKILLS/SKILL.LOCAL_MODEL_CAPABILITY_TESTING.txt`.
+La matriz practica de modelos y modos esta en `16_SOURCES/SKILLS/01.SKILLS/27.SKILL.MODEL_ROUTING_POLICY.txt` (solo en SkillsMachine).
+Los presupuestos, la estimacion previa y el corte duro, en `16_SOURCES/SKILLS/01.SKILLS/04.SKILL.COST_CONTROL.txt` (solo en SkillsMachine), que es el dueno del corte.
 
 ## Nota para Pablo
 

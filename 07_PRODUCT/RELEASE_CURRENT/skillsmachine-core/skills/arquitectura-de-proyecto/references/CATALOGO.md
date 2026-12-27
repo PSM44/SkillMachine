@@ -3,7 +3,7 @@
 - aprobado: 2026.12.27.01.20
 - skill: arquitectura-de-proyecto
 - fuente: 20261222_PROJECT_FOLDER_STARTER.KIT, mas las reglas de
-  `16_SOURCES/SKILLS/01.SKILLS/SKILL.PROJECT_INFORMATION_ARCHITECTURE.txt`
+  `16_SOURCES/SKILLS/01.SKILLS/SKILL.PROJECT_INFORMATION_ARCHITECTURE.txt` (solo en SkillsMachine)
 
 Este catalogo dice que carpetas y archivos puede tener un proyecto, que va en cada uno y, sobre
 todo, que NO va. Esa ultima parte es la que evita el error mas comun: contenido correcto en el

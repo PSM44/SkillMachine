@@ -7,6 +7,7 @@ metadata:
   estado: VIGENTE
   dueno: Pablo San Martin
   fuentes: "02_IDEAS/SKILLS_PROPOSED/SKILL_GRC.CANDIDATES.ACTIVE.txt; 08_DOCUMENTATION/00_MAP_OF_CONTENT/SESSION.LEARNING.REVIEW.ACTIVE.txt; 18_TOOLS/A_Tools/DocumentConsistencyAudit/"
+  alcance_fuentes: "solo en SkillsMachine"
   ultima_evaluacion: "PENDIENTE"
 ---
 # Mejora de skills y controles
@@ -42,9 +43,9 @@ metadata:
 ## Detalle
 
 Las 45 propuestas incorporadas o descartadas, sin medir, estan en `PROPUESTAS.md`.
-El registro de candidatos vive en `02_IDEAS/SKILLS_PROPOSED/SKILL_GRC.CANDIDATES.ACTIVE.txt`, que es de solo agregar.
-La revision de aprendizaje de cada sesion, en `08_DOCUMENTATION/00_MAP_OF_CONTENT/SESSION.LEARNING.REVIEW.ACTIVE.txt`.
-La cadencia de auditoria, en `18_TOOLS/A_Tools/DocumentConsistencyAudit/`, que ya la tiene definida en las sesiones 5, 10 y 15.
+El registro de candidatos vive en `02_IDEAS/SKILLS_PROPOSED/SKILL_GRC.CANDIDATES.ACTIVE.txt` (solo en SkillsMachine), que es de solo agregar.
+La revision de aprendizaje de cada sesion, en `08_DOCUMENTATION/00_MAP_OF_CONTENT/SESSION.LEARNING.REVIEW.ACTIVE.txt` (solo en SkillsMachine).
+La cadencia de auditoria, en `18_TOOLS/A_Tools/DocumentConsistencyAudit/` (solo en SkillsMachine), que ya la tiene definida en las sesiones 5, 10 y 15.
 
 ## Nota para Pablo
 
