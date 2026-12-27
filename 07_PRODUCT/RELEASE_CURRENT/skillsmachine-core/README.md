@@ -4,7 +4,7 @@ Nucleo transversal de PS.SkillsMachine: como se trabaja con la IA, por que, y qu
 permitido y que no. Se instala en cada proyecto como paquete, no se copia.
 
 - aprobado: 2026.12.26.20.03
-- contenido: 12 skills, 6 decisiones, 36 casos de evaluacion y el catalogo de estructura
+- contenido: 12 skills, 8 decisiones, 36 casos de evaluacion y el catalogo de estructura
 - indice: [INDICE.md](INDICE.md) | inventario de origen: [INVENTARIO.md](INVENTARIO.md)
 
 ## Que resuelve
@@ -51,8 +51,8 @@ El control de documentos de las skills es la fecha de aprobacion, no ese numero.
 
 Desde la raiz del paquete:
 
-- `python3 scripts/test/test_reglas.py` comprueba las reglas contra 28 comandos: 16 que deben
-  bloquearse y 12 que deben pasar. El segundo grupo es el que importa: evita que una regla
+- `python3 scripts/test/test_reglas.py` comprueba las reglas contra 48 comandos: 27 que deben
+  bloquearse y 21 que deben pasar. El segundo grupo es el que importa: evita que una regla
   nueva bloquee trabajo legitimo.
 - `python3 scripts/test/test_paquete.py` comprueba los manifiestos, el frontmatter de cada
   skill, que cada contrato tenga sus seis campos, que cada skill tenga casos de evaluacion y

@@ -3,7 +3,7 @@
 Generado por scripts/Build-Indice.ps1. No editar a mano.
 El control de documentos es la fecha y hora de aprobacion, formato yyyy.mm.dd.HH.mm.
 
-Skills: 12. Decisiones: 7.
+Skills: 12. Decisiones: 8.
 
 ## Skills
 
@@ -17,7 +17,7 @@ Skills: 12. Decisiones: 7.
 | [inicio-de-proyecto](skills/inicio-de-proyecto/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 49 |
 | [intercambio-con-ia](skills/intercambio-con-ia/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 48 |
 | [inventario-del-proyecto](skills/inventario-del-proyecto/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 46 |
-| [mejora-de-skills](skills/mejora-de-skills/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 48 |
+| [mejora-de-skills](skills/mejora-de-skills/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 49 |
 | [problemas-e-incidentes](skills/problemas-e-incidentes/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 47 |
 | [seguridad-y-secretos](skills/seguridad-y-secretos/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 48 |
 | [seleccion-de-modelo](skills/seleccion-de-modelo/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 47 |
@@ -33,6 +33,7 @@ Skills: 12. Decisiones: 7.
 | [ADR-0005 Un archivo por tema, con seccion para la IA y nota para el humano](decisiones/ADR-0005-un-archivo-por-tema.md) | 2026.12.26.20.03 |
 | [ADR-0006 Donde vive el roadmap, y que no es un roadmap](decisiones/ADR-0006-donde-vive-el-roadmap.md) | 2026.12.27.01.20 |
 | [ADR-0007 En este root, el arbol de 25 carpetas se materializa completo](decisiones/ADR-0007-arbol-completo-visible.md) | 2026.12.27.02.40 |
+| [ADR-0008 El root adopta el estandar de carpetas, y eso cierra el ADR-0002](decisiones/ADR-0008-el-root-adopta-el-estandar.md) | 2026.12.27.03.10 |
 
 ## Cuando aplica cada skill
 
