@@ -44,7 +44,7 @@ for f in sorted(filas, key=lambda x: x["nombre"]):
 o.append("")
 
 (RAIZ/"INDICE.md").write_text("\n".join(o)+"\n", encoding="utf-8")
-print("\n"*6 + "=== BLOQUE FINAL ===")
+print("\n"*5 + "=== BLOQUE FINAL ===")
 print("estado: OK")
 print(f"skills: {len(filas)}")
 print(f"decisiones: {len(decisiones)}")

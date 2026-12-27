@@ -104,7 +104,12 @@ Avance: 44 incorporadas, 1 descartada, 0 pendientes.
 
 Se incorporo la version coherente con el canon vigente. La otra queda anotada aca.
 
-1. **Lineas en blanco del bloque final (A-004, B-022).** La propuesta externa pide seis; el canon de este repositorio pide cinco en `CONTROL.SCRIPT_OUTPUT_AI_TAIL.txt`, en `SKILL.SCRIPT_OUTPUT_AI_TAIL_CONTRACT.txt` y en `SKILL.POWERSHELL.INTERACTIVE_SAFETY.txt`, y la funcion `New-AiTail` imprime cinco con una prueba (J2) que exige exactamente cinco. Resuelto a favor del canon: la skill `ejecucion-de-scripts` dice cinco, y asi el paquete describe lo que el repositorio hace de verdad. Estado: CERRADO en cinco, sin cambiar nada del canon. Si Pablo prefiere seis, el cambio son los tres textos, la funcion, su prueba y el BUILD que recompila el prompt de Session Continue, y lo autoriza el.
+1. **Lineas en blanco del bloque final (A-004, B-022).** Las propuestas no piden seis: piden elegir un numero y retirar el otro, y dejan la eleccion al humano. Hace falta elegir porque el repositorio se contradice consigo mismo:
+   - `16_SOURCES/GRC/01.CONTROLS/CONTROL.SCRIPT_OUTPUT_AI_TAIL.txt` pide seis en las lineas 26 y 55, y cinco en la 170.
+   - `16_SOURCES/SKILLS/01.SKILLS/SKILL.SCRIPT_OUTPUT_AI_TAIL_CONTRACT.txt` pide seis en las lineas 24, 84 y 96, y cinco en la 170.
+   - `SKILL.POWERSHELL.INTERACTIVE_SAFETY.txt` pide cinco, sin contradecirse.
+   - La funcion `New-AiTail` imprime cinco y su prueba J2 exige exactamente cinco.
+   Estado: CERRADO para el paquete, ABIERTO para el repositorio. El paquete dice cinco, que es lo unico que hoy pasa la prueba J2, y sus tres scripts se corrigieron para imprimir cinco. Siguen diciendo seis las cinco lineas de canon citadas arriba. Pasar todo a seis exige cambiar esas cinco lineas, la funcion, la prueba J2 y el BUILD que recompila el prompt de Session Continue; pasar todo a cinco exige solo cambiar esas cinco lineas. Lo autoriza Pablo.
 2. **Estado "deseado" dentro del roadmap (B-025).** Choca con el ADR-0006: lo no comprometido vive en `02_IDEAS`. Entra la separacion entre producto y trabajo, sin ese estado.
 3. **Roadmap de 18 secciones y 4 diagramas (C-302, punto 004) contra B-025.** Un roadmap puede cumplir las 18 secciones y no decir que hace el producto, que es la confusion que el ADR-0006 quiere evitar. Entra B-025 y se descarta la otra.
 4. **Dos intentos o tres (B-009, C-302, C-303).** Conviven: a la segunda falla equivalente se cambia de estrategia, y a la tercera se escala, como ya decia `problemas-e-incidentes`.

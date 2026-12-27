@@ -112,7 +112,7 @@ if casos.exists():
     for s in skills:
         chk(f"## {s.parent.name}" in c, f"evals: sin casos para {s.parent.name}")
 
-print("\n"*6 + "=== BLOQUE FINAL ===")
+print("\n"*5 + "=== BLOQUE FINAL ===")
 print(f"estado: {'OK' if not fallas else 'FALLA'}")
 print(f"skills: {len(skills)}")
 print(f"fallas: {len(fallas)}")
