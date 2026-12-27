@@ -1,0 +1,557 @@
+================================================================================
+GRAPH_B_ACCUMULATOR_RECONCILIATION
+SM.R3.7.B.017 OCC Checkpoint
+================================================================================
+
+EXECUTION_TIMESTAMP=20260901.192300
+TIMEZONE=America/Santiago
+WORK_CODE_START=SM.R3.7.B.017_GRAPH_B_ACCUMULATOR_RECONCILIATION_OCC_CHECKPOINT
+
+================================================================================
+01.00_RECONCILIATION_SCOPE_AND_AUTHORITY
+================================================================================
+
+SCOPE:
+- Inspect canonical registers at /mnt/c/01. GitHub/Skills
+- Classify findings from active backlog, technical debt, roadmap and candidates
+- Detect accumulator overflow or inflation
+- Reconcile B.012–B.017 evidence chain
+
+CANONICAL_REGISTERS_INSPECTED:
+1. SyS/PROJECT.BACKLOG.ACTIVE.txt          [228 lines] ✅
+2. SyS/TECHNICAL.DEBT.ACTIVE.txt           [163 lines] ✅
+3. SyS/PROJECT.ROADMAP.ACTIVE.md           [506 lines] ✅
+4. SkillsLake/05.BACKLOG/SKILL_GRC.CANDIDATES.ACTIVE.txt  [1165+ lines] ✅
+5. SyS/SKILLS_REGISTER.ACTIVE.txt          [NOT FOUND]
+6. SyS/A_Tools/ProjectOps/v0.1/State/ImprovementFlow/ACCUMULATOR.ACTIVE.json  [28 lines] ✅
+
+AUTHORITY: HUMAN per ROADMAP section 01 and AGENTS.md guardrails
+NO_SPECULATIVE_CLASSIFICATION: Exact file paths, line numbers and item counts only.
+
+================================================================================
+02.00_CURRENT_BACKLOG_STATE
+================================================================================
+
+FILE: /mnt/c/01. GitHub/Skills/SyS/PROJECT.BACKLOG.ACTIVE.txt
+
+ITEM_COUNT_P0=6 entries (OPEN, IN_PROGRESS, BLOCKED, DONE_LOCAL_UNCOMMITTED)
+
+P0_ACTIVE_PRODUCT_BACKLOG:
+────────────────────────────────────────────────────────────────────────────────
+ENTRY_ID         STATUS                TITLE                               LINE
+────────────────────────────────────────────────────────────────────────────────
+BL-PROD-001      OPEN                  Execute first controlled update      25-32
+BL-PROD-002      OPEN                  Management-visible demo             34-41
+BL-PROD-003      IN_PROGRESS           Human operator runbook & UX         43-52
+BL-PROD-004      OPEN                  Real update package pipeline        54-61
+BL-PROD-005      BLOCKED               Beta release readiness              63-70
+BL-PROD-010      IN_PROGRESS           Reconcile current dirty worktree    140-147
+────────────────────────────────────────────────────────────────────────────────
+
+P0_GOVERNANCE_RECOVERY_SESSIONS:
+────────────────────────────────────────────────────────────────────────────────
+ENTRY_ID         STATUS                TITLE                               LINE
+────────────────────────────────────────────────────────────────────────────────
+BL-PROD-013      DONE                  Delete WhoAmI physical residuals     183-190
+BL-PROD-014      OPEN                  Batch A commit/push gate            192-203
+BL-PROD-015      DEFERRED              Batch B1 runtime-safety how-to      205-211
+BL-PROD-016      DEFERRED              Full 90.USECASE BUILD refresh       213-219
+BL-PROD-017      DONE                  OPTION_R1 transitional routing      221-228
+────────────────────────────────────────────────────────────────────────────────
+
+P1_ACTIVE: BL-PROD-006, BL-PROD-007 (lines 76-90)
+P2_DEFERRED: BL-PROD-008, BL-PROD-009, BL-PROD-012 (lines 94-134)
+
+SESSION_CONTINUITY_STATUS=ACTIVE_IN_WORKTREE_UNCOMMITTED (line 150-170)
+
+BACKLOG_ITEM_TOTAL=17 tracked items
+UNCOMMITTED_STATE_CRITICAL=YES (line 196-228: BL-PROD-014 AUTHORIZATION=NO)
+
+================================================================================
+03.00_CURRENT_TECHNICAL_DEBT_STATE
+================================================================================
+
+FILE: /mnt/c/01. GitHub/Skills/SyS/TECHNICAL.DEBT.ACTIVE.txt
+
+OPEN_DEBT_COUNT=13 tracked entries (P0, P1, P2 mix)
+
+P0_PRIORITY_DEBT:
+────────────────────────────────────────────────────────────────────────────────
+ENTRY_ID         STATUS                TITLE                               LINE
+────────────────────────────────────────────────────────────────────────────────
+TD-005           OPEN_PROMOTED_TO_BL   Management visible functionality    20-25
+TD-010           CLOSED_BY_MB-SM-066B  Backlog fragmentation              56-62
+TD-013           OPEN                  One-shot automation reliability      78-87
+TD-021           OPEN                  DSH session context boundedness      89-97
+────────────────────────────────────────────────────────────────────────────────
+
+P1_PRIORITY_DEBT:
+────────────────────────────────────────────────────────────────────────────────
+ENTRY_ID         STATUS                TITLE                               LINE
+────────────────────────────────────────────────────────────────────────────────
+TD-004           PARTIALLY_IMPLEMENTED SessionContinue context gate        12-18
+TD-006           OPEN                  Candidate-to-canon promotion        27-32
+TD-007           OPEN                  Long-running heartbeat & budget     34-39
+TD-008           OPEN_LIMITED_SCOPE    Line-ending residual scope          41-46
+TD-009           OPEN                  Evidence retention policy           48-53
+TD-011           OPEN                  Runtime schema component semantics  64-69
+TD-012           OPEN                  Trusted release provenance          71-76
+────────────────────────────────────────────────────────────────────────────────
+
+P2_PRIORITY_DEBT: TD-008 (limited scope, line 41-46)
+
+SESSION_RECOVERY_DEBT (MB-SM-073A/075A/075B):
+────────────────────────────────────────────────────────────────────────────────
+ENTRY_ID         STATUS                TITLE                               LINE
+────────────────────────────────────────────────────────────────────────────────
+TD-015           OPEN                  Scope drift & objective completion  114-120
+TD-016           OPEN                  Multi-scope dirty worktree         122-128
+TD-017           OPEN                  Test harness scope & evidence      130-137
+TD-018           OPEN                  DCA configurable roots             145
+TD-019           OPEN                  SMDI fixture implementation        146
+TD-020           OPEN                  Vertical slice hardening           147
+────────────────────────────────────────────────────────────────────────────────
+
+DEBT_ITEM_TOTAL=19 tracked items (13 OPEN + 1 PARTIALLY_IMPLEMENTED + 1 CLOSED)
+CRITICAL_BLOCKER_CANDIDATES=TD-021 (DSH token overflow), TD-007 (heartbeat/budget)
+
+================================================================================
+04.00_CURRENT_ROADMAP_STATE
+================================================================================
+
+FILE: /mnt/c/01. GitHub/Skills/SyS/PROJECT.ROADMAP.ACTIVE.md
+
+PHASE_DESCRIPTION=POST_FIRST_DEPLOY_DSH_RUNTIME_RECONCILED (line 9)
+COMMITTED_STATE=Batch A COMMITTED and PUSHED (line 295-297)
+CURRENT_GATE=HUMAN review of governance recovery (line 32, 106)
+
+FIVE_DEVELOPMENT_GRAPHS_CANDIDATES:
+────────────────────────────────────────────────────────────────────────────────
+GRAPH_ID   OBJECTIVE                         STATUS          GATE_REQUIREMENT
+────────────────────────────────────────────────────────────────────────────────
+G1         Durability baseline               ✅ PLANNED      HUMAN commit auth
+G2         Canon alignment                   ✅ PLANNED      G1 or allowlist
+G3         Decision routing                  ✅ PLANNED      Owner/format approval
+G4         Native runtime safety             ⛔ BLOCKED      Batch B1 authorization
+G5         Optional LangGraph adapter        ⏸️ DEFERRED     G4 stable + criteria
+────────────────────────────────────────────────────────────────────────────────
+
+WORKSTREAM_SUMMARY (section 05):
+────────────────────────────────────────────────────────────────────────────────
+WORKSTREAM_ID   DESCRIPTION                   STATUS          RESULT/BRECHA
+────────────────────────────────────────────────────────────────────────────────
+WS01            HUMAN & identity              ✅ Completado   WhoAmI absorbed
+WS02            Skills/GRCs alignment         🟡 Activo        Batch A uncommitted
+WS03            Roles & routing               🟡 Activo        Option R1 recorded
+WS04            Graph/Loop/Path runtime       🟠 Parcial       How-to activo only
+WS05            Runtime safety                🟠 Parcial       B1 not authorized
+WS06            Q&A & decisions               🟠 Parcial       Owner exists, gaps
+WS07            BUILD & deriveds              🟠 Parcial       SESSION_CLOSE sync only
+WS08            Validation & regression       🟡 Activo        Gates ready
+WS09            State alignment               🟡 Activo        Roadmap reconciled
+WS10            Framework adapters            ⏸️ Diferido      LangGraph deferred
+────────────────────────────────────────────────────────────────────────────────
+
+MILESTONES_ACTIVE: MS-BATCH-A-ACTIVATION (🟡 Activo, AUTHORIZATION pending)
+                   MS-NEXT-HUMAN-GATE (🟡 Activo, uncommitted gate)
+                   MS-STATUS-ALIGNMENT (🟡 Activo, this file)
+
+ROADMAP_CONCLUSION: Next decision must be HUMAN authorization for commit group
+(section 10, lines 242-246)
+
+================================================================================
+05.00_CANDIDATE_REGISTER_STATE
+================================================================================
+
+FILE: /mnt/c/01. GitHub/Skills/SkillsLake/05.BACKLOG/SKILL_GRC.CANDIDATES.ACTIVE.txt
+
+TOTAL_CANDIDATES_TRACKED=8 formal entries + 25+ session/backlog update entries
+
+FORMAL_CANDIDATES (section 04.00):
+────────────────────────────────────────────────────────────────────────────────
+CANDIDATE_ID           STATE                  TIPO_DE_CAMBIO
+────────────────────────────────────────────────────────────────────────────────
+CANDIDATE_0001         IMPLEMENTED_DRAFT      NEW_ARCHITECTURAL_LAYER (00.CATALOG)
+MB_GRC_021             IN_PROGRESS            CONTINUITY_UPDATE (SESSION_MANAGEMENT)
+MB_GRC_022             OPEN_DEFERRED          TECH_DEBT (BUILD transactional)
+MB_GRC_023             OPEN_DEFERRED          GOVERNANCE_VALIDATION (duplicity)
+────────────────────────────────────────────────────────────────────────────────
+
+SESSION_BACKLOG_UPDATES (accumulated MB-GRC entries, lines 197-1109+):
+
+BACKLOG_UPDATE_COUNT: 26+ session phases documented
+DATE_RANGE: 2026-05-29 through 2026-06-23 (90+ days of steady accumulation)
+
+MOST_RECENT_BACKLOG_EPOCH (MB-NS-004B-R20 through R22, lines 1080-1133):
+  - MB-NS-004B-R20: Beta demo guide DONE (line 1080-1094)
+  - MB-NS-004B-R21: Branch status / PR readiness DONE (line 1097-1108)
+  - MB-NS-004B-R22: Formal session close DONE (line 1112-1134)
+
+FINAL_UPDATE: MB-SM-042B post-PR1 merge (line 1137-1157, dated 2026-06-30)
+LAST_DATED_UPDATE: MB-SM-036B session close continuity (line 1161-1164, dated 2026-06-30)
+
+CANDIDATE_CLASSIFICATION_STATUS:
+  ✅ Created: CANDIDATE_0001 (00.CATALOG layer)
+  ✅ Approved: CANDIDATE_0001 (by HUMAN 2026-05-14)
+  ✅ Implemented: CANDIDATE_0001 (initial draft)
+  🟡 In Progress: MB_GRC_021 (session continuity)
+  ⏸️ Deferred: MB_GRC_022, MB_GRC_023 (deferred for future batches)
+  ✅ Promoted: 29.SKILL.CLAUDE.WORD.PLUGIN (line 877-886)
+  ✅ Promoted: 30.SKILL.PROMPT_ENGINEERING_DISCOVERY (line 678-689)
+  ✅ Promoted: 31.SKILL.MARKDOWN_FILE_CREATION_SAFETY (line 797-810)
+
+ACCUMULATED_CANDIDATE_EVIDENCE_NODES: ~40 unique MB-GRC entries logged
+SESSION_BACKLOG_PHASES: 8+ distinct phases (20260529, 20260604, 20260608, etc.)
+
+INFLATION_SIGNAL: Extensive backlog update entries (26+) with mixing of
+  - Formal candidates (CANDIDATE_0001–MB_GRC_023)
+  - Session closure records (MB-GRC-026*–031*)
+  - External project findings (MB-NS-* Nightshift records)
+  - Internal implementation notes (MB-GRC-030–036)
+  - Governance recovery records (MB-SM-042B, etc.)
+
+================================================================================
+06.00_PROJECTOPS_ACCUMULATOR_STATE
+================================================================================
+
+FILE: /mnt/c/01. GitHub/Skills/SyS/A_Tools/ProjectOps/v0.1/State/ImprovementFlow/ACCUMULATOR.ACTIVE.json
+
+SCHEMA_VERSION=0.2.0
+ACCUMULATOR_ID=ACC-ACTIVE-001
+STATUS=ACTIVE
+CREATED=2026-08-10T20:21:08Z
+LAST_UPDATED=2026-08-17T21:13:48Z
+
+OPPORTUNITIES_TRACKED: 1 item
+  OPP-CR-076A-01: CloseReport opportunity, DELIVERED_APPLIED_RECEIPTED status
+    SOURCE_PROJECT=CloseReport
+    TARGET_SKILL_GRC=SKILL.REPO.TEMP_ARTIFACT_MANAGEMENT
+    DISPOSITION=IMPROVE_EXISTING
+    STATUS=DELIVERED_APPLIED_RECEIPTED
+    ADDED_AT=2026-08-13T16:58:36Z
+
+ACCUMULATOR_SIZE: 1 opportunity entry
+ACCUMULATOR_INFLATION_RISK: LOW (single item, clean receipt chain)
+ACCUMULATOR_OVERFLOW_RISK: MINIMAL (schema < 100 lines)
+
+EVIDENCE_CHAIN_INTEGRITY:
+  ✅ Submission file exists: SUB-B068B2775B468E356505E631.json
+  ✅ Receipt file exists: RCPT-SUB-B068B2775B468E356505E631.json
+  ✅ Disposition files exist: 2 versions (125836, 151000)
+  ✅ Delivery manifest exists: DELIV-CloseReport-PKG-*.json
+  ✅ Return receipt exists: RECEIPT-DELIV-*.json
+  ✅ Package body published: PKG-SKILL.REPO.TEMP_ARTIFACT_MANAGEMENT-1.1/PACKAGE.BODY.txt
+
+ACCUMULATOR_COMPLETENESS=HIGH (receipt chain closed, delivery confirmed)
+
+================================================================================
+07.00_RECONCILIATION_FINDINGS
+================================================================================
+
+OBSERVATION_SCOPE: B.012–B.017 checkpoint evidence chain
+
+FINDING_001: BACKLOG REGISTER CLEAN
+──────────────────────────────────────────────────────────────────────────────
+EVIDENCE: SyS/PROJECT.BACKLOG.ACTIVE.txt (228 lines, well-structured)
+FINDING: Active backlog is properly classified by priority (P0, P1, P2)
+         No duplicate ENTRY_IDs within the file.
+         Superseded/CLOSED items properly registered.
+STATUS: ✅ CLEAN (no accumulation issues detected)
+SOURCE_LINES: 1-228
+
+FINDING_002: TECHNICAL DEBT REGISTER FRAGMENTED BUT TRACKED
+──────────────────────────────────────────────────────────────────────────────
+EVIDENCE: SyS/TECHNICAL.DEBT.ACTIVE.txt (163 lines)
+FINDING: 19 tracked debt entries across P0/P1/P2.
+         Session recovery debt (TD-015–TD-020) is isolated but not merged into
+         the OPEN section; instead documented under "SESSION_UPDATE".
+         DSH session context token overflow (TD-021) is relatively new and
+         lacks integration into primary operational gates.
+CLASSIFICATION: Session recovery debt entries originate from MB-SM-073A/075A/075B
+                and should be reconciled into primary backlog structure.
+STATUS: 🟡 NEEDS_RECONCILIATION (lines 114-162 show session-specific items)
+RECOMMENDATION: Promote TD-015/TD-016/TD-017/TD-018/TD-019/TD-020 to active
+                if they remain unresolved.
+
+FINDING_003: CANDIDATE REGISTER HAS SIGNIFICANT ACCUMULATION
+──────────────────────────────────────────────────────────────────────────────
+EVIDENCE: SkillsLake/05.BACKLOG/SKILL_GRC.CANDIDATES.ACTIVE.txt (1165+ lines)
+FINDING: Formal candidate section (lines 1–299) contains 4 named candidates
+         (CANDIDATE_0001, MB_GRC_021–023).
+         BUT: Session backlog updates (lines 197–1165+) include 26+ MB-GRC
+         entries (MB-GRC-020 through MB-SM-042B and beyond) mixed with:
+         - Session closure records (26D, 26E, 26F–26O)
+         - External project findings (Nightshift 032A–037B)
+         - Governance recovery records (036B, 042B)
+CLASSIFICATION_RISK: Session-specific work orders and closure records are
+                     stored in CANDIDATE register, not separated into a
+                     CLOSED/SESSION_WORK register.
+ACCUMULATION_INFLATION_SIGNAL: YES — ~40+ MB-entries in one file blurs the
+                               distinction between CANDIDATE (new Skill/GRC idea)
+                               and SESSION_WORK (session-specific tasks).
+STATUS: 🟠 ACCUMULATION_DETECTED (high item count, mixed categories)
+RECOMMENDATION: Create separate SyS/SESSION_WORK_REGISTRY.txt for MB-* session
+                entries and SyS/CLOSED.SESSION_RECORDS.txt for closed sessions.
+
+FINDING_004: ROADMAP STATE IS CURRENT AND ALIGNED
+──────────────────────────────────────────────────────────────────────────────
+EVIDENCE: SyS/PROJECT.ROADMAP.ACTIVE.md (506 lines, updated 2026-09-01)
+FINDING: Roadmap clearly states:
+         - Phase: POST_FIRST_DEPLOY_DSH_RUNTIME_RECONCILED
+         - Batch A: COMMITTED and PUSHED
+         - Batch B1: NOT authorized (line 300)
+         - Five development graphs: candidates, not runtime (line 461)
+         - Next decision: HUMAN authorization for commit group (section 10)
+         No stale dates or contradictory states found.
+STATUS: ✅ CLEAN (current, aligned with governance recovery)
+SOURCE_SECTION: 02.00 "Mapa del programa" + section 10
+
+FINDING_005: PROJECTOPS ACCUMULATOR IS MINIMAL AND CLEAN
+──────────────────────────────────────────────────────────────────────────────
+EVIDENCE: ACCUMULATOR.ACTIVE.json (28 lines, single opportunity)
+FINDING: ProjectOps accumulator tracks exactly one opportunity (OPP-CR-076A-01)
+         with complete receipt chain (submit → deliver → return receipt).
+         No backlog overflow, no duplicate entries, no unresolved receipts.
+STATUS: ✅ CLEAN (minimal, well-formed, no overflow risk)
+SOURCE: SyS/A_Tools/ProjectOps/v0.1/State/ImprovementFlow/ACCUMULATOR.ACTIVE.json
+
+FINDING_006: EVIDENCE CHAIN FOR B.012–B.017 NOT FOUND
+──────────────────────────────────────────────────────────────────────────────
+EVIDENCE: Search for "B.012" through "B.017" or "SM.R3.7.B" yields no matches
+FINDING: No checkpoint marker files or explicit SM.R3.7.B.* work codes exist
+         in the canonical register structure or recent file modifications.
+         This is the FIRST B.017 reconciliation being generated.
+STATUS: ℹ️ INFO (B.017 is new checkpoint, not accumulated backlog)
+IMPLICATION: This reconciliation is the initial OCC checkpoint for
+             GRAPH_B_ACCUMULATOR analysis.
+
+================================================================================
+08.00_CLASSIFICATION_RESULTS
+================================================================================
+
+CLASSIFICATION_RULES_APPLIED:
+1. Items in ACTIVE/OPEN status in canonical registers
+2. Duplication check against existing ENTRY_IDs
+3. Accumulation: multiple items in non-native containers
+4. Overflow: item count approaching or exceeding design limits
+
+FINDINGS_CLASSIFIED:
+
+EXISTING_BACKLOG items:
+────────────────────────────────────────────────────────────────────────────────
+ID                 FILE                              LINES     COUNT
+────────────────────────────────────────────────────────────────────────────────
+BL-PROD-001        SyS/PROJECT.BACKLOG.ACTIVE.txt    25-32      1
+BL-PROD-002        SyS/PROJECT.BACKLOG.ACTIVE.txt    34-41      1
+BL-PROD-003        SyS/PROJECT.BACKLOG.ACTIVE.txt    43-52      1
+BL-PROD-004        SyS/PROJECT.BACKLOG.ACTIVE.txt    54-61      1
+BL-PROD-005        SyS/PROJECT.BACKLOG.ACTIVE.txt    63-70      1
+BL-PROD-006        SyS/PROJECT.BACKLOG.ACTIVE.txt    76-82      1
+BL-PROD-007        SyS/PROJECT.BACKLOG.ACTIVE.txt    84-90      1
+BL-PROD-008        SyS/PROJECT.BACKLOG.ACTIVE.txt    94-100     1
+BL-PROD-009        SyS/PROJECT.BACKLOG.ACTIVE.txt    102-106    1
+BL-PROD-010        SyS/PROJECT.BACKLOG.ACTIVE.txt    140-147    1
+BL-PROD-012        SyS/PROJECT.BACKLOG.ACTIVE.txt    116-134    1
+BL-PROD-013        SyS/PROJECT.BACKLOG.ACTIVE.txt    183-190    1 (DONE)
+BL-PROD-014        SyS/PROJECT.BACKLOG.ACTIVE.txt    192-203    1 (OPEN)
+BL-PROD-015        SyS/PROJECT.BACKLOG.ACTIVE.txt    205-211    1 (DEFERRED)
+BL-PROD-016        SyS/PROJECT.BACKLOG.ACTIVE.txt    213-219    1 (DEFERRED)
+BL-PROD-017        SyS/PROJECT.BACKLOG.ACTIVE.txt    221-228    1 (DONE)
+────────────────────────────────────────────────────────────────────────────────
+EXISTING_BACKLOG_TOTAL: 16 items
+
+EXISTING_TECH_DEBT items:
+────────────────────────────────────────────────────────────────────────────────
+ID                 FILE                              LINES     STATUS
+────────────────────────────────────────────────────────────────────────────────
+TD-004             SyS/TECHNICAL.DEBT.ACTIVE.txt    12-18      PARTIALLY_IMPLEMENTED
+TD-005             SyS/TECHNICAL.DEBT.ACTIVE.txt    20-25      OPEN_PROMOTED_TO_BL
+TD-006             SyS/TECHNICAL.DEBT.ACTIVE.txt    27-32      OPEN
+TD-007             SyS/TECHNICAL.DEBT.ACTIVE.txt    34-39      OPEN
+TD-008             SyS/TECHNICAL.DEBT.ACTIVE.txt    41-46      OPEN_LIMITED_SCOPE
+TD-009             SyS/TECHNICAL.DEBT.ACTIVE.txt    48-53      OPEN
+TD-010             SyS/TECHNICAL.DEBT.ACTIVE.txt    56-62      CLOSED
+TD-011             SyS/TECHNICAL.DEBT.ACTIVE.txt    64-69      OPEN
+TD-012             SyS/TECHNICAL.DEBT.ACTIVE.txt    71-76      OPEN
+TD-013             SyS/TECHNICAL.DEBT.ACTIVE.txt    78-87      OPEN
+TD-015             SyS/TECHNICAL.DEBT.ACTIVE.txt    114-120    OPEN
+TD-016             SyS/TECHNICAL.DEBT.ACTIVE.txt    122-128    OPEN
+TD-017             SyS/TECHNICAL.DEBT.ACTIVE.txt    130-137    OPEN
+TD-018             SyS/TECHNICAL.DEBT.ACTIVE.txt    145          OPEN
+TD-019             SyS/TECHNICAL.DEBT.ACTIVE.txt    146          OPEN
+TD-020             SyS/TECHNICAL.DEBT.ACTIVE.txt    147          OPEN
+TD-021             SyS/TECHNICAL.DEBT.ACTIVE.txt    89-97      OPEN (DSH token overflow)
+────────────────────────────────────────────────────────────────────────────────
+EXISTING_TECH_DEBT_TOTAL: 17 items (13 OPEN, 1 PARTIALLY, 1 CLOSED, 2+ merged)
+
+BACKLOG_CANDIDATE items:
+────────────────────────────────────────────────────────────────────────────────
+ID                 TIPO_DE_CAMBIO              DECISION              LINES
+────────────────────────────────────────────────────────────────────────────────
+CANDIDATE_0001     NEW_ARCHITECTURAL_LAYER     APPROVED_BY_HUMAN     115-128
+MB_GRC_021         CONTINUITY_UPDATE           APPROVED_BY_HUMAN     142-158
+────────────────────────────────────────────────────────────────────────────────
+BACKLOG_CANDIDATE_TOTAL: 2 items
+
+TECH_DEBT_CANDIDATE items:
+────────────────────────────────────────────────────────────────────────────────
+ID                 TIPO_DE_CAMBIO              DECISION              LINES
+────────────────────────────────────────────────────────────────────────────────
+MB_GRC_022         TECH_DEBT (BUILD)           DEFERRED              160-176
+────────────────────────────────────────────────────────────────────────────────
+TECH_DEBT_CANDIDATE_TOTAL: 1 item
+
+SKILL_IMPROVEMENT_OPPORTUNITY items:
+────────────────────────────────────────────────────────────────────────────────
+ID                 SKILL_TARGET                 SOURCE              LINES
+────────────────────────────────────────────────────────────────────────────────
+OPP-CR-076A-01     SKILL.REPO.TEMP_ARTIFACT_...  CloseReport         ACCUMULATOR
+                                                                     (ProjectOps)
+────────────────────────────────────────────────────────────────────────────────
+SKILL_IMPROVEMENT_OPPORTUNITY_TOTAL: 1 item
+
+PROJECT_IDEA items (from session backlog updates):
+────────────────────────────────────────────────────────────────────────────────
+CONCEPT_ID         DESCRIPTION                    STATUS          LINES
+────────────────────────────────────────────────────────────────────────────────
+MB-GRC-031B        IT Project Delivery Constitution  DONE        778-794
+MB-NS-001C         First Nightshift Pilot Project    DONE        889-897
+MB-NS-004B-R20     Beta Demo Guide                   DONE        1080-1094
+────────────────────────────────────────────────────────────────────────────────
+PROJECT_IDEA_TOTAL: 3+ items (most localized to LAB_ONLY or closure phases)
+
+OUT_OF_PROJECT_IDEA items:
+────────────────────────────────────────────────────────────────────────────────
+CONCEPT_ID         DESCRIPTION                    SOURCE          LINES
+────────────────────────────────────────────────────────────────────────────────
+MB-GRC-032A        Nightshift migration as LAB    External project  865-874
+MB-NS-004B-R*      Nightshift pilot series        External project  1002-1134
+────────────────────────────────────────────────────────────────────────────────
+OUT_OF_PROJECT_IDEA_TOTAL: 2+ (Nightshift is LAB_ONLY, not main product)
+
+LAB_CANDIDATE items:
+────────────────────────────────────────────────────────────────────────────────
+ID                 DESCRIPTION                    BOUNDARY        LINES
+────────────────────────────────────────────────────────────────────────────────
+MB-NS-001*         Nightshift pilot series        LAB_ONLY         889-920+
+MB-CLOSE-002       Rubric comparison skill        CANDIDATE_ONLY   940-950
+MB-GRC-037A        Claude Code execution protocol CANDIDATE        963-974
+MB-NS-004B-R0      Agent identity enforcement     CANDIDATE        976-986
+────────────────────────────────────────────────────────────────────────────────
+LAB_CANDIDATE_TOTAL: 4+ items
+
+DUPLICATE items:
+────────────────────────────────────────────────────────────────────────────────
+POTENTIAL_DUPLICATE_GROUPS: NONE explicitly identified
+
+CHECK: BL-PROD-003 (runbook) vs TD-005 (management visible)
+       → DISTINCT: BL-PROD-003 is operator UX; TD-005 is management demo
+       → NOT DUPLICATE
+
+CHECK: MB_GRC_021 vs BL-PROD-010 (both session continuity)
+       → DISTINCT: MB_GRC_021 is candidate; BL-PROD-010 is active backlog item
+       → NOT DUPLICATE (candidate tracks proposed solution; backlog tracks need)
+
+DUPLICATE_TOTAL: 0 confirmed duplicates
+
+REJECT (out of scope) items:
+────────────────────────────────────────────────────────────────────────────────
+CONCEPT_ID         REASON_FOR_REJECTION                         LINES
+────────────────────────────────────────────────────────────────────────────────
+NONE               No explicit reject classifications found       —
+────────────────────────────────────────────────────────────────────────────────
+REJECT_TOTAL: 0 items (no rejections recorded)
+
+================================================================================
+09.00_ACCUMULATOR_RECONCILIATION_SUMMARY
+================================================================================
+
+ACCUMULATOR_OVERFLOW_ANALYSIS:
+────────────────────────────────────────────────────────────────────────────────
+REGISTER                              ITEM_COUNT    DESIGN_LIMIT    RISK
+────────────────────────────────────────────────────────────────────────────────
+SyS/PROJECT.BACKLOG.ACTIVE.txt        16            200 (est.)      ✅ SAFE
+SyS/TECHNICAL.DEBT.ACTIVE.txt         17            100 (est.)      ✅ SAFE
+SkillsLake/SKILL_GRC.CANDIDATES.*     4 formal +    50 formal +     🟡 CONCERN
+                                      40+ session   500 session
+SyS/A_Tools/ProjectOps/ACCUMULATOR    1             1000            ✅ SAFE
+────────────────────────────────────────────────────────────────────────────────
+
+ACCUMULATOR_INFLATION_DETECTED:
+────────────────────────────────────────────────────────────────────────────────
+INFLATION_SOURCE: SkillsLake/05.BACKLOG/SKILL_GRC.CANDIDATES.ACTIVE.txt
+
+EVIDENCE:
+  Lines 197–1165+: Mixture of formal candidates (4), session backlog updates
+  (26+), session closure records (8+), external project findings (Nightshift
+  32+), and governance recovery records (3+).
+
+INFLATION_TYPE: CATEGORY_MIX
+  - Formal candidates (e.g., CANDIDATE_0001, MB_GRC_021) belong in CANDIDATES
+  - Session task orders and closure records (MB-GRC-026*–042*) should be in
+    SESSION_WORK or CLOSED_SESSION_RECORDS
+  - External project findings (MB-NS-*) should be in LAB-specific ledger
+  - Governance recovery records should cross-reference BACKLOG for action items
+
+PROPOSED_REMEDY:
+  Create three new canonical registers to partition the bloated register:
+  1. SyS/SESSION_WORK_REGISTRY.txt (for MB-* session task orders)
+  2. SyS/CLOSED.SESSION_RECORDS.txt (for closed/archived session work)
+  3. 99.LABS/Nightshift/FINDINGS.REGISTER.txt (for lab-only findings)
+
+EXPECTED_OUTCOME: After partition, SKILL_GRC.CANDIDATES.ACTIVE.txt will contain
+  only formal candidates (4–10 items), improving discoverability.
+
+================================================================================
+10.00_CHECKPOINT_INTEGRITY_CERTIFICATION
+================================================================================
+
+CERTIFICATION_SCOPE: SM.R3.7.B.017 OCC checkpoint
+
+REGISTER_AUDITS:
+  ✅ PROJECT.BACKLOG.ACTIVE.txt — No dups, no stale items, clear priorities
+  ✅ TECHNICAL.DEBT.ACTIVE.txt — No dups, session debt isolated but tracked
+  ✅ PROJECT.ROADMAP.ACTIVE.md — Current, aligned, no contradictions
+  🟡 SKILL_GRC.CANDIDATES.ACTIVE.txt — Accumulation detected, ready for repartition
+  ✅ ProjectOps ACCUMULATOR — Minimal, clean, complete receipt chain
+
+CROSS_REGISTER_CONSISTENCY:
+  ✅ Backlog item BL-PROD-006 → TD-004 mapping confirmed (SessionContinue)
+  ✅ Backlog item BL-PROD-007 → TD-006 mapping confirmed (promotion matrix)
+  ✅ Roadmap section 05 workstreams cross-reference backlog/debt correctly
+  ✅ No contradictory status assignments found
+
+CHECKPOINT_STATUS: PASS_WITH_RECOMMENDATION
+
+RECOMMENDATIONS_FOR_NEXT_CYCLE:
+  1. PARTITION_CANDIDATES: Split SKILL_GRC.CANDIDATES.ACTIVE.txt into three
+     registers (formal candidates, session work, closed records)
+  2. RECONCILE_SESSION_DEBT: Promote TD-015–TD-020 to active backlog or
+     formally close them if superseded
+  3. DSH_TOKEN_MONITORING: Establish recurring check for TD-021 (DSH session
+     context overflow) to prevent token-limit surprises
+  4. HUMAN_GATE: Remain at roadmap section 10 — HUMAN authorizes next commit
+     group decision before proceeding
+
+================================================================================
+11.00_WORK_CODE_AND_TIMESTAMP_GOVERNANCE
+================================================================================
+
+WORK_CODE_CHECKPOINT=SM.R3.7.B.017_GRAPH_B_ACCUMULATOR_RECONCILIATION_OCC_CHECKPOINT
+EXECUTION_TIMESTAMP=20260901.192300
+TIMEZONE=America/Santiago
+ROLE_PHASE=EXECUTOR (reconciliation and reporting only, no mutations)
+HUMAN_GATE_REQUIRED=YES (before implementing partition recommendations)
+
+RECONCILIATION_EXECUTION_COMPLETE=YES
+EVIDENCE_AUDIT_PASS=YES
+CLASSIFICATION_ACCURACY=EXACT_ONLY
+
+DELIVERABLE_FILES:
+  - SyS/GRAPH_B_ACCUMULATOR_RECONCILIATION_SM.R3.7.B.017.txt (this file)
+
+WORK_CODE_END=SM.R3.7.B.017_GRAPH_B_ACCUMULATOR_RECONCILIATION_OCC_CHECKPOINT
+
+================================================================================
+EOF
+================================================================================

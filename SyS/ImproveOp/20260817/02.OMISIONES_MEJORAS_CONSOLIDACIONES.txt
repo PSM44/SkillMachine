@@ -1,0 +1,195 @@
+CANDIDATE_ID=CAND-SM-SKILL-GRC-GLOBAL-AUDIT-20260817
+FILE=02.OMISIONES_MEJORAS_CONSOLIDACIONES
+DATE=2026-08-17
+SCOPE=SkillsLake + GRCLake
+CLASS=OMISSIONS_IMPROVEMENTS_CONSOLIDATIONS
+NOT_CANON=YES
+MERGE_REQUIRES_HUMAN=YES
+
+==========
+00. RULE FOR THIS FILE
+==========
+Prefer MERGE_INTO_EXISTING over NEW_SKILL.
+Prefer TOMBSTONE over DELETE.
+WHOAMI useful content -> HUMAN (human example in the request). That is the template for other absorptions.
+
+==========
+01. OMISSIONS
+==========
+
+01.10 FOLDER ARCHITECTURE SKILL
+09.SKILL.RADAR.txt still says:
+[PENDIENTE: ID/nombre de la SKILL de arquitectura de archivos/carpetas del ecosistema]
+The architecture policy already exists: GRCLake/00.POLICIES/POLICY.REPOSITORY.ARCHITECTURE.txt
+WBS already names files/folders: 06.SKILL.WBS.txt
+Omission is not "no architecture". Omission is "RADAR does not point to the real rector".
+Fix: patch RADAR DEPENDENCIAS to POLICY.REPOSITORY.ARCHITECTURE + 06.SKILL.WBS.
+Create a new Skill only if HUMAN wants a how-to layer separate from the GRC policy.
+
+01.20 NAMING POLICY IS EMPTY
+GRCLake/00.POLICIES/POLICY.NAMING.PATH_ID.txt
+POLICY_STATEMENT = (TO_BE_DEFINED)
+CONTROL = (TO_BE_DEFINED)
+Created 2026-04-30 as placeholder for MB-GRC-003, never filled.
+Meanwhile 06.SKILL.WBS.txt is the real naming rector (ID_FS, ID_DB, WBS interno, FRM catalog).
+Fix: either fill the policy from WBS (GRC enforce + Skill how-to), or mark the policy SUPERSEDED_BY 06.SKILL.WBS and stop advertising it as GRC.
+
+01.30 CATALOG IS NOT A CATALOG
+00.CATALOG/ARTIFACT.REGISTRY.ACTIVE.txt registers a handful of artifacts (RADAR, BATON, FILE_CONTENT, SKILL_GRC_CORE mis-typed as GRC, architecture policy/control, candidates backlog).
+Live SkillsLake/01.SKILLS has 40+ files. GRCLake/01.CONTROLS has 14+.
+CONTEXT.COMPOSER cannot select accurately from an incomplete registry.
+DOMAIN.REGISTRY still depends on WHOAMI.
+Fix: regenerate ARTIFACT.REGISTRY from filesystem + layer + status. One-time CIS, then a validator that FAIL on unregistered live Skill/GRC.
+
+01.40 MENU FILE MISSING
+Covered as HARD conflict in 01.CONFLICTOS. Also an omission: NEW_PROJECT cannot name the Skill set without 00.SKILL.MENU.ACTIVE.txt or a catalog replacement.
+
+01.50 GRAPH/LOOP METHOD HAS TOOLING, WEAK SKILL SURFACE
+SyS/A_Tools/HybridGraphExec is tooling, explicitly NOT_A_SKILL / NOT_A_GRC.
+Loop rules were merged into GRC.AI_CODE_AGENT_SEQUENTIAL_WORKFLOW (GRC.LOOP_ENGINEERING_HUMAN_GATE absorbed).
+Omission: no Skill how-to that tells an IA when to use HybridGraphExec vs sequential GRC.
+Fix: add a short section to 02.SKILL.AGENT_EXECUTION_POLICY pointing at the graph contract. Do not create SKILL.GRAPH.
+
+01.60 NO SEMANTIC DUPLICATE VALIDATOR
+MB-GRC-025E still open. Duplicate review exists as a dated report, not a gate.
+Without a gate, new Skills keep proliferating (two 29, two 31, GRC-named Skills, superseded candidates).
+
+01.70 CANDIDATE LEDGER IS A SESSION-CLOSE DUMP
+SkillsLake/05.BACKLOG/SKILL_GRC.CANDIDATES.ACTIVE.txt mixes 2026-05 format, then thousands of lines of session-close appends.
+Active vs historical is unreadable. Product backlog was split to SyS/PROJECT.BACKLOG.ACTIVE.txt, but this file was not cleaned.
+Fix: freeze historical appends; keep a short ACTIVE_ONLY section. Do not rewrite old entries (append-only rule of accumulated registers).
+
+01.80 NO EVALUATION / DOMAIN SKILLS
+Out of scope for SkillsMachine product, but the catalog has no domain for "project evaluation / financial criteria memory".
+If Eval.Machine is a consumer, SkillsMachine still lacks a transversal Skill for dato vs supuesto vs juicio.
+Candidate only, not this pack's P0.
+
+==========
+02. CONSOLIDATION CANDIDATES
+==========
+Each row: KEEP / ABSORB / TOMBSTONE / BOUNDARY. No deletes.
+
+02.10 WHOAMI -> HUMAN (P0, human-requested pattern)
+KEEP: HUMAN/HUMAN.OPERATING.MODEL.txt as home for short human snapshot + product meaning.
+TOMBSTONE: 23.SKILL.WHOAMI_POLICY.txt (header + pointer; fence body NON_OPERATIVE).
+ABSORB remaining useful checklist (purpose, state, next action) into HUMAN if not already in the 077D block.
+RETARGET: NEW_PROJECT, SESSION_CONTINUE, DOMAIN.REGISTRY, 31.PROFESSIONAL_RECOMMENDATIONS, DCA.
+KEEP historical files under SyS/WhoAmI and labs as LEGACY.
+Do not create a new Skill.
+
+02.20 ROUTING 05 + 27 + COST 04 + ARCH
+KEEP all four.
+BOUNDARY: 05 conceptual, 27 operational (27 wins live model choice), 04 owns hard-stop, ARCH states cloud vs local product default.
+Do not merge 05 into 27 until HUMAN accepts loss of PLAN/APPLY historical matrix.
+
+02.30 PATH SEMANTICS + REGISTRY ALIGNMENT + GIT STRUCTURAL
+KEEP three.
+BOUNDARY headers:
+- PATH_SEMANTICS = field meaning.
+- REGISTRY_ALIGNMENT = after-move checklist of manifests/registries.
+- GIT_STRUCTURAL = git inventory, hash moves, staging, commit/tag.
+Cross-link. No merge.
+
+02.40 SUPERSEDED CANDIDATES -> TOMBSTONE / ARCHIVE
+ABSORBED already:
+- DETU candidate -> compact Skill + GRC
+- GPT.Upload.Lock candidate -> compact MODE
+- Parser-safety candidate -> POWERSHELL.INTERACTIVE_SAFETY section 23
+- GRC.GUARDRAILS.CORE.CANDIDATE -> several live GRCs
+Action: banner TOMBSTONE + exclude from composer. Optional move to 99.CANDIDATES/00.ABSORBED.
+Do not promote any of them.
+
+02.50 GRC-NAMED SKILLS
+KEEP content.
+BOUNDARY already in files (NOT_GRCLAKE_CONTROL).
+Catalog must stop typing 26 as GRC.
+Optional rename later (CIS): SKILL.HUMAN_AI_COLLAB, SKILL.GUARDRAIL_HOWTO, PROMPT.GUARDRAIL.BASE.
+Rename is cosmetic compared with WHOAMI and broken deps.
+
+02.60 BOOTSTRAP + OPERATIONAL_ARTIFACTS + LIFECYCLE
+KEEP three. They stack:
+- 20 bootstrap = what must exist to be operable.
+- 21 artifacts = precedence HUMAN/SKILLS/BATON/RADAR while running.
+- 22 lifecycle = session open/execute/close.
+Omission: 21 never mentions WHOAMI (good). 22 still carries superseded WHOAMI refresh history (ok if marked SUPERSEDED).
+Improvement: 20/21/22 opening box "WHOAMI is not in this stack".
+
+02.70 COMPACT UPLOAD SKILL + GRC
+KEEP both (how-to vs enforce). Already the right split.
+Do not re-create DETU Skill.
+
+02.80 CONSTITUTION + DRAGONFLYFOCUS + LIFECYCLE
+KEEP. Add one sentence in each: constitution = first DEPLOY/DELIVERABLE; Dragonfly = don't change the user goal; lifecycle = when to update continuity.
+No merge.
+
+02.90 FILE_CONTENT + WBS
+KEEP. Complementary. Naming policy should defer to WBS instead of staying empty.
+
+02.A AGENT_EXECUTION + SANDBOX + SEQUENTIAL GRC + TROUBLE
+KEEP. Add failure-count ownership to execution policy (see conflict 09).
+
+02.B DUPLICATE NUMBERS 29 AND 31
+No content merge. Future files: unique ID without recycled NN. Optional CIS rename.
+
+==========
+03. PUNCTUAL WHOAMI ABSORPTION CHECKLIST
+==========
+This is the worked example the human asked for.
+
+USEFUL CONTENT STILL IN SKILL 23 THAT HUMAN SHOULD OWN:
+- Short human snapshot: what the project is, current state, what is missing, next action, date.
+Already declared absorbed in HUMAN.OPERATING.MODEL MB-SM-077D.
+Verify HUMAN actually contains a reusable template for that snapshot. If the 077D block only forbids WHOAMI but does not give the template, add the template under HUMAN (not a new Skill).
+
+MUST NOT MOVE INTO HUMAN:
+- WhoAmI freshness vs HEAD
+- WhoAmI as session-close gate
+- WhoAmI as bootstrap required file
+- WhoAmI as BATON substitute
+- Operator Cambridge C1 / working profile (already a separate non-Skill payload)
+
+CONSUMER PATCH LIST (candidate work, not done here):
+1. SkillsLake/01.SKILLS/23.SKILL.WHOAMI_POLICY.txt - tombstone body
+2. 90.USECASE/01.NEW_PROJECT/SKILL_SET.MANIFEST.txt - drop 23 from REQUIRED
+3. Usecase sources for NEW_PROJECT / REPAIR - drop 23 as operative
+4. 90.USECASE/03.SESSION_CONTINUE/PROMPT.SESSION_CONTINUE.txt - BATON equivalent, not WHOAMI
+5. SkillsLake/01.SKILLS/31.SKILL.PROFESSIONAL_RECOMMENDATIONS.txt - depend on HUMAN
+6. 00.CATALOG/DOMAIN.REGISTRY.ACTIVE.txt - remove WHOAMI dependency
+7. DCA README - BATON not optional for SkillsMachine; WHOAMI not a role
+8. CONTEXT.COMPOSER.RULES - do not request WHOAMI by default
+9. 28.SKILL.BASH.WSL2.txt - stop listing WHOAMI as a post-push updatable live artifact
+10. SKILL_GRC.CANDIDATES.ACTIVE.txt - append a CLOSES note on 026F1 joint BATON+WHOAMI refresh; do not rewrite the old entry
+
+==========
+04. IMPROVEMENT OPPORTUNITIES (NON-MERGE)
+==========
+- Add STATUS=LIVE|TOMBSTONE|CANDIDATE|SUPERSEDED to every Skill/GRC first screen.
+- Context composer must ignore SUPERSEDED and TOMBSTONE unless the task is history.
+- One validator: every DEPENDENCIAS filename must exist.
+- One validator: NEW_PROJECT REQUIRED_FILES must exist.
+- One validator: no live Skill/GRC missing from ARTIFACT.REGISTRY.
+- Stop appending session-close novels into the Skill/GRC candidate ledger.
+- English/Spanish: metadata LANGUAGE= field on next edit of each rector.
+- Graph: pointer from execution policy, not a new Skill.
+
+==========
+05. RECOMMENDED MINIBATTLES (CANDIDATE ONLY)
+==========
+MB-SM-IO-001  WHOAMI absorption completion (tombstone + consumer retarget). P0
+MB-SM-IO-002  Fix HUMAN_AI_COWORK broken dependency + missing MENU. P0
+MB-SM-IO-003  NAMING policy fill-or-supersede + RADAR architecture pointer. P1
+MB-SM-IO-004  Routing 05/27/ARCH/04 boundary patch. P1
+MB-SM-IO-005  Rebuild ARTIFACT.REGISTRY + DOMAIN.REGISTRY; composer ignores superseded candidates. P1
+MB-SM-IO-006  Path/registry/git boundary headers. P2
+MB-SM-IO-007  Tombstone absorbed 99.CANDIDATES; optional archive folder. P2
+MB-SM-IO-008  DCA SkillsMachine profile vs generic project (BATON mandatory). P2
+
+Do not start these until HUMAN picks one. This pack is opportunity, not authorization to patch canon.
+
+==========
+06. WHAT WAS COPIED
+==========
+38 evidence files under SyS/ImproveOp/00.SOURCE_DO_NOT_UPLOAD covering the conflicting Skills, GRCs, catalogs, HUMAN, NEW_PROJECT manifest, SESSION_CONTINUE prompt, DCA README, and the bloated candidates ledger.
+Those copies are verification, not a second canon.
+
+END

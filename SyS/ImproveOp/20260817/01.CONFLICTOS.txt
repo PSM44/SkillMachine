@@ -1,0 +1,203 @@
+CANDIDATE_ID=CAND-SM-SKILL-GRC-GLOBAL-AUDIT-20260817
+FILE=01.CONFLICTOS
+DATE=2026-08-17
+SCOPE=SkillsLake + GRCLake + consuming usecases/catalogs/HUMAN/DCA
+CLASS=CONFLICT_AUDIT
+NOT_CANON=YES
+
+==========
+00. METHOD
+==========
+Global pass: every live Skill in SkillsLake/01.SKILLS, GRC in GRCLake, candidates, catalogs.
+Punctual pass: contradictions on the same rule (authority, required artifacts, routing, naming, WHOAMI).
+Evidence copies live in SyS/ImproveOp/00.SOURCE_DO_NOT_UPLOAD.
+Severity:
+- HARD = two live instructions cannot both be followed.
+- SOFT = evolutionary overlap; agent can guess wrong.
+- STALE = header says absorbed/superseded; body or consumers still treat it as live.
+
+==========
+01. HARD CONFLICT - WHOAMI vs HUMAN
+==========
+Canon (HUMAN, bootstrap, Skill 23 header, session-close):
+- WHOAMI_ACTIVE_CANON=NO
+- AUTHORITATIVE_HOME=HUMAN
+- CONTENT_MIGRATION_STATUS=ABSORBED
+- NEW_PROJECTS_MUST_NOT_REQUIRE_WHOAMI=YES
+- Operability = HUMAN + BATON + RADAR_INDEX
+Evidence:
+- HUMAN/HUMAN.OPERATING.MODEL.txt MB-SM-077D block
+- HUMAN/HUMAN.README.txt
+- SkillsLake/01.SKILLS/20.SKILL.PROJECT_BOOTSTRAP_POLICY.txt
+- SkillsLake/01.SKILLS/23.SKILL.WHOAMI_POLICY.txt header MB-SM-077D_WHOAMI_ABSORPTION
+
+Contradicting live consumers:
+1. 90.USECASE/01.NEW_PROJECT/SKILL_SET.MANIFEST.txt still lists 23.SKILL.WHOAMI_POLICY.txt as REQUIRED_FILES.
+   That forces a blank IA to treat WHOAMI policy as part of project birth.
+2. 90.USECASE/03.SESSION_CONTINUE/PROMPT.SESSION_CONTINUE.txt still says the human must provide BATON, WHOAMI, or equivalent with PROJECT_ROOT and TEMP_PATH.
+   Trigger language keeps WHOAMI as a continuity equivalent of BATON.
+3. SkillsLake/01.SKILLS/23.SKILL.WHOAMI_POLICY.txt sections 01-08 still teach how to create, update, and checklist a WhoAmI file.
+   Header says historical; body is a live how-to. An IA that reads past the header will recreate WHOAMI.
+4. SkillsLake/01.SKILLS/31.SKILL.PROFESSIONAL_RECOMMENDATIONS.txt DEPENDENCIAS includes 23.SKILL.WHOAMI_POLICY.txt.
+5. 00.CATALOG/DOMAIN.REGISTRY.ACTIVE.txt DEPENDENCIAS includes WHOAMI.
+6. SyS/A_Tools/DocumentConsistencyAudit/README.DOCUMENT.CONSISTENCY.AUDIT.txt:
+   "HUMAN is mandatory. WHOAMI and BATON are optional."
+   Two conflicts: WHOAMI still in the role triad; BATON optional vs bootstrap BATON mandatory.
+7. SkillsLake/05.BACKLOG/SKILL_GRC.CANDIDATES.ACTIVE.txt still contains MB-GRC-026F1 "BATON y WHOAMI deben refrescarse juntos" as if current.
+8. Labs, Nightshift, UC04 WHOAMI files remain (acceptable as history) but usecase compiled packages still ship Skill 23 as if operative.
+
+Human instruction in this audit: where WHOAMI appears, its useful content must be absorbed by HUMAN immediately.
+Status: absorption was declared (077D) but not completed across consumers. This is incomplete absorption, not a new idea.
+
+Fix (candidate, not applied):
+- Keep Skill 23 as TOMBSTONE: header only + pointer to HUMAN. Remove or clearly fence sections 01-08 as NON_OPERATIVE.
+- Remove 23 from NEW_PROJECT REQUIRED_FILES.
+- SESSION_CONTINUE trigger = BATON (or project continuity equivalent). Do not list WHOAMI as a valid substitute.
+- Retarget 31.PROFESSIONAL_RECOMMENDATIONS and DOMAIN.REGISTRY to HUMAN.
+- DCA: HUMAN mandatory; BATON mandatory for SkillsMachine product continuity; WHOAMI not a role authority.
+- Do not delete SyS/WhoAmI historical files.
+
+==========
+02. HARD CONFLICT - Broken Skill dependency (file does not exist)
+==========
+SkillsLake/01.SKILLS/26.SKILL.GRC.CORE.txt DEPENDENCIAS:
+  25.SKILL.HUMAN_AI_COWORK.txt
+SkillsLake/01.SKILLS/26.1_PROMPT.GRC.BASE.txt same broken name, twice.
+Real file: 25.SKILL.GRC.HUMAN_AI_COLLAB.txt
+An agent following GRC.CORE literally will request a missing file or invent one.
+
+Fix: retarget dependency to 25.SKILL.GRC.HUMAN_AI_COLLAB.txt. Optionally add former-name alias in metadata. Do not create HUMAN_AI_COWORK as a second Skill.
+
+==========
+03. HARD CONFLICT - NEW_PROJECT requires a missing menu file
+==========
+90.USECASE/01.NEW_PROJECT/SKILL_SET.MANIFEST.txt REQUIRED_FILES starts with 00.SKILL.MENU.ACTIVE.txt.
+No MENU file exists in the repository (search **/*MENU* = 0).
+The same manifest says: if a file is missing, the IA must ask for it; partial interpretation forbidden.
+Result: NEW_PROJECT package is not self-sufficient.
+
+Fix: restore the menu from last known source, or remove it from REQUIRED_FILES and point to 00.CATALOG instead.
+
+==========
+04. HARD CONFLICT - Routing doctrine
+==========
+05.SKILL.ROUTING_POLICY.txt
+- v1.0-CANON, PLAN/APPLY, 1 main + 1 secondary model, no automatic fallback in MVP, default context RADAR_INDEX.
+27.SKILL.MODEL_ROUTING_POLICY.txt
+- v1.0-CANON, PLAN/ACT/VALIDATE, LOCAL_FIRST (Ollama), GRC always on, cloud when local fails.
+SkillsLake/02.ARCH/01.ARCH.AI_ORCHESTRATION.CORE.txt
+- Preferencia: CLOUD (modelos locales solo opcional / futuro).
+
+Three live canons. 05 vs 27 already classified DUPLICATE_CANDIDATE on 2026-05-29 (00.CATALOG/SKILL_GRC.ROUTING_POLICY.DEEP_REVIEW.20260529.txt). Boundary patch MB-GRC-025C-2 was recommended and not applied.
+27 vs ARCH is a second conflict: local-first vs cloud-preferred.
+
+Fix: do not merge yet. Apply the 2026-05-29 boundary:
+- 05 = general/legacy conceptual routing.
+- 27 = practical model/tool/mode routing; declare precedence for operational selection.
+- ARCH must state whether SkillsMachine product runtime is cloud-preferred; if yes, 27.LOCAL_FIRST is historical lab doctrine, not product default.
+
+==========
+05. HARD/SOFT - Cost rules in three Skills
+==========
+04.SKILL.COST_CONTROL.txt = budgets, hard stop, preflight (AI_ORCH).
+05.SKILL.ROUTING_POLICY.txt section 07 = cost and runaway.
+27.SKILL.MODEL_ROUTING_POLICY.txt section 06 = cost and tokens.
+An agent can follow three different stop rules.
+
+Fix: 04 remains the cost engine. 05 and 27 must reference 04 and not redefine hard-stop math.
+
+==========
+06. SOFT CONFLICT - Filename says GRC, layer is Skill
+==========
+Live Skills with GRC in the name, all tagged NOT_GRCLAKE_CONTROL:
+- 24.SKILL.GRC.CONTINUE.MODELOS.LOCALES.txt
+- 25.SKILL.GRC.HUMAN_AI_COLLAB.txt
+- 26.SKILL.GRC.CORE.txt
+- 26.1_PROMPT.GRC.BASE.txt
+00.CATALOG/ARTIFACT.REGISTRY.ACTIVE.txt still registers SKILL_GRC_CORE as TYPE=GRC, LAYER=SkillsLake, STATUS=REVIEW.
+Agents load 26.SKILL.GRC.CORE as if it were GRCLake enforcement. It is how-to. Real enforcement lives in GRCLake/01.CONTROLS.
+
+Fix: catalog TYPE=SKILL. Optional later rename. Do not create a second GRC.CORE in GRCLake with the same prose.
+
+==========
+07. SOFT CONFLICT - BATON optional vs BATON mandatory
+==========
+Bootstrap / HUMAN: BATON is mandatory for operability.
+DCA README: WHOAMI and BATON are optional.
+These are different products of the same repo (generic audited project vs SkillsMachine). The text does not say that. An agent auditing SkillsMachine with DCA can treat missing BATON as OK.
+
+Fix: DCA must distinguish PRODUCT_PROFILE=SkillsMachine (HUMAN+BATON+RADAR mandatory) vs GENERIC_PROJECT (HUMAN mandatory, others configurable).
+
+==========
+08. SOFT CONFLICT - Path semantics vs registry alignment vs Git structural change
+==========
+Already classified BOUNDARY_REVIEW (2026-05-29):
+- SKILL.MANIFEST.PATH_SEMANTICS = meaning of path fields.
+- SKILL.REGISTRY.ALIGNMENT_AFTER_MIGRATION = post-move reconciliation procedure.
+- SKILL.GIT_STRUCTURAL_CHANGE_GOVERNANCE = Git migration workflow (also overlaps both).
+Boundary patch MB-GRC-025D not applied. Overlap is real; merge is not required if headers declare the split.
+
+==========
+09. SOFT CONFLICT - Sequential workflow vs Agent execution vs Trouble loops
+==========
+GRC.AI_CODE_AGENT_SEQUENTIAL_WORKFLOW = sequence, human commit, 3-failure stop, absorbed LOOP_ENGINEERING.
+02.SKILL.AGENT_EXECUTION_POLICY = Planner / Executor / Proposal worker (MB-SM-GRAPH-003).
+08.SKILL.PROBLEM_TROUBLE_INCIDENTS = same 3-failure ladder.
+Complementary if cited. Conflicting if an agent retries a fourth variant "because execution policy allows proposal workers".
+
+Fix: execution policy must defer failure counting to Trouble + Sequential GRC. No fourth retry without human authorization.
+
+==========
+10. STALE CONFLICT - Superseded candidates still look actionable
+==========
+STATUS=SUPERSEDED_ABSORBED but files remain in 99.CANDIDATES with full operative rules:
+- SKILL.DETU_UPLOAD_PACK_MAX10_WORKFLOW.CANDIDATE.txt
+- SKILL.GPT_UPLOAD_LOCK_WORKFLOW.CANDIDATE.txt
+- SKILL.POWERSHELL_SCRIPT_PARSER_SAFETY.CANDIDATE.txt (also still says "Leave exactly one upload subfolder", which contradicts current FLAT Temp rule)
+- GRC.GUARDRAILS.CORE.CANDIDATE.txt
+Live how-to/control already exists:
+- SKILL.COMPACT_UPLOAD_PACK_EXECUTION
+- GRC.COMPACT_UPLOAD_PACK_ONLY
+- SKILL.POWERSHELL.INTERACTIVE_SAFETY section 23
+If an IA loads 99.CANDIDATES, it may re-propose creating those Skills or follow the stale subfolder rule.
+
+Fix: add TOMBSTONE banner at line 1; move to an archive folder or exclude 99.CANDIDATES SUPERSEDED from context composer. Do not promote. Do not delete history.
+
+==========
+11. SOFT CONFLICT - Duplicate numeric prefixes
+==========
+29.SKILL.CRITICAL_FEEDBACK.txt
+29.SKILL.CLAUDE.WORD.PLUGIN.EFFICIENT.PROMPTING.txt
+31.SKILL.MARKDOWN_FILE_CREATION_SAFETY.txt
+31.SKILL.PROFESSIONAL_RECOMMENDATIONS.txt
+WBS/ID_FS wants unique IDs. Numeric prefix is no longer unique. RADAR and humans can collide on "skill 29/31".
+
+Fix: stop using duplicate NN. prefixes on new files; optionally rename later with CIS. Not an emergency merge.
+
+==========
+12. SOFT CONFLICT - Language and authority mix
+==========
+Many Skills are Spanish WBS. Newer GRCs and graph/execution contracts are English.
+AGENTS.md asks for Spanish operational style. Operator working profile asks for English default.
+This is operator-vs-product, not Skill-vs-GRC, but it produces conflicting agent behavior on SkillsMachine tasks.
+
+Fix: product canon language stays as written per artifact. Do not silently translate. Declare LANGUAGE per Skill/GRC in metadata if edited.
+
+==========
+13. WHAT IS NOT A CONFLICT
+==========
+- BATON vs HUMAN vs RADAR: different jobs. Keep.
+- FILE_CONTENT vs WBS: inside-file vs filesystem IDs. Keep.
+- 26.SKILL.GRC.CORE vs 25.HUMAN_AI_COLLAB vs 26.1 prompt: dependency, not duplicate (025B).
+- Compact upload Skill vs GRC.COMPACT_UPLOAD_PACK_ONLY: how-to vs enforce. Keep both.
+- Constitution vs DragonflyFocus vs Lifecycle: overlapping "first deliverable / don't sprawl" but different layers. Boundary text would help; merge would destroy.
+
+==========
+14. CONFLICT COUNT
+==========
+HARD=4 (WHOAMI incomplete absorption; missing HUMAN_AI_COWORK file; missing MENU; routing 05/27/ARCH)
+SOFT=6 (cost triple; GRC-in-filename; BATON optional; path/registry/git; loop ladder; duplicate numbers)
+STALE=1 class (superseded candidates still operative-looking)
+OPEN_SINCE_2026-05-29=routing boundary + manifest/registry boundary (documented, not patched)
+
+END

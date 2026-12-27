@@ -1,0 +1,60 @@
+SKILLSMACHINE IMPROVEMENT OPPORTUNITY PACK
+CANDIDATE_ID=CAND-SM-SKILL-GRC-GLOBAL-AUDIT-20260817
+DATE=2026-08-17
+PROJECT_ROOT=C:\01. GitHub\Skills
+OUTPUT_ROOT=C:\01. GitHub\Skills\SyS\ImproveOp
+ROLE=IMPROVEMENT_OPPORTUNITY_PACK
+NOT_CANON=YES
+DO_NOT_PROMOTE_AUTOMATICALLY=YES
+DO_NOT_MERGE_OR_DELETE_WITHOUT_HUMAN_AUTHORIZATION=YES
+
+PURPOSE=
+Global and punctual audit of SkillsLake + GRCLake.
+Question 1: are there conflicts?
+Question 2: are there omissions and improvement opportunities?
+Question 3: can some artifacts be consolidated?
+Human example: WHOAMI content must be absorbed by HUMAN.
+
+UPLOAD_THESE_FILES_ONLY=
+1. 00.README.UPLOAD_THIS.txt
+2. 01.CONFLICTOS.txt
+3. 02.OMISIONES_MEJORAS_CONSOLIDACIONES.txt
+
+DO_NOT_UPLOAD=00.SOURCE_DO_NOT_UPLOAD
+SOURCE_COPIES=38 evidence files (421752 bytes). Local verification only.
+
+PACK_LIMITS=
+- Files to upload: 3 (under 10).
+- Largest file target: well under GPT 512 MB / 2M-token cap.
+- Collective pack is findings, not a dump of every Skill.
+
+HOW_TO_READ=
+00 = inventory and verdict.
+01 = conflicts with evidence paths.
+02 = omissions, consolidations, WHOAMI absorption completion plan.
+
+VERDICT_ONE_PAGE=
+CONFLICTS=YES. Highest: WHOAMI declared absorbed into HUMAN, but still required or taught as live artifact in NEW_PROJECT, SESSION_CONTINUE, catalogs, and Skill 23 body.
+OMISSIONS=YES. Highest: POLICY.NAMING.PATH_ID is empty; RADAR still waits for a folder-architecture Skill; ARTIFACT.REGISTRY lists almost none of the live Skills/GRCs; 00.SKILL.MENU.ACTIVE.txt is required by NEW_PROJECT but missing; 26.SKILL.GRC.CORE depends on a file that does not exist (25.SKILL.HUMAN_AI_COWORK.txt).
+CONSOLIDATIONS=YES, several. Do not mass-merge. Prefer absorb/tombstone over new files.
+
+PRIORITY_ORDER_FOR_SKILLSMACHINE=
+P0  Complete WHOAMI absorption into HUMAN. Tombstone Skill 23 operative body. Remove WHOAMI from NEW_PROJECT required set and SESSION_CONTINUE trigger language.
+P0  Fix broken dependency 25.SKILL.HUMAN_AI_COWORK.txt -> 25.SKILL.GRC.HUMAN_AI_COLLAB.txt.
+P0  Restore or retire 00.SKILL.MENU.ACTIVE.txt.
+P1  Fill or supersede POLICY.NAMING.PATH_ID from 06.SKILL.WBS. Close RADAR pending folder-architecture Skill by pointing to POLICY.REPOSITORY.ARCHITECTURE + WBS, or create one Skill.
+P1  Boundary-patch 05 vs 27 routing (open since 2026-05-29).
+P1  Boundary-patch MANIFEST.PATH_SEMANTICS vs REGISTRY.ALIGNMENT.
+P1  Rebuild ARTIFACT.REGISTRY / DOMAIN.REGISTRY to match live canon. Remove WHOAMI as active domain dependency.
+P2  Tombstone superseded candidates already absorbed (DETU, GPT.Upload.Lock, parser safety, GUARDRAILS.CORE).
+P2  Rename Skills whose filename contains GRC but are how-to, or keep name and enforce NOT_GRCLAKE_CONTROL in catalogs.
+P2  Deduplicate numbering (two 29.* and two 31.*).
+P2  Align LOCAL_FIRST (skill 27) vs CLOUD preference (ARCH.AI_ORCHESTRATION).
+P2  Clarify DCA rule "BATON optional" vs bootstrap "BATON mandatory".
+
+ANTI_PATTERN=
+Do not create a new Skill for each finding.
+Do not delete historical WHOAMI files.
+Do not treat this pack as canon.
+
+END

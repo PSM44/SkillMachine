@@ -1,0 +1,143 @@
+SKILL_ID: SKILL.SESSION_CONTINUITY_AND_EXECUTION_HANDOFF.CANDIDATE
+STATUS: CANDIDATE
+CANONICAL: NO
+CANON_PROMOTION: Requires explicit human authorization.
+IMPLEMENTATION_AUTHORITY: NO
+NEW_SKILL_APPROVED: NO
+NEW_SKILL_REQUIRED_NOW: NO
+IMPORTED_FOR: IMPROVEMENT_FLOW_ASSESSMENT
+SOURCE_PROJECT: Eval.Machine
+SOURCE_CLASS: EXTERNAL_PROJECT_IMPROVEMENT_FLOW
+SOURCE_FILE: EVALMACHINE_SESSION_CONTINUITY_AND_SKILLS_IMPROVEMENT_PROPOSAL.txt
+SOURCE_PATH: C:\Users\aazcl\Downloads\T.IA.EvaMachine\EVALMACHINE_SESSION_CONTINUITY_AND_SKILLS_IMPROVEMENT_PROPOSAL.txt
+SOURCE_DATE: 2026-08-19
+SOURCE_BYTES: 6735
+SOURCE_SHA256: 48D8E2C32355803FB687DBDC02BA10C9AA5EBE439FAEEF7BF5269FB9CBD4BB77
+SOURCE_STATUS: PROPOSAL_FOR_HUMAN_REVIEW
+IMPORTED_AT: 2026-08-20
+IMPORTED_BY_TASK: 20260820.115600_SM-P1-LANDING-IMPROVEMENT-FLOW-BACKLOG-EXECUTOR-001
+BACKLOG_POINTER: SyS/PROJECT.BACKLOG.ACTIVE.txt ENTRY_ID=BL-PROD-012_SESSION_CONTINUITY_EXECUTION_HANDOFF_IMPROVEMENT
+
+PURPOSE:
+Preserve the Eval.Machine Session Continuity and Execution Handoff proposal for later SkillsMachine owner/reuse assessment. This file is not SkillsMachine canon and is not an approved new Skill.
+
+SKILLSMACHINE_INTAKE_NOTE:
+Eval.Machine recorded EXISTING_CONTINUITY_OWNER_FOUND=NO for Eval.Machine. That is evidence about Eval.Machine, not proof that SkillsMachine lacks owners. SkillsMachine already has specialized owners for related surfaces (Skill 22 lifecycle, Skill 10 BATON, Skill 02 executor policy, SessionContinue/SessionClose, Git staging GRC). Do not promote this candidate automatically.
+
+DESIGN_CAUTION_NOT_CANON:
+Eval.Machine high-risk initial-baseline git controls must not become the universal minimum for every Git change. Future transversal design should evaluate risk tiers LOW_RISK / MEDIUM_RISK / HIGH_RISK_OR_INITIAL_BASELINE. This caution is a design question only. AVOID_RECREATING_OVERCONTROL_AS_THE_DEFAULT.
+
+==========
+SOURCE_PROPOSAL_CONTENT
+==========
+The block below is a faithful copy of the Eval.Machine proposal. Do not treat Eval.Machine-specific paths, IDs, or owners as SkillsMachine doctrine.
+
+PROJECT=Eval.Machine
+HUMAN_OWNER=Pablo
+STATUS=PROPOSAL_FOR_HUMAN_REVIEW
+CANONICAL=NO
+TASK=20260819.200000_EM_SESSION_CONTINUITY_PROCESS_CORRECTION_AND_CLEAN_HANDOFF_017
+generated_at=2026-08-19T20:05:00-04:00
+
+1. Problem
+Session continuation produced avoidable HUMAN relay, repeated audits, prompt addenda, and recursive precommit gates. The defective loop was upload -> reaudit -> patch -> addendum -> ask again -> audit the audit.
+
+2. Root causes
+Continuation carried state without executable authority. No DO_NOT_REOPEN / REOPEN_ONLY_IF contract. No interaction budget. Prompts were issued before final challenge. Addenda were used instead of full supersession. Control rigor was disproportionate to gate risk. RADAR freshness self-reference was not formally enforced.
+
+3. Target flow
+UPLOAD ONE FILE -> ACTIVATE -> PRESENT ONE MATERIAL HUMAN DECISION -> AFTER HUMAN AUTHORIZATION, ISSUE ONE FINAL EXECUTOR PROMPT -> EXECUTE -> RETURN OUTCOME.
+
+4. Package states
+INFORMATION_ONLY: analyze, no mutation, no decision.
+DECISION_REQUIRED: present exactly one bounded HUMAN decision.
+READY_TO_EXECUTE: one final EXECUTOR prompt; do not rewrite for style.
+
+5. Anti-reopen contract
+Allowed triggers: REPOSITORY_STATE_CONFLICT, HASH_MISMATCH, UNKNOWN_WORKTREE_CONTENT, AUTHORITY_CONFLICT, SECRET_EXPOSURE, FAILED_REQUIRED_TEST, MISSING_REQUIRED_ARTIFACT, HUMAN_SCOPE_CHANGE.
+Not valid: style, theoretical risk, more evidence, reinterpretation of a bounded gap, verify-everything, timestamps alone, normalized pointer refresh.
+
+6. Interaction budget
+MAX_HUMAN_DECISIONS_PER_GATE=1
+MAX_ORCHESTRATOR_CLARIFICATIONS=1 (this gate uses 0)
+MAX_EXECUTOR_PROMPTS_PER_GATE=1
+MAX_PROMPT_ADDENDA=0
+MAX_EVIDENCE_REAUDITS=1 (this gate uses 0 unless a material trigger exists)
+MAX_CONSECUTIVE_EQUIVALENT_FAILURES=3
+
+7. Prompt supersession
+If a prompt must change: PROMPT_STATUS=SUPERSEDED and issue FINAL_CONSOLIDATED with SUPERSEDES=<old IDs>. Never keep TASK + ADDENDUM + PATCH. 016 and 016A are superseded by 017.
+
+8. Outcome-based authorization
+HUMAN_IS_DECISION_AUTHORITY_NOT_MESSAGE_BUS=YES
+NO_AVOIDABLE_HUMAN_RELAY=YES
+AUTHORIZATION_TARGET=BOUNDED_OUTCOME
+MECHANICAL_STEPS_MAY_EXECUTE_WITHIN_AUTHORIZED_SCOPE=YES
+This is not authority to commit, push, delete material data, release publicly, set LOCKED, or expand scope without HUMAN.
+
+9. Proportional Git transaction
+HUMAN authorizes bounded commit outcome. EXECUTOR verifies preconditions, derives explicit allowlist, stages explicit paths only, never git add ., verifies cached name-status, scans secrets/protected paths, runs required tests, derives git write-tree, commits immediately if gates pass, otherwise restores empty index without deleting working-tree changes. Push remains separately authorized. No external double-hash ceremony.
+
+10. RADAR freshness correction
+FRESHNESS_SOURCE_SET excludes RADAR ACTIVE outputs and HISTORY. BATON/continuation remain inventory inputs. Exact pointer fields may be normalized. Functional changes produce STALE. Manifest states FRESHNESS_NORMALIZATION_ALGORITHM. RADAR_SELF_REFERENCE_POLICY=FORMALLY_ENFORCED.
+
+11. Existing artifacts/owners to update
+UPDATE_EXISTING_OWNER: SKILLS/TRANSVERSAL/EVAL.SKILL.OUTPUT_FORMAT_AND_VALIDATION.md (handoff/collector)
+UPDATE_EXISTING_OWNER: GRC/EVAL.GRC.SENSITIVE_DATA_CONTROL.md (source-pack gitignore)
+PROJECT_LOCAL_CONTROL: SESSIONS/EVALMACHINE.SESSION.CONTINUITY.CONTRACT.md
+PROJECT_LOCAL_CONTROL: HUMAN operating rule + DEC.026
+RADAR_SPECIFIC: RADAR contract + radar_engine.py + tests
+VALIDATOR_SPECIFIC: TOOLS/VALIDATE/validate_continuation.py and run_validators.py
+COLLECTOR_SPECIFIC: Collect-EvalMachineHandoff.ps1 default remains one file; ExtraEvidence is explicit
+
+12. New Skill decision
+NEW_SKILL_REQUIRED_NOW=NO
+UPDATE_EXISTING_TRANSVERSAL_SKILLS=YES
+CREATE_NEW_SKILL_ONLY_IF_NO_CLEAR_OWNER_EXISTS=YES
+CURRENT_016_AND_016A_DISPOSITION=SUPERSEDED
+EXISTING_CONTINUITY_OWNER_FOUND=NO (no active Skill; project-local control used)
+EXISTING_BOOTSTRAP_OWNER_FOUND=NO (protected source-pack bootstrap Skill is not assimilated)
+EXISTING_PROMPT_VALIDATION_OWNER_FOUND=YES (validate_continuation.py)
+
+13. Conditional new Skill design
+Create only if Pablo later wants a global owner.
+ID=SKILL.AI.SESSION.CONTINUITY_AND_EXECUTION_HANDOFF.01.00
+NAME=SKILL.SESSION_CONTINUITY
+Scope: session continuity; authority transfer; package states; evidence acceptance; anti-reopen; prompt supersession; interaction budget; executor handoff; HUMAN relay minimization.
+Exclusions: RADAR filesystem contract; project directory architecture; Eval.Machine business logic; Cambridge C1; runtime-specific Cursor/Codex/Claude doctrine; SkillsMachine product dependency.
+Later implementation if approved: concise SKILL.md preferably under 300 lines; scripts/validate_handoff.py; scripts/consolidate_executor_prompt.py; no redundant README/changelog. Do not create it in Eval.Machine now.
+
+14. Validators and tests
+Continuation validator requires PACKAGE_STATE, anti-reopen, interaction budget, one active prompt, zero addenda, supersession, no contradictory authority.
+RADAR tests cover unchanged/FRESH, ENGINE/HUMAN/BATON/ORCH/EXE functional STALE, pointer-only FRESH, and RADAR output non-recursion.
+Session tests cover package states, ignore proof, collector default, collector two-file exception, and empty-context A/B simulation.
+
+15. Process-efficiency metrics
+HUMAN decisions per gate: 1
+ORCHESTRATOR clarifications this gate: 0
+EXECUTOR prompts per gate: 1
+Active addenda: 0
+Evidence reaudits this gate: 0 unless material reopen
+Avoidable HUMAN relay: 0 after this correction
+
+16. Eval.Machine immediate disposition
+Implemented project-local continuity contract. Updated output-format Skill and sensitive-data GRC. Formalized RADAR pointer normalization. Gitignored source pack. Superseded 016/016A. No new Skill created.
+
+17. Success criteria
+Empty-context ORCHESTRATOR activates, accepts prior evidence, does not restart discovery, does not issue another precommit-hardening prompt, presents A/B, preserves no-push and no-LOCKED.
+
+18. Recommended implementation roadmap
+Done in Eval.Machine: project-local contract, validators, RADAR freshness, gitignore, clean handoff.
+Later, only if Pablo wants global reuse: author SKILL.SESSION_CONTINUITY outside this repository, then optionally bind it. Do not copy SkillsLake/GRCLake into Eval.Machine.
+
+NEW_SKILL_REQUIRED_NOW=NO
+UPDATE_EXISTING_TRANSVERSAL_SKILLS=YES
+CREATE_NEW_SKILL_ONLY_IF_NO_CLEAR_OWNER_EXISTS=YES
+CURRENT_016_AND_016A_DISPOSITION=SUPERSEDED
+HUMAN_IS_DECISION_AUTHORITY_NOT_MESSAGE_BUS=YES
+NO_AVOIDABLE_HUMAN_RELAY=YES
+GLOBAL_SKILL_CANDIDATE_RECORDED=YES
+
+==========
+END_SOURCE_PROPOSAL_CONTENT
+==========
