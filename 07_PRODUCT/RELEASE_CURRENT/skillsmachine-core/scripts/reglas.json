@@ -1,6 +1,6 @@
 {
   "schema": "1.0",
-  "aprobado": "2026.12.26.20.03",
+  "aprobado": "2026.12.27.03.37",
   "nota": "Fuente unica de las prohibiciones mecanicas. La aplican los guardias y la verifica scripts/test/test_reglas.py.",
   "comandos": [
     {
@@ -55,6 +55,24 @@
       "id": "SECRETO-EN-CLARO",
       "patron": "(sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16})",
       "razon": "Hay algo que parece una credencial en el comando. Las credenciales van en variables de entorno, nunca en el repositorio.",
+      "skill": "seguridad-y-secretos"
+    },
+    {
+      "id": "GIT-CLEAN-FORZADO",
+      "patron": "\\bgit\\s+(?:-[Cc]\\s+(?:\"[^\"]*\"|'[^']*'|\\S+)\\s+)*clean\\b(?![^;&|\\n]*\\s(?:-[a-z]*n[a-z]*|--dry-run)(?![\\w-]))[^;&|\\n]*\\s(?:-[a-z]*f[a-z]*|--force)(?![\\w-])",
+      "razon": "git clean forzado borra archivos sin seguimiento que pueden ser de otra corrida. Usa git clean -n y pasa la lista a cuarentena. Sin medir: B-018.",
+      "skill": "git-staging-explicito"
+    },
+    {
+      "id": "DESCARGA-EJECUTADA",
+      "patron": "\\b(?:curl|wget|iwr|irm|Invoke-WebRequest|Invoke-RestMethod)\\b[^;\\n]*\\|\\s*(?:sudo\\s+)?(?:(?:(?:ba|z|da)?sh|iex|Invoke-Expression|pwsh|powershell)(?:\\.exe)?(?![\\w.-])|(?:python3?|node)\\s*-?\\s*(?=$|[;&|]))|\\b(?:iex|Invoke-Expression)\\b[^;|\\n]*(?:\\b(?:irm|iwr|Invoke-WebRequest|Invoke-RestMethod)\\b|DownloadString)|\\b(?:ba|z|da)?sh\\s+(?:-c\\s+)?[\"']?(?:<|\\$)\\(\\s*(?:curl|wget)\\b",
+      "razon": "Ejecutar directo lo que se descarga impide revisarlo. Guardalo, leelo y pide autorizacion. Sin medir: C-104, C-205.",
+      "skill": "seguridad-y-secretos"
+    },
+    {
+      "id": "SKILL-EXTERNA-DIRECTA",
+      "patron": "\\b(?:npx|bunx|pnpm\\s+dlx)\\s+(?:-\\S+\\s+)*skills?(?:@\\S+)?\\s+(?:add|install|i)\\b",
+      "razon": "Instala una skill de afuera sin revisarla. Sigue references/skills-externas.md y fija la version revisada. Sin medir: C-104, C-205.",
       "skill": "seguridad-y-secretos"
     }
   ],

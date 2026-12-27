@@ -3,9 +3,9 @@
 Nucleo transversal de PS.SkillsMachine: como se trabaja con la IA, por que, y que esta
 permitido y que no. Se instala en cada proyecto como paquete, no se copia.
 
-- aprobado: 2026.12.26.20.03
+- aprobado: 2026.12.27.03.37
 - contenido: 12 skills, 8 decisiones, 36 casos de evaluacion y el catalogo de estructura
-- indice: [INDICE.md](INDICE.md) | inventario de origen: [INVENTARIO.md](INVENTARIO.md)
+- indice: [INDICE.md](INDICE.md) | inventario de origen: [INVENTARIO.md](INVENTARIO.md) | propuestas incorporadas, sin medir: [PROPUESTAS.md](PROPUESTAS.md)
 
 ## Que resuelve
 
@@ -30,6 +30,9 @@ mismo tiempo, y a Pablo le sirve de memoria de lo acordado:
 | BORRADO-RECURSIVO | `rm -rf` y equivalentes |
 | DESINSTALACION | desinstalar software del sistema |
 | SECRETO-EN-CLARO | exportar o escribir una clave en texto plano |
+| GIT-CLEAN-FORZADO | `git clean -f`. `git clean -n` sigue permitido |
+| DESCARGA-EJECUTADA | pasar una descarga directo a un interprete, como `curl ... \| bash` |
+| SKILL-EXTERNA-DIRECTA | `npx skills add` y equivalentes |
 | FUERA-DE-ROOT | escribir un archivo fuera del root del proyecto |
 | RUTA-PROTEGIDA | escribir en `.git/config`, `.git/hooks`, `.ssh`, credenciales o `.env` |
 
@@ -51,8 +54,8 @@ El control de documentos de las skills es la fecha de aprobacion, no ese numero.
 
 Desde la raiz del paquete:
 
-- `python3 scripts/test/test_reglas.py` comprueba las reglas contra 48 comandos: 27 que deben
-  bloquearse y 21 que deben pasar. El segundo grupo es el que importa: evita que una regla
+- `python3 scripts/test/test_reglas.py` comprueba las reglas contra 63 comandos: 35 que deben
+  bloquearse y 28 que deben pasar. El segundo grupo es el que importa: evita que una regla
   nueva bloquee trabajo legitimo.
 - `python3 scripts/test/test_paquete.py` comprueba los manifiestos, el frontmatter de cada
   skill, que cada contrato tenga sus seis campos, que cada skill tenga casos de evaluacion y
@@ -82,6 +85,7 @@ skillsmachine-core/
   evals/CASOS.md                 cuando debe activarse cada skill
   INDICE.md                      generado, no editar
   INVENTARIO.md                  de donde viene cada skill
+  PROPUESTAS.md                  las 45 propuestas: que entro, que no, y sin medir
 ```
 
 ## Que no hace

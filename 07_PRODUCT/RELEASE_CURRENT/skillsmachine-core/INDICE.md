@@ -1,4 +1,4 @@
-# Indice del nucleo transversal
+﻿# Indice del nucleo transversal
 
 Generado por scripts/Build-Indice.ps1. No editar a mano.
 El control de documentos es la fecha y hora de aprobacion, formato yyyy.mm.dd.HH.mm.
@@ -13,14 +13,14 @@ Skills: 12. Decisiones: 8.
 | [continuidad-de-sesion](skills/continuidad-de-sesion/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 48 |
 | [ejecucion-de-scripts](skills/ejecucion-de-scripts/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 49 |
 | [feedback-critico](skills/feedback-critico/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 46 |
-| [git-staging-explicito](skills/git-staging-explicito/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 48 |
 | [inicio-de-proyecto](skills/inicio-de-proyecto/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 49 |
-| [intercambio-con-ia](skills/intercambio-con-ia/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 48 |
 | [inventario-del-proyecto](skills/inventario-del-proyecto/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 46 |
 | [mejora-de-skills](skills/mejora-de-skills/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 49 |
 | [problemas-e-incidentes](skills/problemas-e-incidentes/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 47 |
-| [seguridad-y-secretos](skills/seguridad-y-secretos/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 48 |
 | [seleccion-de-modelo](skills/seleccion-de-modelo/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 47 |
+| [git-staging-explicito](skills/git-staging-explicito/SKILL.md) | 2026.12.27.03.37 | VIGENTE | PENDIENTE | 51 |
+| [intercambio-con-ia](skills/intercambio-con-ia/SKILL.md) | 2026.12.27.03.37 | VIGENTE | PENDIENTE | 51 |
+| [seguridad-y-secretos](skills/seguridad-y-secretos/SKILL.md) | 2026.12.27.03.37 | VIGENTE | PENDIENTE | 53 |
 
 ## Decisiones
 
