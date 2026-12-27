@@ -65,3 +65,5 @@ descripcion y cada vez que se cambia de modelo.
 - Activa: "revisemos que skills estamos usando"
 - No activa: "aplica la skill de git a este cambio"
 - Ambiguo: "falta una skill para esto" -> activa, y la idea entra como candidato
+
+Estado: los 36 casos siguen sin correr. Se corren en una sesion real con el paquete instalado.
