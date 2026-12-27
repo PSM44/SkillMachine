@@ -23,7 +23,7 @@ metadata:
 2. Escribir el script en la carpeta temporal, nunca pegarlo entero en la terminal interactiva.
 3. Pasar la compuerta de sintaxis antes de ejecutar. Si no parsea, no se ejecuta.
 4. El humano lo corre con el comando exacto entregado.
-5. El script termina imprimiendo un bloque final de estado, con seis lineas en blanco antes. Seis es el valor de esta skill: si un texto antiguo pide cinco, el conflicto esta anotado en `PROPUESTAS.md` y lo resuelve Pablo. [sin medir: A-004, B-022]
+5. El script termina imprimiendo un bloque final de estado, con cinco lineas en blanco antes. Cinco es lo que piden los textos canonicos de `16_SOURCES` y lo que imprime `New-AiTail`, con una prueba que exige exactamente cinco. Si algun dia se cambia a seis, se cambian juntos los textos, la funcion y su prueba, y eso lo autoriza Pablo. [sin medir: A-004, B-022]
 6. El humano devuelve ese bloque, no el log completo.
 
 **Cuando termina.** Cuando el bloque final existe y declara estado, bloqueo, rama, HEAD, si hubo cambios y cual es la siguiente accion. Un script sin ese bloque no esta terminado.
