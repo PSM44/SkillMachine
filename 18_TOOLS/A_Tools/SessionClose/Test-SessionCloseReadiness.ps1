@@ -361,8 +361,8 @@ $artifactMeta = [pscustomobject]@{
   radar_manifest_path = $RadarManifestPath
   radar_generated_at = if ($radarManifest -and $radarManifest.generated_at) { $radarManifest.generated_at } else { "" }
   radar_total_file_count = if ($radarManifest -and $null -ne $radarManifest.total_file_count) { $radarManifest.total_file_count } else { "" }
-  radar_core_file_count = if ($radarManifest -and $null -ne $radarManifest.core_file_count) { $radarManifest.core_file_count } else { "" }
-  radar_skipped_too_large_count = if ($radarManifest -and $null -ne $radarManifest.skipped_too_large_count) { $radarManifest.skipped_too_large_count } else { "" }
+  radar_core_file_count = if ($radarManifest -and $radarManifest.PSObject.Properties['core_file_count']) { $radarManifest.core_file_count } else { "" }
+  radar_skipped_too_large_count = if ($radarManifest -and $radarManifest.PSObject.Properties['skipped_too_large_count']) { $radarManifest.skipped_too_large_count } else { "" }
   radar_lite_exists = $radarLiteExists
   radar_fresh_against_head = $radarFreshAgainstHead
 
