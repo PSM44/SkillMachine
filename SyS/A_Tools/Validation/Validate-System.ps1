@@ -9,9 +9,85 @@ Set-Location -LiteralPath $ValidationRepoRoot
 # Runs non-destructive SkillMachine pre-commit validations.
 
 $ErrorActionPreference = "Stop"
+
+# Resolve one child PowerShell host that matches the current runtime family.
+# This block uses syntax supported by Windows PowerShell 5.1 and PowerShell 7.
+if ($PSVersionTable.PSEdition -eq 'Core') {
+    if ([System.IO.Path]::DirectorySeparatorChar -eq [char]92) {
+        $PowerShellHostName = 'pwsh.exe'
+    } else {
+        $PowerShellHostName = 'pwsh'
+    }
+} else {
+    $PowerShellHostName = 'powershell.exe'
+}
+$PowerShellHostPath = Join-Path $PSHOME $PowerShellHostName
+if (-not (Test-Path -LiteralPath $PowerShellHostPath -PathType Leaf)) {
+    $PowerShellHostCommand = Get-Command $PowerShellHostName -ErrorAction SilentlyContinue
+    if ($null -ne $PowerShellHostCommand) {
+        $PowerShellHostPath = $PowerShellHostCommand.Source
+    }
+}
+if (-not (Test-Path -LiteralPath $PowerShellHostPath -PathType Leaf)) {
+    Write-Host "FAIL: no compatible PowerShell child host available: $PowerShellHostName"
+    exit 1
+}
+
 # MB-SM-076A6: INTERNAL_RUNTIME_SCRATCH for validation only.
 # Not the external AI-exchange temp (C:\Users\aazcl\Downloads\T.AI.SkillMachine).
-$ValidationTempRoot = Join-Path $env:TEMP 'SkillsMachine.Validation'
+$ValidationTempCandidates = New-Object 'System.Collections.Generic.List[string]'
+foreach ($Candidate in @($env:TEMP, $env:TMP, $env:TMPDIR)) {
+    if (-not [string]::IsNullOrWhiteSpace($Candidate)) {
+        $ValidationTempCandidates.Add($Candidate)
+    }
+}
+if ([System.IO.Path]::DirectorySeparatorChar -eq [char]92) {
+    $LocalApplicationData = [System.Environment]::GetFolderPath(
+        [System.Environment+SpecialFolder]::LocalApplicationData
+    )
+    if (-not [string]::IsNullOrWhiteSpace($LocalApplicationData)) {
+        $ValidationTempCandidates.Add((Join-Path $LocalApplicationData 'Temp'))
+    }
+}
+try {
+    $FrameworkTempPath = [System.IO.Path]::GetTempPath()
+    if (-not [string]::IsNullOrWhiteSpace($FrameworkTempPath)) {
+        $ValidationTempCandidates.Add($FrameworkTempPath)
+    }
+} catch {
+    # Candidate validation below will fail closed when no fallback is usable.
+}
+
+$ValidationTempBase = $null
+foreach ($Candidate in $ValidationTempCandidates) {
+    $ProbePath = $null
+    try {
+        $ResolvedCandidate = [System.IO.Path]::GetFullPath($Candidate)
+        if (-not (Test-Path -LiteralPath $ResolvedCandidate -PathType Container)) {
+            continue
+        }
+        $ProbePath = Join-Path $ResolvedCandidate ('.SkillsMachine.Validation.{0}.tmp' -f ([System.Guid]::NewGuid().ToString('N')))
+        [System.IO.File]::WriteAllText($ProbePath, '')
+        Remove-Item -LiteralPath $ProbePath -Force
+        $ProbePath = $null
+        $ValidationTempBase = $ResolvedCandidate
+        break
+    } catch {
+        if ($null -ne $ProbePath -and (Test-Path -LiteralPath $ProbePath -PathType Leaf)) {
+            Remove-Item -LiteralPath $ProbePath -Force -ErrorAction SilentlyContinue
+        }
+    }
+}
+if ([string]::IsNullOrWhiteSpace($ValidationTempBase)) {
+    throw 'No existing writable runtime-compatible temporary directory is available.'
+}
+
+# Child PowerShell/Pester processes inherit these process-local values. Existing
+# valid TEMP remains the first choice; the caller's environment is not changed.
+$env:TEMP = $ValidationTempBase
+$env:TMP = $ValidationTempBase
+$env:TMPDIR = $ValidationTempBase
+$ValidationTempRoot = Join-Path $ValidationTempBase 'SkillsMachine.Validation'
 if (-not (Test-Path -LiteralPath $ValidationTempRoot -PathType Container)) {
     New-Item -ItemType Directory -Path $ValidationTempRoot -Force | Out-Null
 }
@@ -20,32 +96,32 @@ Write-Host "VALIDATION: naming"
 
 if ($env:SKILLS_DEV_TESTS -eq "1") {
   Write-Host "DEV TESTS: validator parse"
-  powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Test-ValidatorParse.ps1")
+  & $PowerShellHostPath -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Test-ValidatorParse.ps1")
   if ($LASTEXITCODE -ne 0) { exit 1 }
 
   Write-Host "DEV TESTS: validator smoke run"
-  powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Test-ValidatorRun.ps1")
+  & $PowerShellHostPath -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Test-ValidatorRun.ps1")
   if ($LASTEXITCODE -ne 0) { exit 1 }
 }
 
-powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Validate-SkillMachineNaming.ps1")
+& $PowerShellHostPath -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Validate-SkillMachineNaming.ps1")
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
 Write-Host "VALIDATION: structure"
-powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Validate-Structure.ps1")
+& $PowerShellHostPath -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Validate-Structure.ps1")
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
 Write-Host "VALIDATION: consistency"
-powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Validate-Consistency.ps1")
+& $PowerShellHostPath -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Validate-Consistency.ps1")
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
 
 
 Write-Host "VALIDATION: usecase registry schema"
-powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Validate-UsecaseRegistrySchema.ps1")
+& $PowerShellHostPath -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Validate-UsecaseRegistrySchema.ps1")
 if ($LASTEXITCODE -ne 0) { exit 1 }
 Write-Host "VALIDATION: GRC repository architecture"
-powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Validate-GRC-RepositoryArchitecture.ps1")
+& $PowerShellHostPath -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Validate-GRC-RepositoryArchitecture.ps1")
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
 # MB-SM-044B_POWERSHELL_SYNTAX_GATE
@@ -55,15 +131,7 @@ if (-not (Test-Path -LiteralPath $PowerShellSyntaxValidator -PathType Leaf)) {
     Write-Host "FAIL: missing PowerShell syntax validator: $PowerShellSyntaxValidator"
     exit 1
 }
-$PowerShellHost = Get-Command pwsh.exe -ErrorAction SilentlyContinue
-if ($null -eq $PowerShellHost) {
-    $PowerShellHost = Get-Command powershell.exe -ErrorAction SilentlyContinue
-}
-if ($null -eq $PowerShellHost) {
-    Write-Host "FAIL: no PowerShell host available for syntax gate"
-    exit 1
-}
-& $PowerShellHost.Source -NoProfile -ExecutionPolicy Bypass -File $PowerShellSyntaxValidator
+& $PowerShellHostPath -NoProfile -ExecutionPolicy Bypass -File $PowerShellSyntaxValidator
 if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
 }
@@ -75,7 +143,7 @@ if (-not (Test-Path -LiteralPath $VariableColonValidator -PathType Leaf)) {
     Write-Host "FAIL: missing PowerShell variable-colon fixture test: $VariableColonValidator"
     exit 1
 }
-& $PowerShellHost.Source -NoProfile -ExecutionPolicy Bypass -File $VariableColonValidator
+& $PowerShellHostPath -NoProfile -ExecutionPolicy Bypass -File $VariableColonValidator
 if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
 }
@@ -124,7 +192,7 @@ foreach ($automFile in @($AutomationModule, $AutomationTests, $AutomationRunner)
 # D/E. Invoke runner; capture parseable summary via repo-authorized temp root.
 $automSummaryFile = Join-Path $ValidationTempRoot ("AUTOMATION_SUMMARY_{0}.txt" -f ([System.Guid]::NewGuid().ToString('N')))
 $env:AUTOMATION_SUMMARY_FILE = $automSummaryFile
-& $PowerShellHost.Source -NoProfile -ExecutionPolicy Bypass -File $AutomationRunner
+& $PowerShellHostPath -NoProfile -ExecutionPolicy Bypass -File $AutomationRunner
 $automRunnerExit = $LASTEXITCODE
 $env:AUTOMATION_SUMMARY_FILE = $null
 
@@ -212,15 +280,15 @@ if ([int]$compilerTestSummary.TestsFailed -ne 0) {
 }
 
 Write-Host "VALIDATION: project information architecture owner"
-powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Validate-ProjectInformationArchitecture.ps1")
+& $PowerShellHostPath -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Validate-ProjectInformationArchitecture.ps1")
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
 Write-Host "VALIDATION: project information architecture functional forward tests"
-powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Test-ProjectInformationArchitectureForward.ps1")
+& $PowerShellHostPath -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Test-ProjectInformationArchitectureForward.ps1")
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
 Write-Host "VALIDATION: RADAR runtime conformance"
-powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Test-RadarRuntime.ps1")
+& $PowerShellHostPath -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "Test-RadarRuntime.ps1")
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
 Write-Host "OK: system pre-commit validation passed"

@@ -1,0 +1,68 @@
+{
+  "schema": "1.0",
+  "aprobado": "2026.12.26.20.03",
+  "nota": "Fuente unica de las prohibiciones mecanicas. La aplican los guardias y la verifica scripts/test/test_reglas.py.",
+  "comandos": [
+    {
+      "id": "GIT-ADD-TODO",
+      "patron": "git\\s+add\\s+(-A|--all)\\b",
+      "razon": "git add -A prepara todo el worktree. Nombra cada ruta del cambio buscado.",
+      "skill": "git-staging-explicito"
+    },
+    {
+      "id": "GIT-ADD-PUNTO",
+      "patron": "git\\s+add\\s+\\.(\\s|$)",
+      "razon": "git add . prepara todo el worktree. Nombra cada ruta del cambio buscado.",
+      "skill": "git-staging-explicito"
+    },
+    {
+      "id": "GIT-ADD-PATRON",
+      "patron": "git\\s+add\\s+(-\\w+\\s+)*\\*",
+      "razon": "Un patron amplio en git add arrastra archivos generados y temporales. Nombra cada ruta.",
+      "skill": "git-staging-explicito"
+    },
+    {
+      "id": "SALTO-VALIDACION",
+      "patron": "--no-verify",
+      "razon": "Saltarse el validador esta prohibido. Corrige lo que el validador reclama.",
+      "skill": "git-staging-explicito"
+    },
+    {
+      "id": "PUSH-FORZADO",
+      "patron": "git\\s+push\\s+([^\\n]*\\s)?(--force(?!-with-lease)\\b|-f\\b)",
+      "razon": "Un push forzado puede borrar trabajo ajeno. Usa --force-with-lease, que si esta permitido, y solo en tu propia rama.",
+      "skill": "git-staging-explicito"
+    },
+    {
+      "id": "BORRADO-RECURSIVO",
+      "patron": "\\brm\\s+(-\\w+\\s+)*-(\\w*r\\w*f|\\w*f\\w*r)\\w*",
+      "razon": "Un borrado recursivo forzado no se puede deshacer. Mueve a una carpeta de cuarentena y pide confirmacion.",
+      "skill": "seguridad-y-secretos"
+    },
+    {
+      "id": "DESINSTALACION",
+      "patron": "\\b(choco|winget|scoop|npm|pip|pip3|apt|apt-get)\\s+(uninstall|remove)\\b",
+      "razon": "Desinstalar software del sistema no es parte de ningun trabajo de este repositorio.",
+      "skill": "seguridad-y-secretos"
+    },
+    {
+      "id": "SECRETO-EN-CLARO",
+      "patron": "(sk-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16})",
+      "razon": "Hay algo que parece una credencial en el comando. Las credenciales van en variables de entorno, nunca en el repositorio.",
+      "skill": "seguridad-y-secretos"
+    }
+  ],
+  "escritura": {
+    "razon_fuera_de_root": "La escritura debe quedar dentro del root autorizado del proyecto.",
+    "rutas_protegidas": [
+      ".git/config",
+      ".git/hooks",
+      ".ssh",
+      "id_rsa",
+      "credentials",
+      ".env"
+    ],
+    "razon_protegida": "Esa ruta guarda credenciales o la configuracion del repositorio, y no se edita desde una sesion de IA.",
+    "skill": "seguridad-y-secretos"
+  }
+}

@@ -1,0 +1,48 @@
+---
+name: mejora-de-skills
+description: Revisa, consolida y archiva las skills y controles que se estan usando, con datos de uso en vez de opinion. Usala al cerrar una sesion para anotar candidatos, cada cierta cantidad de sesiones para la revision completa, y cada vez que se cambia de modelo. No la uses para escribir una skill nueva desde cero sin haber revisado si ya existe una que la cubra.
+license: Proprietary
+metadata:
+  aprobado: "2026.12.26.20.03"
+  estado: VIGENTE
+  dueno: Pablo San Martin
+  fuentes: "SkillsLake/05.BACKLOG/SKILL_GRC.CANDIDATES.ACTIVE.txt; 00.CATALOG/SESSION.LEARNING.REVIEW.ACTIVE.txt; SyS/A_Tools/DocumentConsistencyAudit/"
+  ultima_evaluacion: "PENDIENTE"
+---
+# Mejora de skills y controles
+
+## Contrato
+
+**Cuando aplica.** Al cerrar una sesion, para anotar candidatos. Cada cinco sesiones, para la revision completa. Al cambiar de modelo. Cuando aparece la idea de crear una skill nueva.
+
+**Cuando no aplica.** Escribir una skill nueva sin revisar antes si ya hay una que cubre el tema.
+
+**Como.**
+1. Toda idea entra como candidato, con fecha y origen. Nunca directo al canon.
+2. En la revision, mirar los datos: que skill se cargo, cual no se cargo nunca, y cual se cargo y aun asi fallo.
+3. Preferir mejorar una skill existente antes que crear otra. Preferir marcar como superada antes que borrar.
+4. Lo que no se uso en tres meses se archiva. Si hace falta, vuelve.
+5. Para promover un cambio, pasar sus casos de prueba: uno que debe activar, uno que no, y uno ambiguo.
+6. Al cambiar de modelo, volver a medir antes de confiar en los resultados anteriores.
+
+**Cuando termina.** Cuando cada candidato quedo clasificado y la decision tiene fecha. La revision cierra con decisiones, no con una lista mas larga.
+
+**Permitido.** Anotar candidatos. Proponer consolidaciones y archivos. Medir.
+
+**Prohibido.**
+- Promover a canon sin autorizacion explicita y sin pasar las pruebas.
+- Dejar que la IA genere skills por su cuenta. Bajan el rendimiento entre ocho y once puntos.
+- Agregar sin sacar. Cada revision debe poder archivar.
+- Reescribir una entrada historica del registro. En su lugar, una entrada nueva que cierra la anterior.
+
+**Por que.** La biblioteca engorda porque las revisiones solo agregan, y cada artefacto que sobra le baja el rendimiento a los que sirven: con distractores al lado, la IA carga las skills correctas en uno de cada tres intentos.
+
+## Detalle
+
+El registro de candidatos vive en `SkillsLake/05.BACKLOG/SKILL_GRC.CANDIDATES.ACTIVE.txt`, que es de solo agregar.
+La revision de aprendizaje de cada sesion, en `00.CATALOG/SESSION.LEARNING.REVIEW.ACTIVE.txt`.
+La cadencia de auditoria, en `SyS/A_Tools/DocumentConsistencyAudit/`, que ya la tiene definida en las sesiones 5, 10 y 15.
+
+## Nota para Pablo
+
+Esta skill es el ritual que preguntaste. El dato que la hace posible es el registro de que skill se cargo en cada sesion, que hoy no existe. Quedo anotado en el inventario como lo siguiente que conviene construir.

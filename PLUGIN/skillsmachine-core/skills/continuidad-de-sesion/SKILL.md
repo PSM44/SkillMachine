@@ -1,0 +1,48 @@
+---
+name: continuidad-de-sesion
+description: Abre, continua y cierra sesiones de trabajo sin perder contexto entre una y otra. Usala al retomar un proyecto en frio, al terminar una sesion, y cuando haya que dejar o leer el estado para quien siga. No la uses para dar de alta un proyecto nuevo ni para reconstruir el historial de chats.
+license: Proprietary
+metadata:
+  aprobado: "2026.12.26.20.03"
+  estado: VIGENTE
+  dueno: Pablo San Martin
+  fuentes: "SkillsLake/01.SKILLS/10.SKILL.BATON.txt; SkillsLake/01.SKILLS/22.SKILL.PROJECT_LIFECYCLE_POLICY.txt; SyS/00.0_BATON_SKILLMACHINE.txt"
+  controles: "GRCLake/01.CONTROLS/GRC.SESSION_CLOSE_DIRTY_SCOPE_CONTROL.txt; GRCLake/01.CONTROLS/GRC.PROJECT_CONTEXT_IDENTITY.txt"
+  ultima_evaluacion: "PENDIENTE"
+---
+# Continuidad de sesion
+
+## Contrato
+
+**Cuando aplica.** Arranque en frio sin contexto previo. Cierre de sesion. Traspaso a otra sesion, modelo o persona.
+
+**Cuando no aplica.** Nacimiento de un proyecto. El historial de conversaciones, que no es autoridad y no se carga.
+
+**Como.**
+1. En frio, leer el BATON y nada mas. Es el unico arranque.
+2. Validar identidad antes de tocar nada: proyecto de la conversacion, root operativo, rama, HEAD y tarea activa deben coincidir.
+3. Trabajar.
+4. Al cerrar, actualizar el BATON, anotar candidatos de mejora y registrar lo que quedo pendiente con su condicion de desbloqueo.
+5. Declarar por separado si hubo commit y si hubo push. Uno no implica el otro.
+
+**Cuando termina.** Cuando el BATON refleja el estado real y el cierre declara su resultado: cerrado, cerrado con revision pendiente, o bloqueado con su causa.
+
+**Permitido.** Leer y actualizar el BATON. Anotar candidatos. Declarar bloqueos.
+
+**Prohibido.**
+- Cerrar como limpio con el worktree sucio fuera del alcance declarado. En su lugar, declarar revision pendiente.
+- Recrear un archivo de identidad paralelo al documento HUMAN. Quedo retirado y no vuelve.
+- Cargar el historial de conversaciones para reconstruir contexto. En su lugar, el BATON.
+- Mezclar identidades de proyectos distintos en un mismo cierre.
+
+**Por que.** Un cierre que miente sobre el estado cuesta la sesion siguiente completa, y el arranque en frio es el momento donde mas barato sale equivocarse de proyecto.
+
+## Detalle
+
+El contenido y el formato del BATON estan en `SkillsLake/01.SKILLS/10.SKILL.BATON.txt`.
+El procedimiento de apertura, ejecucion y cierre, en `SkillsLake/01.SKILLS/22.SKILL.PROJECT_LIFECYCLE_POLICY.txt`.
+El BATON vivo de este repositorio es `SyS/00.0_BATON_SKILLMACHINE.txt`.
+
+## Nota para Pablo
+
+El BATON de este repositorio tiene 141 KB y bloques de HEAD antiguos. Esta anotado en el inventario como deuda: sirve, pero hay que podarlo para que siga siendo un arranque y no un archivo historico.

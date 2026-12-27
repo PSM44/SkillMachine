@@ -1,0 +1,21 @@
+{
+  "name": "skillsmachine",
+  "description": "Skills y controles transversales de PS.SkillsMachine.",
+  "owner": {
+    "name": "Pablo San Martin"
+  },
+  "plugins": [
+    {
+      "name": "skillsmachine-core",
+      "source": "./skillsmachine-core",
+      "description": "Nucleo transversal: como se trabaja, que esta permitido y que no.",
+      "category": "governance",
+      "tags": [
+        "grc",
+        "continuidad",
+        "git",
+        "ejecucion"
+      ]
+    }
+  ]
+}
