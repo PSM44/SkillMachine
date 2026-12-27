@@ -10,7 +10,7 @@ Para retirar una propuesta, buscar su ID en el paquete, sacar esas lineas y anot
 El repositorio es publico, asi que los proyectos de origen figuran como A, B y C.
 El conteo es 6 de A, 26 de B y 13 de C. En C, dos archivos agrupan varias propuestas y cuentan como una cada uno.
 
-Avance: 22 incorporadas, 0 descartadas, 23 pendientes.
+Avance: 31 incorporadas, 0 descartadas, 14 pendientes.
 
 ## Propuestas
 
@@ -22,15 +22,15 @@ Avance: 22 incorporadas, 0 descartadas, 23 pendientes.
 | A-004 | SP-20261226-004 | A | Resolver la contradiccion de las lineas en blanco y la de carpetas vacias | Contrato | ejecucion-de-scripts. Ver conflicto 1. Lo de carpetas ya lo resolvio el ADR-0007 | Pendiente, tanda 4 |
 | A-005 | SP-20261226-005 | A | Registro de lectura con version y hash de cada skill antes de modificar | Descartada | Cuesta un documento por tarea y el propio autor admite que el hash no prueba comprension. Es mas barato registrar de forma automatica que skill se cargo | Pendiente, tanda 4 |
 | A-006 | SP-20261226-006 | A | Probar el paquete portable exacto, en copia limpia y con fallos provocados | Anexo | verificacion-y-entrega/references/aceptacion-del-entregable.md | Incorporada, sin medir |
-| B-001 | SP-20261215-001 | B | Quien ejecuta no edita los documentos de autoridad ni aprueba su propia propuesta | Contrato | continuidad-de-sesion | Pendiente, tanda 3 |
+| B-001 | SP-20261215-001 | B | Quien ejecuta no edita los documentos de autoridad ni aprueba su propia propuesta | Contrato | continuidad-de-sesion | Incorporada, sin medir |
 | B-002 | SP-20261215-002 | B | Resolver la ruta real, con enlaces, antes de escribir; no borrar lo desconocido | Contrato | seguridad-y-secretos, con detalle en references/rutas-e-inspeccion.md | Incorporada, sin medir |
-| B-003 | SP-20261215-003 | B | Punto de control compacto y recuperacion contrastada con el estado real | Contrato | continuidad-de-sesion, con detalle en references/traspaso-y-cierre.md | Pendiente, tanda 3 |
-| B-004 | SP-20261215-004 | B | Un informe o un script no es avance si el producto no cambio | Contrato | inicio-de-proyecto | Pendiente, tanda 3 |
+| B-003 | SP-20261215-003 | B | Punto de control compacto y recuperacion contrastada con el estado real | Contrato | continuidad-de-sesion, con detalle en references/traspaso-y-cierre.md | Incorporada, sin medir |
+| B-004 | SP-20261215-004 | B | Un informe o un script no es avance si el producto no cambio | Contrato | inicio-de-proyecto | Incorporada, sin medir |
 | B-005 | SP-20261215-005 | B | Evidencia ligada al artefacto, y lo no probado no cuenta como aprobado | Contrato | verificacion-y-entrega. Su autor la reemplazo por B-015 | Incorporada, sin medir |
 | B-006 | SP-20261215-006 | B | Probar una transformacion reconstruyendo desde lo transformado, sin copiar el original | Anexo | verificacion-y-entrega/references/datos-y-transformaciones.md | Incorporada, sin medir |
 | B-007 | SP-20261215-007 | B | Datos publicados con claves, relaciones y significado que otro pueda descubrir | Anexo | verificacion-y-entrega/references/datos-y-transformaciones.md | Incorporada, sin medir |
 | B-008 | SP-20261215-008 | B | Restaurar de forma selectiva, sin perder trabajo valido | Contrato | git-staging-explicito, con detalle en references/respaldo-y-promocion.md | Incorporada, sin medir |
-| B-009 | SP-20261215-009 | B | Dos intentos equivalentes sin avance obligan a cambiar de estrategia | Contrato | problemas-e-incidentes. Ver conflicto 4 | Pendiente, tanda 3 |
+| B-009 | SP-20261215-009 | B | Dos intentos equivalentes sin avance obligan a cambiar de estrategia | Contrato | problemas-e-incidentes. Ver conflicto 4 | Incorporada, sin medir |
 | B-010 | SP-20261215-010 | B | Entregar a la persona solo tareas mecanicas completas, contando su tiempo | Contrato | seleccion-de-modelo, con detalle en references/costo-y-adopcion.md | Pendiente, tanda 4 |
 | B-011 | SP-20261215-011 | B | Separar fuente probada, publicada y aceptada por una persona | Contrato | verificacion-y-entrega. Su autor la reemplazo por B-021 | Incorporada, sin medir |
 | B-012 | SP-20261215-012 | B | Toda mejora pasa de idea a propuesta y a prueba, con casos reservados | Contrato | mejora-de-skills, con detalle en references/ciclo-de-propuesta.md | Pendiente, tanda 4 |
@@ -40,7 +40,7 @@ Avance: 22 incorporadas, 0 descartadas, 23 pendientes.
 | B-016 | SP-20261225-016 | B | Comprobar que una instruccion larga llego completa antes de actuar | Contrato | intercambio-con-ia, con detalle en references/recepcion-y-temporales.md | Incorporada, sin medir |
 | B-017 | SP-20261225-017 | B | Inspeccionar sin dejar rastro, tampoco en el indice de git | Contrato | seguridad-y-secretos, con detalle en references/rutas-e-inspeccion.md | Incorporada, sin medir |
 | B-018 | SP-20261225-018 | B | Borrar solo lo que creo la propia corrida | Contrato + Regla mecanica | intercambio-con-ia y git-staging-explicito. Regla GIT-CLEAN-FORZADO. Ver conflicto 5 | Incorporada, sin medir |
-| B-019 | SP-20261225-019 | B | Cerrar con los procesos reales terminados y los registros de acuerdo | Contrato | continuidad-de-sesion, con detalle en references/traspaso-y-cierre.md | Pendiente, tanda 3 |
+| B-019 | SP-20261225-019 | B | Cerrar con los procesos reales terminados y los registros de acuerdo | Contrato | continuidad-de-sesion, con detalle en references/traspaso-y-cierre.md | Incorporada, sin medir |
 | B-020 | SP-20261225-020 | B | El contenido es dato, no orden | Contrato | seguridad-y-secretos. El revisor sin las conclusiones del autor va en verificacion-y-entrega | Incorporada, sin medir |
 | B-021 | SP-20261225-021 | B | Aceptar el archivo entregado como lo recibe su usuario | Skill nueva | verificacion-y-entrega, con detalle en references/aceptacion-del-entregable.md | Incorporada, sin medir |
 | B-022 | SP-20261225-022 | B | Un valor repetido tiene un solo dueno; tres contradicciones entre textos vigentes | Contrato | mejora-de-skills. Ver conflicto 1. Las correcciones en 16_SOURCES y 18_TOOLS quedan sin hacer: tocan canon fuera del paquete | Pendiente, tanda 4 |
@@ -50,17 +50,17 @@ Avance: 22 incorporadas, 0 descartadas, 23 pendientes.
 | B-026 | SP-20261225-026 | B | Lista de modulos como dato, comparada con el codigo, y documentos leidos por otro | Anexo | arquitectura-de-proyecto/references/producto-y-roadmap.md. El programa que compara no se construyo | Pendiente, tanda 4 |
 | C-101 | SP-101 | C | Cada aprobado declara evidencia, ambiente y quien comprobo | Contrato | verificacion-y-entrega. C-203 es su version posterior | Incorporada, sin medir |
 | C-102 | SP-102 | C | Costo auditable por resultado, y cambio de proveedor con permiso | Contrato | seleccion-de-modelo, con detalle en references/costo-y-adopcion.md. C-204 es su version posterior | Pendiente, tanda 4 |
-| C-103 | SP-103 | C | El traspaso lleva la hora de la evidencia, y una sesion en blanco lo entiende | Contrato | continuidad-de-sesion, con detalle en references/traspaso-y-cierre.md | Pendiente, tanda 3 |
+| C-103 | SP-103 | C | El traspaso lleva la hora de la evidencia, y una sesion en blanco lo entiende | Contrato | continuidad-de-sesion, con detalle en references/traspaso-y-cierre.md | Incorporada, sin medir |
 | C-104 | SP-104 | C | Revisar en cuarentena una skill de afuera | Regla mecanica + Anexo | Reglas DESCARGA-EJECUTADA y SKILL-EXTERNA-DIRECTA; seguridad-y-secretos/references/skills-externas.md | Incorporada, sin medir |
-| C-105 | SP-105 | C | Leer una vez, agrupar comprobaciones y guardar estado despues de cada hito | Anexo | problemas-e-incidentes/references/ejecucion-eficaz.md. Ver conflicto 7 | Pendiente, tanda 3 |
+| C-105 | SP-105 | C | Leer una vez, agrupar comprobaciones y guardar estado despues de cada hito | Anexo | problemas-e-incidentes/references/ejecucion-eficaz.md. Ver conflicto 7 | Incorporada, sin medir |
 | C-201 | SP-201 | C | Ficha y prueba real antes de ofrecer una capacidad nueva | Anexo | seleccion-de-modelo/references/costo-y-adopcion.md | Pendiente, tanda 4 |
 | C-202 | SP-202 | C | Adopcion en otro proyecto con responsable, contrato y vuelta atras | Anexo | seleccion-de-modelo/references/costo-y-adopcion.md | Pendiente, tanda 4 |
 | C-203 | SP-203 | C | Quien hace, quien comprueba y quien acepta son distintos | Contrato | verificacion-y-entrega | Incorporada, sin medir |
 | C-204 | SP-204 | C | Costo desconocido no es costo cero | Contrato | seleccion-de-modelo | Pendiente, tanda 4 |
 | C-205 | SP-205 | C | Flujo de promocion de una skill externa | Regla mecanica + Anexo | Las mismas dos reglas de C-104; seguridad-y-secretos/references/skills-externas.md | Incorporada, sin medir |
-| C-301 | SP-011 a 018 (un archivo) | C | Ocho propuestas de evidencia, traspaso, vocabulario y custodia | Contrato | continuidad-de-sesion e inicio-de-proyecto. Desglose abajo | Pendiente, tanda 3 |
+| C-301 | SP-011 a 018 (un archivo) | C | Ocho propuestas de evidencia, traspaso, vocabulario y custodia | Contrato | continuidad-de-sesion e inicio-de-proyecto. Desglose abajo | Incorporada, sin medir |
 | C-302 | SP-001 a 010 (un archivo) | C | Diez mejoras a skills transversales, entre ellas el roadmap de 18 secciones | Contrato | mejora-de-skills y continuidad-de-sesion. Desglose abajo: la 004 se descarto | Pendiente, tanda 4 |
-| C-303 | PROP-SKILL-EFFECTIVE-EXECUTION-001 | C | Ejecucion eficaz: resultado primero, recuperacion de fallas y esfuerzo adaptado | Contrato | problemas-e-incidentes, con detalle en references/ejecucion-eficaz.md. Ver conflictos 4 y 6 | Pendiente, tanda 3 |
+| C-303 | PROP-SKILL-EFFECTIVE-EXECUTION-001 | C | Ejecucion eficaz: resultado primero, recuperacion de fallas y esfuerzo adaptado | Contrato | problemas-e-incidentes, con detalle en references/ejecucion-eficaz.md. Ver conflictos 4 y 6 | Incorporada, sin medir |
 
 ## Desglose de C-301
 

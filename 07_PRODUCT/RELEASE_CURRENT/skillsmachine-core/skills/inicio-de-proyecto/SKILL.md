@@ -3,7 +3,7 @@ name: inicio-de-proyecto
 description: "Da de alta un proyecto nuevo: define su primer resultado, sus limites de inversion y el conjunto minimo de skills y controles que va a usar. Usala cuando se crea un proyecto, cuando se inscribe uno existente en SkillsMachine, o cuando un proyecto no tiene HUMAN, BATON ni inventario. No la uses para retomar una sesion ya abierta ni para reparar la estructura de un repositorio existente."
 license: Proprietary
 metadata:
-  aprobado: "2026.12.26.20.03"
+  aprobado: "2026.12.27.03.37"
   estado: VIGENTE
   dueno: Pablo San Martin
   fuentes: "16_SOURCES/GRC/AA.CONSTITUTION/; 16_SOURCES/SKILLS/01.SKILLS/20.SKILL.PROJECT_BOOTSTRAP_POLICY.txt; 07_PRODUCT/USECASES/01.NEW_PROJECT/"
@@ -34,6 +34,7 @@ metadata:
 - Crear carpetas vacias por simetria. En su lugar, materializar cuando haya tres artefactos reales o un limite duro que lo justifique.
 - Abrir un segundo frente activo sin cerrar, pausar o bajar de prioridad el anterior.
 - Empezar a construir sin limite de inversion ni plan B declarados.
+- Contar como avance un informe, un plan o un script si el resultado prometido no cambio. En su lugar, mostrar el resultado funcionando. [sin medir: B-004, C-301]
 - Copiar el nucleo transversal dentro del proyecto. En su lugar, instalar el paquete y fijar su version.
 
 **Por que.** Sin primer resultado definido, los proyectos se expanden en gobernanza y herramientas y nunca llegan a producto. Ver decisiones/ADR-0002-nucleo-como-paquete.md.

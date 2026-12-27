@@ -10,16 +10,16 @@ Skills: 13. Decisiones: 8.
 | Skill | Aprobado | Estado | Evaluacion | Lineas |
 | --- | --- | --- | --- | --- |
 | [arquitectura-de-proyecto](skills/arquitectura-de-proyecto/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 55 |
-| [continuidad-de-sesion](skills/continuidad-de-sesion/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 48 |
 | [ejecucion-de-scripts](skills/ejecucion-de-scripts/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 49 |
 | [feedback-critico](skills/feedback-critico/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 46 |
-| [inicio-de-proyecto](skills/inicio-de-proyecto/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 49 |
 | [inventario-del-proyecto](skills/inventario-del-proyecto/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 46 |
 | [mejora-de-skills](skills/mejora-de-skills/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 49 |
-| [problemas-e-incidentes](skills/problemas-e-incidentes/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 47 |
 | [seleccion-de-modelo](skills/seleccion-de-modelo/SKILL.md) | 2026.12.26.20.03 | VIGENTE | PENDIENTE | 47 |
+| [continuidad-de-sesion](skills/continuidad-de-sesion/SKILL.md) | 2026.12.27.03.37 | VIGENTE | PENDIENTE | 52 |
 | [git-staging-explicito](skills/git-staging-explicito/SKILL.md) | 2026.12.27.03.37 | VIGENTE | PENDIENTE | 51 |
+| [inicio-de-proyecto](skills/inicio-de-proyecto/SKILL.md) | 2026.12.27.03.37 | VIGENTE | PENDIENTE | 50 |
 | [intercambio-con-ia](skills/intercambio-con-ia/SKILL.md) | 2026.12.27.03.37 | VIGENTE | PENDIENTE | 51 |
+| [problemas-e-incidentes](skills/problemas-e-incidentes/SKILL.md) | 2026.12.27.03.37 | VIGENTE | PENDIENTE | 50 |
 | [seguridad-y-secretos](skills/seguridad-y-secretos/SKILL.md) | 2026.12.27.03.37 | VIGENTE | PENDIENTE | 53 |
 | [verificacion-y-entrega](skills/verificacion-y-entrega/SKILL.md) | 2026.12.27.03.37 | CANDIDATO | PENDIENTE | 52 |
 
