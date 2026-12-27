@@ -843,6 +843,7 @@ function Invoke-RadarScan {
         (Join-Path $RootPath '18_TOOLS\A_Tools\Radar')
         (Join-Path $RootPath '18_TOOLS\A_Tools\OneShots\Backups')
         (Join-Path $RootPath 'IA.History')
+        (Join-Path $RootPath 'old')
     )
     $excluded = @()
     $seenEx = @{}
