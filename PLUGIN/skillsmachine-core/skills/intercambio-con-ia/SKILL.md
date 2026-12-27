@@ -1,6 +1,6 @@
 ---
 name: intercambio-con-ia
-description: Prepara y entrega contexto y evidencia a una IA sin inundarla ni perder archivos. Usala cuando haya que subir contexto o resultados a un chat, cuando una entrega se deba partir en tandas, y cuando se use una carpeta temporal de intercambio. No la uses para decidir el contenido ni para publicar en el repositorio.
+description: "Prepara y entrega contexto y evidencia a una IA sin inundarla ni perder archivos. Usala cuando haya que subir contexto o resultados a un chat, cuando una entrega se deba partir en tandas, y cuando se use una carpeta temporal de intercambio. No la uses para decidir el contenido ni para publicar en el repositorio."
 license: Proprietary
 metadata:
   aprobado: "2026.12.26.20.03"

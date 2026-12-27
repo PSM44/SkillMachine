@@ -1,6 +1,6 @@
 ---
 name: feedback-critico
-description: Revisa un documento, un plan, un prompt o una propuesta buscando fisuras, omisiones y riesgos, sin halagos ni relleno. Usala cuando se pida opinion o revision, antes de aprobar algo, y antes de escribir un prompt relevante. No la uses para depurar una falla tecnica ni para ejecutar el trabajo revisado.
+description: "Revisa un documento, un plan, un prompt o una propuesta buscando fisuras, omisiones y riesgos, sin halagos ni relleno. Usala cuando se pida opinion o revision, antes de aprobar algo, y antes de escribir un prompt relevante. No la uses para depurar una falla tecnica ni para ejecutar el trabajo revisado."
 license: Proprietary
 metadata:
   aprobado: "2026.12.26.20.03"

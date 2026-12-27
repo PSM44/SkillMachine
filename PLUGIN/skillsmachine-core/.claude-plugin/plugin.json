@@ -1,6 +1,5 @@
 {
   "name": "skillsmachine-core",
-  "displayName": "SkillsMachine Core",
   "version": "0.1.0",
   "description": "Skills y controles transversales de SkillsMachine: como se trabaja, que esta permitido y que no.",
   "author": {
@@ -12,9 +11,5 @@
     "grc",
     "continuidad",
     "git"
-  ],
-  "metadata": {
-    "aprobado": "2026.12.26.20.03",
-    "control_de_documentos": "INDICE.md"
-  }
+  ]
 }

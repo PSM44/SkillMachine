@@ -1,6 +1,6 @@
 ---
 name: continuidad-de-sesion
-description: Abre, continua y cierra sesiones de trabajo sin perder contexto entre una y otra. Usala al retomar un proyecto en frio, al terminar una sesion, y cuando haya que dejar o leer el estado para quien siga. No la uses para dar de alta un proyecto nuevo ni para reconstruir el historial de chats.
+description: "Abre, continua y cierra sesiones de trabajo sin perder contexto entre una y otra. Usala al retomar un proyecto en frio, al terminar una sesion, y cuando haya que dejar o leer el estado para quien siga. No la uses para dar de alta un proyecto nuevo ni para reconstruir el historial de chats."
 license: Proprietary
 metadata:
   aprobado: "2026.12.26.20.03"

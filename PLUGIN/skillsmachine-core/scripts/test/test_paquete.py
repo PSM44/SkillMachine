@@ -18,7 +18,12 @@ if pj.exists():
     d = json.loads(pj.read_text(encoding="utf-8"))
     chk("name" in d, "plugin.json sin name")
     chk(not re.match(r"(?i)^(claude|anthropic)", d.get("name","")), "nombre reservado en plugin.json")
-    chk(d.get("metadata",{}).get("aprobado"), "plugin.json sin metadata.aprobado")
+
+ap = RAIZ/"APROBACION.md"
+chk(ap.exists(), "falta APROBACION.md")
+if ap.exists():
+    chk(re.search(r"^aprobado: \d{4}\.\d{2}\.\d{2}\.\d{2}\.\d{2}\s*$", ap.read_text(encoding="utf-8"), re.M),
+        "APROBACION.md sin aprobado yyyy.mm.dd.HH.mm")
 
 mk = RAIZ.parent/".claude-plugin"/"marketplace.json"
 chk(mk.exists(), "falta marketplace.json")

@@ -4,7 +4,7 @@ Nucleo transversal de PS.SkillsMachine: como se trabaja con la IA, por que, y qu
 permitido y que no. Se instala en cada proyecto como paquete, no se copia.
 
 - aprobado: 2026.12.26.20.03
-- contenido: 12 skills, 5 decisiones, 8 reglas mecanicas, 36 casos de evaluacion
+- contenido: 12 skills, 5 decisiones, 9 reglas mecanicas, 36 casos de evaluacion
 - indice: [INDICE.md](INDICE.md) | inventario de origen: [INVENTARIO.md](INVENTARIO.md)
 
 ## Que resuelve
@@ -68,6 +68,7 @@ PowerShell. Los guardias si son PowerShell, porque es el shell del entorno de Pa
 ```
 skillsmachine-core/
   .claude-plugin/plugin.json     manifiesto del paquete
+  APROBACION.md                  fecha de aprobacion del paquete
   skills/<nombre>/SKILL.md       un archivo por tema
   hooks/hooks.json               engancha los dos guardias antes de ejecutar
   scripts/reglas.json            fuente unica de las reglas mecanicas

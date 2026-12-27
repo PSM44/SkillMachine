@@ -1,6 +1,6 @@
 ---
 name: ejecucion-de-scripts
-description: Entrega y ejecuta scripts de forma controlada por el humano, con salida final parseable. Usala cuando la IA deba producir un ejecutable en PowerShell, Bash, Python o Node, cuando un script sea largo para pegar en la terminal, o cuando haya que devolver evidencia de una corrida. No la uses para comandos sueltos de lectura ni para decidir que modelo usar.
+description: "Entrega y ejecuta scripts de forma controlada por el humano, con salida final parseable. Usala cuando la IA deba producir un ejecutable en PowerShell, Bash, Python o Node, cuando un script sea largo para pegar en la terminal, o cuando haya que devolver evidencia de una corrida. No la uses para comandos sueltos de lectura ni para decidir que modelo usar."
 license: Proprietary
 metadata:
   aprobado: "2026.12.26.20.03"

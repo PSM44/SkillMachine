@@ -7,8 +7,9 @@
 #>
 [CmdletBinding()]
 param(
-    [string] $Raiz = (Split-Path -Parent $PSScriptRoot)
+    [string] $Raiz
 )
+if ([string]::IsNullOrWhiteSpace($Raiz)) { $Raiz = Split-Path -Parent $PSScriptRoot }
 
 $ErrorActionPreference = 'Stop'
 

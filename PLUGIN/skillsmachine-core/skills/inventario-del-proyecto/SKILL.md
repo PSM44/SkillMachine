@@ -1,6 +1,6 @@
 ---
 name: inventario-del-proyecto
-description: Describe el contenido real de un proyecto en disco de forma determinista y legible para humanos y para IA. Usala cuando haya que saber que hay en un repositorio, detectar deriva entre lo declarado y lo real, o preparar contexto antes de un cambio estructural. No la uses para interpretar negocio, sacar conclusiones ni decidir que se cambia.
+description: "Describe el contenido real de un proyecto en disco de forma determinista y legible para humanos y para IA. Usala cuando haya que saber que hay en un repositorio, detectar deriva entre lo declarado y lo real, o preparar contexto antes de un cambio estructural. No la uses para interpretar negocio, sacar conclusiones ni decidir que se cambia."
 license: Proprietary
 metadata:
   aprobado: "2026.12.26.20.03"

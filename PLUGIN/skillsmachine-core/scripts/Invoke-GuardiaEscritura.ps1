@@ -29,12 +29,14 @@ $config = (Get-Content -LiteralPath $rutaReglas -Raw -Encoding utf8 | ConvertFro
 
 $root = $env:CLAUDE_PROJECT_DIR
 if ([string]::IsNullOrWhiteSpace($root)) { $root = (Get-Location).Path }
-$rootCompleto = [System.IO.Path]::GetFullPath($root)
+# Las rutas se comparan con un solo separador: "/" pasa al nativo ("\" en Windows).
+$separador = [System.IO.Path]::DirectorySeparatorChar
+$rootCompleto = [System.IO.Path]::GetFullPath($root.Replace('/', $separador))
 if (-not $rootCompleto.EndsWith([System.IO.Path]::DirectorySeparatorChar)) {
     $rootCompleto = $rootCompleto + [System.IO.Path]::DirectorySeparatorChar
 }
 
-$destinoCompleto = [System.IO.Path]::GetFullPath($destino)
+$destinoCompleto = [System.IO.Path]::GetFullPath($destino.Replace('/', $separador))
 
 if (-not $destinoCompleto.StartsWith($rootCompleto, [System.StringComparison]::OrdinalIgnoreCase)) {
     Write-Negativa ("[FUERA-DE-ROOT] {0} Destino: {1}. Root autorizado: {2}" -f $config.razon_fuera_de_root, $destinoCompleto, $rootCompleto)
@@ -42,7 +44,8 @@ if (-not $destinoCompleto.StartsWith($rootCompleto, [System.StringComparison]::O
 }
 
 foreach ($protegida in $config.rutas_protegidas) {
-    if ($destinoCompleto -like ('*' + $protegida + '*')) {
+    $fragmento = $protegida.Replace('/', $separador)
+    if ($destinoCompleto -like ('*' + $fragmento + '*')) {
         Write-Negativa ("[RUTA-PROTEGIDA] {0} Destino: {1}" -f $config.razon_protegida, $destinoCompleto)
         exit 0
     }

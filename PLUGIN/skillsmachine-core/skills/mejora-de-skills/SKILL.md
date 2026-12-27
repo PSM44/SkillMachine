@@ -1,6 +1,6 @@
 ---
 name: mejora-de-skills
-description: Revisa, consolida y archiva las skills y controles que se estan usando, con datos de uso en vez de opinion. Usala al cerrar una sesion para anotar candidatos, cada cierta cantidad de sesiones para la revision completa, y cada vez que se cambia de modelo. No la uses para escribir una skill nueva desde cero sin haber revisado si ya existe una que la cubra.
+description: "Revisa, consolida y archiva las skills y controles que se estan usando, con datos de uso en vez de opinion. Usala al cerrar una sesion para anotar candidatos, cada cierta cantidad de sesiones para la revision completa, y cada vez que se cambia de modelo. No la uses para escribir una skill nueva desde cero sin haber revisado si ya existe una que la cubra."
 license: Proprietary
 metadata:
   aprobado: "2026.12.26.20.03"

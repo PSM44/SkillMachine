@@ -1,6 +1,6 @@
 ---
 name: problemas-e-incidentes
-description: Ataca un problema con metodo y registra lo aprendido, en vez de probar cambios al azar. Usala cuando algo falla, cuando un arreglo no funciona a la primera, y cuando el mismo error se repite. No la uses para feedback sobre un documento ni para decidir si una idea entra al alcance.
+description: "Ataca un problema con metodo y registra lo aprendido, en vez de probar cambios al azar. Usala cuando algo falla, cuando un arreglo no funciona a la primera, y cuando el mismo error se repite. No la uses para feedback sobre un documento ni para decidir si una idea entra al alcance."
 license: Proprietary
 metadata:
   aprobado: "2026.12.26.20.03"

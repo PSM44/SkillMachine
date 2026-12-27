@@ -1,4 +1,4 @@
-# Indice del nucleo transversal
+﻿# Indice del nucleo transversal
 
 Generado por scripts/Build-Indice.ps1. No editar a mano.
 El control de documentos es la fecha y hora de aprobacion, formato yyyy.mm.dd.HH.mm.

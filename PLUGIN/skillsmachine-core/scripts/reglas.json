@@ -5,25 +5,25 @@
   "comandos": [
     {
       "id": "GIT-ADD-TODO",
-      "patron": "git\\s+add\\s+(-A|--all)\\b",
-      "razon": "git add -A prepara todo el worktree. Nombra cada ruta del cambio buscado.",
+      "patron": "\\bgit\\s+(?:-[Cc]\\s+(?:\"[^\"]*\"|'[^']*'|\\S+)\\s+)*add\\s+(?:-\\S+\\s+)*(?:-A|--all|-u|--update)(?![\\w-])",
+      "razon": "git add -A y git add -u preparan archivos sin nombrarlos. Nombra cada ruta del cambio buscado.",
       "skill": "git-staging-explicito"
     },
     {
       "id": "GIT-ADD-PUNTO",
-      "patron": "git\\s+add\\s+\\.(\\s|$)",
+      "patron": "\\bgit\\s+(?:-[Cc]\\s+(?:\"[^\"]*\"|'[^']*'|\\S+)\\s+)*add\\s+(?:-\\S+\\s+)*[\"']?\\.[\\\\/]?[\"']?(?=[\\s;&|)]|$)",
       "razon": "git add . prepara todo el worktree. Nombra cada ruta del cambio buscado.",
       "skill": "git-staging-explicito"
     },
     {
       "id": "GIT-ADD-PATRON",
-      "patron": "git\\s+add\\s+(-\\w+\\s+)*\\*",
+      "patron": "\\bgit\\s+(?:-[Cc]\\s+(?:\"[^\"]*\"|'[^']*'|\\S+)\\s+)*add\\s+(?:-\\S+\\s+)*[\"']?\\*",
       "razon": "Un patron amplio en git add arrastra archivos generados y temporales. Nombra cada ruta.",
       "skill": "git-staging-explicito"
     },
     {
       "id": "SALTO-VALIDACION",
-      "patron": "--no-verify",
+      "patron": "--no-verify|\\bgit\\s+(?:-[Cc]\\s+(?:\"[^\"]*\"|'[^']*'|\\S+)\\s+)*commit\\s+(?:(?:\"[^\"]*\"|'[^']*'|[^\\s\"';&|]+)\\s+)*-[aeiopqsvz]*n[a-z]*(?=[\\s;&|)]|$)",
       "razon": "Saltarse el validador esta prohibido. Corrige lo que el validador reclama.",
       "skill": "git-staging-explicito"
     },
@@ -36,6 +36,12 @@
     {
       "id": "BORRADO-RECURSIVO",
       "patron": "\\brm\\s+(-\\w+\\s+)*-(\\w*r\\w*f|\\w*f\\w*r)\\w*",
+      "razon": "Un borrado recursivo forzado no se puede deshacer. Mueve a una carpeta de cuarentena y pide confirmacion.",
+      "skill": "seguridad-y-secretos"
+    },
+    {
+      "id": "BORRADO-RECURSIVO-PS",
+      "patron": "(?<![\\w./\\\\-])(?:Remove-Item|ri|rm|del|erase|rd|rmdir)\\b(?=[^;&|\\n]*\\s-r(?:e|ec\\w*)?(?![\\w-]))(?=[^;&|\\n]*\\s-f(?:or?|orc\\w*)?(?![\\w-]))",
       "razon": "Un borrado recursivo forzado no se puede deshacer. Mueve a una carpeta de cuarentena y pide confirmacion.",
       "skill": "seguridad-y-secretos"
     },

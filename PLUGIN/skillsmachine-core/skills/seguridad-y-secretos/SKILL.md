@@ -1,6 +1,6 @@
 ---
 name: seguridad-y-secretos
-description: Mantiene el trabajo dentro del perimetro autorizado y las credenciales fuera del repositorio. Usala antes de escribir fuera del root, al manejar claves o datos sensibles, antes de cualquier borrado, y al verificar donde quedo realmente un archivo entregado. No la uses para permisos del sistema operativo ni para seguridad de un producto que se despliega.
+description: "Mantiene el trabajo dentro del perimetro autorizado y las credenciales fuera del repositorio. Usala antes de escribir fuera del root, al manejar claves o datos sensibles, antes de cualquier borrado, y al verificar donde quedo realmente un archivo entregado. No la uses para permisos del sistema operativo ni para seguridad de un producto que se despliega."
 license: Proprietary
 metadata:
   aprobado: "2026.12.26.20.03"

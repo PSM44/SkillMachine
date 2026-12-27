@@ -1,6 +1,6 @@
 ---
 name: git-staging-explicito
-description: Prepara, confirma y publica cambios en git con stage explicito, archivo por archivo. Usala antes de cualquier git add, commit, push o merge, y cuando el worktree tenga cambios sin clasificar. No la uses para resolver conflictos de merge, reescribir historia, ni para operaciones de solo lectura como status, log o diff.
+description: "Prepara, confirma y publica cambios en git con stage explicito, archivo por archivo. Usala antes de cualquier git add, commit, push o merge, y cuando el worktree tenga cambios sin clasificar. No la uses para resolver conflictos de merge, reescribir historia, ni para operaciones de solo lectura como status, log o diff."
 license: Proprietary
 metadata:
   aprobado: "2026.12.26.20.03"
@@ -45,4 +45,4 @@ El punto de retorno antes de aplicar cambios, en `SkillsLake/01.SKILLS/16.SKILL.
 
 ## Nota para Pablo
 
-Las cuatro prohibiciones ya no dependen de que la IA haya leido este archivo. El guardia de comandos las revisa antes de ejecutar y las rechaza, con o sin skill cargada. Probado contra 28 casos.
+Las cuatro prohibiciones ya no dependen de que la IA haya leido este archivo. El guardia de comandos las revisa antes de ejecutar y las rechaza, con o sin skill cargada. Probado contra 48 casos.

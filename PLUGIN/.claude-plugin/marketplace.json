@@ -1,6 +1,8 @@
 {
   "name": "skillsmachine",
-  "description": "Skills y controles transversales de PS.SkillsMachine.",
+  "metadata": {
+    "description": "Skills y controles transversales de PS.SkillsMachine."
+  },
   "owner": {
     "name": "Pablo San Martin"
   },
