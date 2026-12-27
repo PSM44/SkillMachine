@@ -3,7 +3,7 @@ name: arquitectura-de-proyecto
 description: "Decide que carpetas y archivos deben existir en un proyecto, cuando materializar una nueva y como nombrar rutas e identificadores. Usala al crear o reparar la estructura de un repositorio, al decidir donde va un artefacto nuevo, y al promover o retirar una carpeta. No la uses para el contenido interno de los archivos ni para el inventario, que es inventario-del-proyecto."
 license: Proprietary
 metadata:
-  aprobado: "2026.12.26.20.03"
+  aprobado: "2026.12.27.03.37"
   estado: VIGENTE
   dueno: Pablo San Martin
   fuentes: "16_SOURCES/SKILLS/01.SKILLS/SKILL.PROJECT_INFORMATION_ARCHITECTURE.txt; 16_SOURCES/SKILLS/01.SKILLS/06.SKILL.WBS.txt; 16_SOURCES/SKILLS/01.SKILLS/07.SKILL.FILE_CONTENT.txt; 16_SOURCES/GRC/00.POLICIES/POLICY.REPOSITORY.ARCHITECTURE.txt"
@@ -23,8 +23,9 @@ metadata:
 1. Conocer el arbol completo posible sin crearlo. El maximo logico se documenta, el minimo fisico se materializa.
 2. Materializar una carpeta solo si hay tres artefactos reales y duraderos, o un limite duro que lo justifique: autoridad, seguridad, permisos, interfaz operativa, separacion entre fuente y generado, o ciclo de vida propio.
 3. Separar siempre fuente de generado. Lo generado no se edita a mano.
-4. Nombrar segun las reglas de identificadores, sin inventar prefijos numericos nuevos.
+4. Nombrar segun las reglas de identificadores, sin inventar prefijos numericos nuevos. Cada familia de codigos tiene un archivo dueno que la define, y los demas solo la citan. [sin medir: A-003]
 5. Para mover contenido existente, escribir primero el plan: archivos, referencias, manifiestos, scripts, impacto en git, vuelta atras y validacion.
+6. Si el proyecto hace un producto, separar en el roadmap los modulos del producto del trabajo comprometido. Ver `references/producto-y-roadmap.md`. [sin medir: B-025, B-026]
 
 **Cuando termina.** Cuando la estructura pasa el validador del repositorio y cada carpeta materializada tiene justificacion escrita.
 
@@ -35,6 +36,7 @@ metadata:
 - Mover contenido existente en silencio. En su lugar, plan y autorizacion.
 - Colapsar una carpeta automaticamente porque bajo de tres archivos.
 - Editar a mano lo que produce el build. En su lugar, cambiar la fuente y regenerar.
+- Escribir una version, un respaldo o una auditoria como si fuera un modulo del producto. En su lugar, va en la tabla de trabajo. [sin medir: B-025]
 
 **Por que.** El arbol crece por simetria y despues nadie encuentra nada, y mover sin plan rompe manifiestos y validadores que no estan a la vista.
 

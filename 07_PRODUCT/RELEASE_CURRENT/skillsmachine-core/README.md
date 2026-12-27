@@ -81,6 +81,7 @@ skillsmachine-core/
   scripts/test/                  pruebas portables
   skills/arquitectura-de-proyecto/references/CATALOGO.md
                                  las 25 carpetas, los archivos minimos y que NO va en cada uno
+  skills/<nombre>/references/    detalle que no cabe en el contrato
   decisiones/ADR-*.md            por que cada cosa es como es
   evals/CASOS.md                 cuando debe activarse cada skill
   INDICE.md                      generado, no editar

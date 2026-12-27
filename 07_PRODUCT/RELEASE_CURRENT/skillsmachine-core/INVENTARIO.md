@@ -1,6 +1,6 @@
 # Inventario de artefactos
 
-- aprobado: 2026.12.26.20.03
+- aprobado: 2026.12.27.03.37
 - alcance: 16_SOURCES/SKILLS/01.SKILLS y 16_SOURCES/GRC, que son los artefactos de autoridad del repositorio.
 
 Total revisado: 66 artefactos. ARCHIVO: 3, CANDIDATO: 2, PENDIENTE: 1, REVISAR: 1, VIGENTE: 59.
