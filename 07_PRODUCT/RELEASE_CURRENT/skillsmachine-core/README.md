@@ -39,7 +39,7 @@ ahi y su caso en la prueba. No hay que tocar codigo.
 ## Como se instala en un proyecto
 
 1. En el proyecto que va a consumirlo, agregar este marketplace:
-   `/plugin marketplace add "C:\01. GitHub\Skills\PLUGIN"`
+   `/plugin marketplace add "C:\01. GitHub\Skills\07_PRODUCT\RELEASE_CURRENT"`
 2. Instalar el paquete: `/plugin install skillsmachine-core@skillsmachine`
 3. Reiniciar la sesion para que los hooks queden activos.
 4. Comprobar con `/plugin` que aparece instalado, y con `/hooks` que estan los dos PreToolUse.

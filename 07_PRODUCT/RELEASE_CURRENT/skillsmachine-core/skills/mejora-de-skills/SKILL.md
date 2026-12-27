@@ -31,8 +31,9 @@ metadata:
 
 **Prohibido.**
 - Promover a canon sin autorizacion explicita y sin pasar las pruebas.
-- Dejar que la IA genere skills por su cuenta. Bajan el rendimiento entre ocho y once puntos.
+- Dejar que la IA genere skills por su cuenta y las de por buenas. No hay evidencia de que ayuden: la medicion disponible les da un rendimiento algo peor que no tener nada, mientras las curadas por una persona suben el exito de 33,9 a 50,5 por ciento.
 - Agregar sin sacar. Cada revision debe poder archivar.
+- Instalar una skill de afuera sin leer su SKILL.md y sus scripts, sin fijar su version y sin mirar quien la publica. Las estrellas y las descargas no dicen nada de su seguridad.
 - Reescribir una entrada historica del registro. En su lugar, una entrada nueva que cierra la anterior.
 
 **Por que.** La biblioteca engorda porque las revisiones solo agregan, y cada artefacto que sobra le baja el rendimiento a los que sirven: con distractores al lado, la IA carga las skills correctas en uno de cada tres intentos.

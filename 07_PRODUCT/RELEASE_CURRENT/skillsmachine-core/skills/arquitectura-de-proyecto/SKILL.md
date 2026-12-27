@@ -31,7 +31,7 @@ metadata:
 **Permitido.** Proponer el plan de promocion. Crear lo justificado. Declarar una carpeta como retirada.
 
 **Prohibido.**
-- Carpetas vacias por simetria o cosmeticas. Un README de relleno no cuenta como artefacto.
+- Carpetas vacias por simetria o cosmeticas. Un README de relleno no cuenta como artefacto. La excepcion es el root de SkillsMachine, que materializa el arbol completo a pedido de su dueño: ver `decisiones/ADR-0007-arbol-completo-visible.md`.
 - Mover contenido existente en silencio. En su lugar, plan y autorizacion.
 - Colapsar una carpeta automaticamente porque bajo de tres archivos.
 - Editar a mano lo que produce el build. En su lugar, cambiar la fuente y regenerar.
