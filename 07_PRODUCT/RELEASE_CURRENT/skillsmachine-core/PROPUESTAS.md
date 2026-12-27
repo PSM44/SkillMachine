@@ -117,6 +117,27 @@ Se incorporo la version coherente con el canon vigente. La otra queda anotada ac
 6. **No detenerse por costo (C-303) contra el corte por presupuesto.** Manda el corte de `seleccion-de-modelo`. Entra solo la idea de ajustar la profundidad al riesgo.
 7. **Agrupar commit y publicacion en un solo paso (C-105).** Choca con la autorizacion explicita. Se agrupan solo las comprobaciones previas.
 
+## Contradicciones con las tres skills candidatas
+
+Aparecieron el 2026-12-27 al escribir `ejecucion-multifrente`, `forma-de-trabajo` y
+`exploracion-de-skills`. No son parte de las 45 propuestas. Ninguna skill anterior cambio: mientras no
+haya una decision de Pablo, rige la skill que ya estaba.
+
+| N | Que dice el documento de origen | Que dice el paquete | Como quedo | Estado |
+| --- | --- | --- | --- | --- |
+| 1 | NTV: mantener activos varios frentes | `inicio-de-proyecto`: no abrir un segundo frente sin cerrar, pausar o bajar el anterior | Conviven: en `ejecucion-multifrente` un frente es una parte del mismo resultado, y un objetivo nuevo sigue a `inicio-de-proyecto` | INTERPRETACION, pendiente de confirmar por Pablo |
+| 2 | NTV: no leer fuera del root sin permiso formal | `seguridad-y-secretos`: se puede leer fuera para consultar | A favor de `seguridad-y-secretos`. La regla de NTV no se copio | Provisional |
+| 3 | NTV: ni los temporales van fuera del root | `intercambio-con-ia` usa una carpeta de intercambio externa, y `Exportar-Skills.ps1` escribe donde diga el humano | A favor del paquete: la carpeta la nombra el humano | Provisional |
+| 4 | NTV: quien ejecuta no cambia el BATON | `continuidad-de-sesion`: actualizar el BATON al cerrar | A favor de `continuidad-de-sesion` | Provisional |
+| 5 | NTV: sin carpetas vacias | ADR-0007: este root muestra el arbol completo | A favor del ADR-0007, solo en este root. En los demas proyectos coinciden | Resuelta por el ADR |
+| 6 | PSM: push forzado prohibido | `git-staging-explicito`: permite `--force-with-lease` en la rama propia | A favor de `git-staging-explicito` | Provisional |
+| 7 | AI_behavior: no vaciar temporales sin permiso | `intercambio-con-ia`: vaciar la carpeta si tiene un unico dueno y no guarda evidencia | A favor de `intercambio-con-ia` | Provisional |
+| 8 | AI_behavior se define como perfil, no como skill | `forma-de-trabajo` lo resume en una skill | A favor de la skill, como CANDIDATO | Provisional |
+
+**Propuesta anotada, sin aplicar.** Los documentos de origen piden revisar el metodo cada cinco pedidos,
+y Pablo propuso revisar las skills cada diez. Conviene una sola revision. Se retoma cuando Pablo conteste
+la contradiccion 1.
+
 ## Material leido que no cuenta entre las 45
 
 - La skill larga de roadmap del proyecto C, con las 18 secciones: mismo motivo que el conflicto 3.
