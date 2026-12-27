@@ -15,7 +15,7 @@
     "OBSERVED_HEAD":  "aba2e3441a1041a1e7e1f63df5190e53a4e0c48f",
     "CURRENT_INTEGRATION_STATUS":  "ENROLLED",
     "DISCOVERY":  {
-                      "human_authority_doc":  "000.00_HUMAN/HUMAN.CloseReport.txt",
+                      "human_authority_doc":  "000.HUMAN/HUMAN.CloseReport.txt",
                       "fork_or_gap_summary":  "No 00_SKILLSMACHINE surface; project-local 07.SKILLS present; not enrolled in SkillsMachine",
                       "non_mutation":  true,
                       "observed_branch":  "main",

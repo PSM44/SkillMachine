@@ -158,7 +158,7 @@ switch ($Action) {
             receiving_boundary_present = $surfacePresent
             local_skills_surface = $(if ($skillsPresent) { '07.SKILLS' } else { 'ABSENT' })
             fork_or_gap_summary = 'No 00_SKILLSMACHINE surface; project-local 07.SKILLS present; not enrolled in SkillsMachine'
-            human_authority_doc = '000.00_HUMAN/HUMAN.CloseReport.txt'
+            human_authority_doc = '000.HUMAN/HUMAN.CloseReport.txt'
             non_mutation = $true
             read_only_discovery = $true
         }

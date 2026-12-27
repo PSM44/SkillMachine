@@ -53,7 +53,7 @@ function Assert-CompiledUsecaseTarget {
 }
 
 # --- Mandatory root folders ---
-$mandatory = @("HUMAN","GRCLAke","16_SOURCES/SKILLS","SyS","07_PRODUCT/USECASES")
+$mandatory = @("00_HUMAN","16_SOURCES/GRC","16_SOURCES/SKILLS","18_TOOLS","07_PRODUCT/USECASES")
 foreach ($d in $mandatory) {
   if (-not (Test-Path -LiteralPath $d)) { Fail "Missing mandatory root folder: $d" }
 }
@@ -70,7 +70,7 @@ if (-not (Test-Path -LiteralPath $mvp)) { Fail "Missing GRC MVP template: $mvp" 
 $polRepo = "16_SOURCES\GRC\00.POLICIES\POLICY.REPOSITORY.ARCHITECTURE.txt"
 if (-not (Test-Path -LiteralPath $polRepo)) { Fail "Missing policy: $polRepo" }
 
-$polName = "GRCLAke\00.POLICIES\POLICY.NAMING.PATH_ID.txt"
+$polName = "16_SOURCES\GRC\00.POLICIES\POLICY.NAMING.PATH_ID.txt"
 if (-not (Test-Path -LiteralPath $polName)) { Fail "Missing policy: $polName" }
 
 # --- 07_PRODUCT/USECASES generated distribution contract (Gate D single compiled artifact model) ---

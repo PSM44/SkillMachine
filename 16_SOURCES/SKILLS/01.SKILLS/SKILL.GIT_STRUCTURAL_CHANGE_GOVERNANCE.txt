@@ -248,7 +248,7 @@ For structural migrations, create a descriptive tag.
 
 Example:
 
-MB-GRC-014A-16_SOURCES/SKILLS-migration-20260502
+MB-GRC-014A-SkillsLake-migration-20260502
 
 Tag should include:
 

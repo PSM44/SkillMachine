@@ -16,7 +16,7 @@ Set-StrictMode -Version Latest
 # 00.00 CONFIG
 # ==========================================================
 
-$SkillsRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
+$SkillsRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\.."))
 $UseCaseRoot = Join-Path $SkillsRoot "07_PRODUCT/USECASES"
 $RegistryPath = Join-Path $UseCaseRoot "USECASE.REGISTRY.json"
 $VersionRegistryPath = Join-Path $UseCaseRoot "GLOBAL.SKILL.VERSION.REGISTRY.json"

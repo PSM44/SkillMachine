@@ -443,12 +443,12 @@ try {
 
     Write-Host "TEST_CASE=PATH_AWARE_PROJECT_SCOPE"
     $pathAware = Join-Path $testRoot "PathAware"
-    New-Item -ItemType Directory -Path (Join-Path $pathAware "HUMAN") -Force | Out-Null
+    New-Item -ItemType Directory -Path (Join-Path $pathAware "00_HUMAN") -Force | Out-Null
     New-Item -ItemType Directory -Path (Join-Path $pathAware "02_IDEAS\RESEARCH\LABS\CHILD\00.HUMAN") -Force | Out-Null
     New-Item -ItemType Directory -Path (Join-Path $pathAware "07_PRODUCT\USECASES\04.REPAIR") -Force | Out-Null
     Write-Utf8NoBom -Path (Join-Path $pathAware "00_HUMAN\HUMAN.OPERATING.MODEL.txt") -Content "root authority"
     Write-Utf8NoBom -Path (Join-Path $pathAware "00_HUMAN\HUMAN.README.txt") -Content "description only"
-    Write-Utf8NoBom -Path (Join-Path $pathAware "02_IDEAS\RESEARCH\LABS\CHILD\00.00_HUMAN\HUMAN.CHILD.txt") -Content "child"
+    Write-Utf8NoBom -Path (Join-Path $pathAware "02_IDEAS\RESEARCH\LABS\CHILD\00.HUMAN\HUMAN.CHILD.txt") -Content "child"
     Write-Utf8NoBom -Path (Join-Path $pathAware "07_PRODUCT\USECASES\04.REPAIR\HUMAN.REPAIR.txt") -Content "generated"
 
     $pathAwareResult = Invoke-RunnerJson -HostPath $windowsPowerShellPath -RunnerPath $runnerFullPath -Arguments @{
