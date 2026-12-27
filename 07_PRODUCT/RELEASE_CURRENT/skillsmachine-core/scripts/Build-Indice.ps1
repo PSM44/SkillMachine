@@ -99,7 +99,6 @@ Write-Output ''
 Write-Output ''
 Write-Output ''
 Write-Output ''
-Write-Output ''
 Write-Output '=== BLOQUE FINAL ==='
 Write-Output ('estado: OK')
 Write-Output ('skills: {0}' -f $filas.Count)
